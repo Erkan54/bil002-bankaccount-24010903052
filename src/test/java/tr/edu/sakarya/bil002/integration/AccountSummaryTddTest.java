@@ -11,6 +11,10 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
 
 import tr.edu.sakarya.bil002.service.AccountService;
+import tr.edu.sakarya.bil002.repository.TransactionRepository;
+import tr.edu.sakarya.bil002.model.Transaction;
+import tr.edu.sakarya.bil002.model.TransactionStatus;
+import tr.edu.sakarya.bil002.model.TransactionType;
 
 /** TDD yeni sozlesmesi: ilk bakiye haric, basarili yatirma/cekme toplami ve tum kayitlarin sayisi. */
 @SpringBootTest
@@ -18,6 +22,19 @@ import tr.edu.sakarya.bil002.service.AccountService;
 class AccountSummaryTddTest {
     @Autowired private MockMvc mvc;
     @Autowired private AccountService accounts;
+    @Autowired private TransactionRepository transactions;
+
+    @Test
+    void summary_failedAmountsExcludedButRecordCountIncluded() throws Exception {
+        var a = accounts.createAccount("TDD Failed", "STANDARD", 100d);
+        transactions.save(new Transaction(a.getAccountNumber(), TransactionType.DEPOSIT, 50d,
+                100d, "Failed fixture", TransactionStatus.FAILED));
+        mvc.perform(get("/api/accounts/{no}/summary", a.getAccountNumber()))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.totalDeposited").value(0d))
+            .andExpect(jsonPath("$.totalWithdrawn").value(0d))
+            .andExpect(jsonPath("$.transactionCount").value(1));
+    }
 
     @Test
     void summary_newAccountHasZeroTransactionTotals() throws Exception {

@@ -7,6 +7,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import tr.edu.sakarya.bil002.dto.AccountSummary;
 import tr.edu.sakarya.bil002.model.Account;
 import tr.edu.sakarya.bil002.model.Transaction;
 import tr.edu.sakarya.bil002.model.TransactionStatus;
@@ -36,6 +37,19 @@ public class TransactionService {
     @Transactional(readOnly = true)
     public List<Transaction> getHistory(String accountNumber) {
         return transactionRepository.findByAccountNumberOrderByTimestampDescIdDesc(accountNumber);
+    }
+
+    /** New TDD feature; existing transaction behavior is preserved. */
+    @Transactional(readOnly = true)
+    public AccountSummary getSummary(String accountNumber) {
+        List<Transaction> history = getHistory(accountNumber);
+        double deposits = history.stream()
+                .filter(t -> t.getStatus() == TransactionStatus.SUCCESS && t.getType() == TransactionType.DEPOSIT)
+                .mapToDouble(Transaction::getAmount).sum();
+        double withdrawals = history.stream()
+                .filter(t -> t.getStatus() == TransactionStatus.SUCCESS && t.getType() == TransactionType.WITHDRAWAL)
+                .mapToDouble(Transaction::getAmount).sum();
+        return new AccountSummary(accountNumber, deposits, withdrawals, history.size());
     }
 
     @Transactional(readOnly = true)
