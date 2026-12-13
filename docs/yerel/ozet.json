@@ -1,0 +1,14 @@
+{
+  "gecen": {
+    "tests": 83,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "hata": {
+    "tests": 33,
+    "failures": 33,
+    "errors": 0,
+    "skipped": 0
+  }
+}
