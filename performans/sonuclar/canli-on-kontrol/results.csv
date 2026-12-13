@@ -1,0 +1,16 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,Latency,IdleTime,Connect
+1797149499328,449,Setup hesap,201,Created,1 Hesap olustur 1-1,text,true,,910,253,1,1,446,0,297
+1797149500465,279,Yatirma,200,OK,2 Eszamanli yatirma ve sorgu 1-1,text,true,,902,216,1,1,278,0,139
+1797149500884,136,Bakiye sorgu,200,OK,2 Eszamanli yatirma ve sorgu 1-1,text,true,,903,172,1,1,136,0,0
+1797149501135,141,Yatirma,200,OK,2 Eszamanli yatirma ve sorgu 1-1,text,true,,900,216,1,1,141,0,0
+1797149501385,135,Bakiye sorgu,200,OK,2 Eszamanli yatirma ve sorgu 1-1,text,true,,901,172,1,1,135,0,0
+1797149501633,129,Yatirma,200,OK,2 Eszamanli yatirma ve sorgu 1-1,text,true,,907,216,1,1,129,0,0
+1797149501868,136,Bakiye sorgu,200,OK,2 Eszamanli yatirma ve sorgu 1-1,text,true,,893,172,1,1,136,0,0
+1797149502116,136,Yatirma,200,OK,2 Eszamanli yatirma ve sorgu 1-1,text,true,,901,216,1,1,136,0,0
+1797149502367,124,Bakiye sorgu,200,OK,2 Eszamanli yatirma ve sorgu 1-1,text,true,,888,172,1,1,124,0,0
+1797149502604,129,Yatirma,200,OK,2 Eszamanli yatirma ve sorgu 1-1,text,true,,889,216,1,1,128,0,0
+1797149502837,135,Bakiye sorgu,200,OK,2 Eszamanli yatirma ve sorgu 1-1,text,true,,901,172,2,2,135,0,0
+1797149503085,126,Yatirma,200,OK,2 Eszamanli yatirma ve sorgu 1-1,text,true,,897,216,2,2,126,0,0
+1797149502979,333,Yatirma,200,OK,2 Eszamanli yatirma ve sorgu 1-2,text,true,,898,216,2,2,333,0,173
+1797149503334,126,Bakiye sorgu,200,OK,2 Eszamanli yatirma ve sorgu 1-1,text,true,,890,172,1,1,126,0,0
+1797149503494,249,Tutarlilik,200,OK,3 Son bakiye dogrulamasi 1-1,text,true,,894,172,1,1,249,0,127

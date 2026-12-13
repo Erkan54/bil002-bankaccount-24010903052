@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="tr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GlobalExceptionHandler.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">bankaccount-api</a> &gt; <a href="index.source.html" class="el_package">tr.edu.sakarya.bil002.exception</a> &gt; <span class="el_source">GlobalExceptionHandler.java</span></div><h1>GlobalExceptionHandler.java</h1><pre class="source lang-java linenums">package tr.edu.sakarya.bil002.exception;
+
+import java.time.LocalDateTime;
+import java.util.stream.Collectors;
+
+import jakarta.servlet.http.HttpServletRequest;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.ErrorResponse;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import tr.edu.sakarya.bil002.dto.ApiError;
+
+@RestControllerAdvice
+<span class="fc" id="L22">public class GlobalExceptionHandler {</span>
+
+<span class="fc" id="L24">    private static final Logger LOG = LoggerFactory.getLogger(GlobalExceptionHandler.class);</span>
+
+    @ExceptionHandler(AccountNotFoundException.class)
+    public ResponseEntity&lt;ApiError&gt; handleNotFound(AccountNotFoundException ex, HttpServletRequest request) {
+<span class="fc" id="L28">        return build(HttpStatus.NOT_FOUND, ex.getMessage(), request);</span>
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity&lt;ApiError&gt; handleBadRequest(IllegalArgumentException ex, HttpServletRequest request) {
+<span class="fc" id="L33">        return build(HttpStatus.BAD_REQUEST, ex.getMessage(), request);</span>
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity&lt;ApiError&gt; handleValidation(MethodArgumentNotValidException ex, HttpServletRequest request) {
+<span class="fc" id="L38">        String message = ex.getBindingResult().getFieldErrors().stream()</span>
+<span class="fc" id="L39">                .map(error -&gt; error.getField() + &quot;: &quot; + error.getDefaultMessage())</span>
+<span class="fc" id="L40">                .collect(Collectors.joining(&quot;, &quot;));</span>
+<span class="fc" id="L41">        return build(HttpStatus.BAD_REQUEST, message, request);</span>
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity&lt;ApiError&gt; handleUnreadable(HttpMessageNotReadableException ex, HttpServletRequest request) {
+<span class="fc" id="L46">        return build(HttpStatus.BAD_REQUEST, &quot;İstek gövdesi okunamadı veya geçersiz JSON&quot;, request);</span>
+    }
+
+    @ExceptionHandler(InvalidAccountStateException.class)
+    public ResponseEntity&lt;ApiError&gt; handleState(InvalidAccountStateException ex, HttpServletRequest request) {
+<span class="fc" id="L51">        return build(HttpStatus.CONFLICT, ex.getMessage(), request);</span>
+    }
+
+    @ExceptionHandler({InsufficientBalanceException.class, LimitExceededException.class})
+    public ResponseEntity&lt;ApiError&gt; handleBusinessRule(RuntimeException ex, HttpServletRequest request) {
+<span class="fc" id="L56">        return build(HttpStatus.UNPROCESSABLE_ENTITY, ex.getMessage(), request);</span>
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity&lt;ApiError&gt; handleOther(Exception ex, HttpServletRequest request) {
+<span class="pc bpc" id="L61" title="1 of 2 branches missed.">        if (ex instanceof ErrorResponse errorResponse) {</span>
+<span class="fc" id="L62">            HttpStatusCode code = errorResponse.getStatusCode();</span>
+<span class="fc" id="L63">            return build(HttpStatus.valueOf(code.value()), ex.getMessage(), request);</span>
+        }
+<span class="nc" id="L65">        LOG.error(&quot;Beklenmeyen hata: {}&quot;, request.getRequestURI(), ex);</span>
+<span class="nc" id="L66">        return build(HttpStatus.INTERNAL_SERVER_ERROR, &quot;Beklenmeyen bir hata oluştu&quot;, request);</span>
+    }
+
+    private ResponseEntity&lt;ApiError&gt; build(HttpStatus status, String message, HttpServletRequest request) {
+<span class="fc" id="L70">        LOG.info(&quot;İstek reddedildi [{}] {} -&gt; {}&quot;, status.value(), request.getRequestURI(), message);</span>
+<span class="fc" id="L71">        ApiError body = new ApiError(LocalDateTime.now(), status.value(), status.getReasonPhrase(), message,</span>
+<span class="fc" id="L72">                request.getRequestURI());</span>
+<span class="fc" id="L73">        return ResponseEntity.status(status).body(body);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

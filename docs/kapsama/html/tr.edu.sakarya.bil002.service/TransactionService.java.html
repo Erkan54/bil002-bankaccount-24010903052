@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="tr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TransactionService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">bankaccount-api</a> &gt; <a href="index.source.html" class="el_package">tr.edu.sakarya.bil002.service</a> &gt; <span class="el_source">TransactionService.java</span></div><h1>TransactionService.java</h1><pre class="source lang-java linenums">package tr.edu.sakarya.bil002.service;
+
+import java.util.List;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import tr.edu.sakarya.bil002.dto.AccountSummary;
+import tr.edu.sakarya.bil002.model.Account;
+import tr.edu.sakarya.bil002.model.Transaction;
+import tr.edu.sakarya.bil002.model.TransactionStatus;
+import tr.edu.sakarya.bil002.model.TransactionType;
+import tr.edu.sakarya.bil002.repository.TransactionRepository;
+
+@Service
+public class TransactionService {
+
+<span class="fc" id="L20">    private static final Logger LOG = LoggerFactory.getLogger(TransactionService.class);</span>
+
+    private final TransactionRepository transactionRepository;
+
+<span class="fc" id="L24">    public TransactionService(TransactionRepository transactionRepository) {</span>
+<span class="fc" id="L25">        this.transactionRepository = transactionRepository;</span>
+<span class="fc" id="L26">    }</span>
+
+    @Transactional
+    public Transaction record(Account account, TransactionType type, double amount, String description) {
+<span class="fc" id="L30">        Transaction transaction = new Transaction(account.getAccountNumber(), type, amount, account.getBalance(),</span>
+                description, TransactionStatus.SUCCESS);
+<span class="fc" id="L32">        Transaction saved = transactionRepository.save(transaction);</span>
+<span class="fc" id="L33">        LOG.info(&quot;İşlem kaydedildi: hesap={}, tip={}, tutar={}&quot;, account.getAccountNumber(), type, amount);</span>
+<span class="fc" id="L34">        return saved;</span>
+    }
+
+    @Transactional(readOnly = true)
+    public List&lt;Transaction&gt; getHistory(String accountNumber) {
+<span class="fc" id="L39">        return transactionRepository.findByAccountNumberOrderByTimestampDescIdDesc(accountNumber);</span>
+    }
+
+    /** New TDD feature; existing transaction behavior is preserved. */
+    @Transactional(readOnly = true)
+    public AccountSummary getSummary(String accountNumber) {
+<span class="fc" id="L45">        List&lt;Transaction&gt; history = getHistory(accountNumber);</span>
+<span class="fc" id="L46">        double deposits = history.stream()</span>
+<span class="fc bfc" id="L47" title="All 4 branches covered.">                .filter(t -&gt; t.getStatus() == TransactionStatus.SUCCESS &amp;&amp; t.getType() == TransactionType.DEPOSIT)</span>
+<span class="fc" id="L48">                .mapToDouble(Transaction::getAmount).sum();</span>
+<span class="fc" id="L49">        double withdrawals = history.stream()</span>
+<span class="fc bfc" id="L50" title="All 4 branches covered.">                .filter(t -&gt; t.getStatus() == TransactionStatus.SUCCESS &amp;&amp; t.getType() == TransactionType.WITHDRAWAL)</span>
+<span class="fc" id="L51">                .mapToDouble(Transaction::getAmount).sum();</span>
+<span class="fc" id="L52">        return new AccountSummary(accountNumber, deposits, withdrawals, history.size());</span>
+    }
+
+    @Transactional(readOnly = true)
+    public double getDailyWithdrawalTotal(String accountNumber) {
+<span class="fc" id="L57">        return transactionRepository</span>
+<span class="fc" id="L58">                .findByAccountNumberAndTypeAndStatus(accountNumber, TransactionType.WITHDRAWAL,</span>
+                        TransactionStatus.SUCCESS)
+<span class="fc" id="L60">                .stream()</span>
+<span class="fc" id="L61">                .mapToDouble(Transaction::getAmount)</span>
+<span class="fc" id="L62">                .sum();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

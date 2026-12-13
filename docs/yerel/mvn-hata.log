@@ -1,0 +1,1062 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------< tr.edu.sakarya.bil002:bankaccount-api >----------------
+[INFO] Building bankaccount-api 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ bankaccount-api ---
+[INFO] argLine set to -javaagent:C:\\Users\\ahmet\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\projeler\\bil002\\bankaccount\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ bankaccount-api ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ bankaccount-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ bankaccount-api ---
+[INFO] Copying 6 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ bankaccount-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ bankaccount-api ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+mvn.cmd : Ara 13, 2026 11:31:09 �� io.cucumber.junit.platform.engine.DiscoverySelectorResolver warnWhenCucumberFeatures
+PropertyIsUsed
+At line:2 char:344
++ ... $env:Path"; & 'C:\Users\ahmet\Downloads\apache-maven-3.9.11-bin\apach ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Ara 13, 2026 11...sPropertyIsUsed:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: Discovering tests using the cucumber.features property. Other discovery selectors are ignored!
+
+This is a work around for the limited JUnit 5 support in Maven and Gradle. Please request/upvote/sponsor/ect better sup
+port for JUnit 5 discovery selectors. For details see: https://github.com/cucumber/cucumber-jvm/pull/2498
+
+If you are using the JUnit 5 Suite Engine, Platform Launcher API or Console Launcher you should not use this property. 
+Please consult the JUnit 5 documentation on test selection.
+[INFO] Running tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest
+11:31:10.592 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest]: AccountServiceBlackBoxTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+11:31:10.762 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-12-13T11:31:11.157+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.b.b.AccountServiceBlackBoxTest     : Starting AccountServiceBlackBoxTest using Java 17.0.21.1 with PID 16992 (started by ahmet in C:\projeler\bil002\bankaccount)
+2026-12-13T11:31:11.159+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.b.b.AccountServiceBlackBoxTest     : No active profile set, falling back to 1 default profile: "default"
+2026-12-13T11:31:14.184+03:00  INFO 16992 --- [bankaccount-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-13T11:31:14.348+03:00  INFO 16992 --- [bankaccount-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 141 ms. Found 2 JPA repository interfaces.
+2026-12-13T11:31:16.357+03:00  INFO 16992 --- [bankaccount-api] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-13T11:31:16.616+03:00  INFO 16992 --- [bankaccount-api] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-13T11:31:16.862+03:00  INFO 16992 --- [bankaccount-api] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-13T11:31:17.821+03:00  INFO 16992 --- [bankaccount-api] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-13T11:31:17.897+03:00  INFO 16992 --- [bankaccount-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-13T11:31:18.577+03:00  INFO 16992 --- [bankaccount-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:bankdb user=SA
+2026-12-13T11:31:18.579+03:00  INFO 16992 --- [bankaccount-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-13T11:31:20.911+03:00  INFO 16992 --- [bankaccount-api] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-13T11:31:20.981+03:00  INFO 16992 --- [bankaccount-api] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-13T11:31:23.512+03:00  INFO 16992 --- [bankaccount-api] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:bankdb'
+2026-12-13T11:31:23.596+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.b.b.AccountServiceBlackBoxTest     : Started AccountServiceBlackBoxTest in 12.656 seconds (process running for 14.976)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has bee
+n appended
+2026-12-13T11:31:24.273+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 3439064974 (STANDARD)
+2026-12-13T11:31:24.426+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 3439064974
+2026-12-13T11:31:24.454+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=3439064974, tip=WITHDRAWAL, tutar=1.0
+2026-12-13T11:31:24.455+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para �ekildi: hesap=3439064974, tutar=1.0
+2026-12-13T11:31:24.479+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 5213974282 (STANDARD)
+2026-12-13T11:31:24.481+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 1704787214 (STANDARD)
+2026-12-13T11:31:24.483+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 1704787214
+2026-12-13T11:31:24.490+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=5213974282, tip=TRANSFER, tutar=1.0
+2026-12-13T11:31:24.492+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=1704787214, tip=TRANSFER, tutar=1.0
+2026-12-13T11:31:24.492+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Transfer tamamland�: 5213974282 -> 1704787214, tutar=1.0
+2026-12-13T11:31:24.501+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 5456226180 (STANDARD)
+2026-12-13T11:31:24.508+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 5946937148 (STANDARD)
+2026-12-13T11:31:24.514+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=5946937148, tip=TRANSFER, tutar=10.0
+2026-12-13T11:31:24.516+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=5946937148, tip=TRANSFER, tutar=10.0
+2026-12-13T11:31:24.516+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Transfer tamamland�: 5946937148 -> 5946937148, tutar=10.0
+2026-12-13T11:31:24.522+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 1123101722 (STANDARD)
+2026-12-13T11:31:24.525+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 1123101722
+2026-12-13T11:31:24.530+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 1123101722
+2026-12-13T11:31:24.536+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 8499108922 (STANDARD)
+2026-12-13T11:31:24.540+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 8499108922
+2026-12-13T11:31:24.545+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap kapat�ld�: 8499108922
+2026-12-13T11:31:24.554+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 4060236165 (STANDARD)
+2026-12-13T11:31:24.567+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 1260585190 (STANDARD)
+2026-12-13T11:31:24.589+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 1367273181 (STANDARD)
+2026-12-13T11:31:24.595+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=1367273181, tip=DEPOSIT, tutar=0.0
+2026-12-13T11:31:24.595+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yat�r�ld�: hesap=1367273181, tutar=0.0
+2026-12-13T11:31:24.603+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 8669109968 (STANDARD)
+2026-12-13T11:31:24.608+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=8669109968, tip=DEPOSIT, tutar=0.0
+2026-12-13T11:31:24.608+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yat�r�ld�: hesap=8669109968, tutar=0.0
+2026-12-13T11:31:24.614+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 1647791400 (STANDARD)
+2026-12-13T11:31:24.617+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap kapat�ld�: 1647791400
+2026-12-13T11:31:24.626+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 2645154261 (STANDARD)
+2026-12-13T11:31:24.629+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 8140118915 (STANDARD)
+2026-12-13T11:31:24.632+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap kapat�ld�: 8140118915
+2026-12-13T11:31:24.640+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=2645154261, tip=TRANSFER, tutar=1.0
+2026-12-13T11:31:24.642+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=8140118915, tip=TRANSFER, tutar=1.0
+2026-12-13T11:31:24.643+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Transfer tamamland�: 2645154261 -> 8140118915, tutar=1.0
+[ERROR] Tests run: 12, Failures: 12, Errors: 0, Skipped: 0, Time elapsed: 14.48 s <<< FAILURE! -- in tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest
+[ERROR] tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.withdraw_frozenRejected -- Time elapsed: 0.832 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected tr.edu.sakarya.bil002.exception.InvalidAccountStateException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.withdraw_frozenRejected(AccountServiceBlackBoxTest.java:285)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.transfer_hedefDondurulmus_reddedilmeli -- Time elapsed: 0.021 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected tr.edu.sakarya.bil002.exception.InvalidAccountStateException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.transfer_hedefDondurulmus_reddedilmeli(AccountServiceBlackBoxTest.java:129)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.create_negativeBalanceRejected -- Time elapsed: 0.006 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.create_negativeBalanceRejected(AccountServiceBlackBoxTest.java:183)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.transfer_ayniHesap_reddedilmeli -- Time elapsed: 0.013 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.transfer_ayniHesap_reddedilmeli(AccountServiceBlackBoxTest.java:135)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.state_frozenCannotFreezeAgain -- Time elapsed: 0.013 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected tr.edu.sakarya.bil002.exception.InvalidAccountStateException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.state_frozenCannotFreezeAgain(AccountServiceBlackBoxTest.java:231)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.state_fundedFrozenCannotClose -- Time elapsed: 0.016 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected tr.edu.sakarya.bil002.exception.InvalidAccountStateException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.state_fundedFrozenCannotClose(AccountServiceBlackBoxTest.java:237)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.withdraw_tamBakiye_cekilebilmeli -- Time elapsed: 0.013 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception thrown: tr.edu.sakarya.bil002.exception.InsufficientBalanceException: Yetersiz bakiye
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:75)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:58)
+	at org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3228)
+	at tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.withdraw_tamBakiye_cekilebilmeli(AccountServiceBlackBoxTest.java:75)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: tr.edu.sakarya.bil002.exception.InsufficientBalanceException: Yetersiz bakiye
+	at tr.edu.sakarya.bil002.service.AccountService.ensureSufficientBalance(AccountService.java:201)
+	at tr.edu.sakarya.bil002.service.AccountService.withdraw(AccountService.java:98)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:355)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:379)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:720)
+	at tr.edu.sakarya.bil002.service.AccountService$$SpringCGLIB$$0.withdraw(<generated>)
+	at tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.lambda$withdraw_tamBakiye_cekilebilmeli$6(AccountServiceBlackBoxTest.java:75)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:71)
+	... 6 more
+
+[ERROR] tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.history_failedDeposit -- Time elapsed: 0.021 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <1> but was: <0>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+	at tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.history_failedDeposit(AccountServiceBlackBoxTest.java:279)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.deposit_sifirMiktar_reddedilmeli -- Time elapsed: 0.012 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.deposit_sifirMiktar_reddedilmeli(AccountServiceBlackBoxTest.java:27)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.deposit_sifirTL_sinirDegeri -- Time elapsed: 0.010 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.deposit_sifirTL_sinirDegeri(AccountServiceBlackBoxTest.java:51)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.state_fundedActiveCannotClose -- Time elapsed: 0.010 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected tr.edu.sakarya.bil002.exception.InvalidAccountStateException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.state_fundedActiveCannotClose(AccountServiceBlackBoxTest.java:225)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.transfer_closedTarget -- Time elapsed: 0.024 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected tr.edu.sakarya.bil002.exception.InvalidAccountStateException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest.transfer_closedTarget(AccountServiceBlackBoxTest.java:267)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[INFO] Running tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest
+2026-12-13T11:31:24.663+03:00  INFO 16992 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest]: AccountControllerIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-13T11:31:24.691+03:00  INFO 16992 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-12-13T11:31:24.749+03:00  INFO 16992 --- [bankaccount-api] [           main] e.s.b.i.AccountControllerIntegrationTest : Starting AccountControllerIntegrationTest using Java 17.0.21.1 with PID 16992 (started by ahmet in C:\projeler\bil002\bankaccount)
+2026-12-13T11:31:24.749+03:00  INFO 16992 --- [bankaccount-api] [           main] e.s.b.i.AccountControllerIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-13T11:31:24.931+03:00  INFO 16992 --- [bankaccount-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-13T11:31:24.944+03:00  INFO 16992 --- [bankaccount-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 12 ms. Found 2 JPA repository interfaces.
+2026-12-13T11:31:25.027+03:00  INFO 16992 --- [bankaccount-api] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-13T11:31:25.031+03:00  INFO 16992 --- [bankaccount-api] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-13T11:31:25.052+03:00  INFO 16992 --- [bankaccount-api] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-13T11:31:25.053+03:00  INFO 16992 --- [bankaccount-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-13T11:31:25.055+03:00  INFO 16992 --- [bankaccount-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:bankdb user=SA
+2026-12-13T11:31:25.055+03:00  INFO 16992 --- [bankaccount-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-13T11:31:25.139+03:00  INFO 16992 --- [bankaccount-api] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-13T11:31:25.149+03:00  INFO 16992 --- [bankaccount-api] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-13T11:31:25.317+03:00  INFO 16992 --- [bankaccount-api] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:bankdb'
+2026-12-13T11:31:25.379+03:00  INFO 16992 --- [bankaccount-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-13T11:31:25.379+03:00  INFO 16992 --- [bankaccount-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-13T11:31:25.383+03:00  INFO 16992 --- [bankaccount-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-13T11:31:25.393+03:00  INFO 16992 --- [bankaccount-api] [           main] e.s.b.i.AccountControllerIntegrationTest : Started AccountControllerIntegrationTest in 0.696 seconds (process running for 16.773)
+2026-12-13T11:31:25.405+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 2658371186 (STANDARD)
+2026-12-13T11:31:25.409+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 2658371186
+2026-12-13T11:31:25.606+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 2658371186
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/accounts/2658371186/freeze
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = tr.edu.sakarya.bil002.controller.AccountController
+           Method = tr.edu.sakarya.bil002.controller.AccountController#freeze(String)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"id":1,"accountNumber":"2658371186","ownerName":"MockMvc Test","balance":0.0,"status":"FROZEN","accountType":"STANDARD","createdAt":"2026-12-13T11:31:25.402185","updatedAt":"2026-12-13T11:31:25.410416"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+2026-12-13T11:31:25.730+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 6764252151 (STANDARD)
+2026-12-13T11:31:25.892+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : �stek reddedildi [422] /api/accounts/6764252151/withdraw -> Yetersiz bakiye
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/accounts/6764252151/withdraw
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"14"]
+             Body = {"amount":100}
+    Session Attrs = {}
+
+Handler:
+             Type = tr.edu.sakarya.bil002.controller.AccountController
+           Method = tr.edu.sakarya.bil002.controller.AccountController#withdraw(String, WithdrawRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = tr.edu.sakarya.bil002.exception.InsufficientBalanceException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 422
+    Error message = null
+          Headers = [Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"timestamp":"2026-12-13T11:31:25.8939861","status":422,"error":"Unprocessable Entity","message":"Yetersiz bakiye","path":"/api/accounts/6764252151/withdraw"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+2026-12-13T11:31:25.909+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 5314972880 (STANDARD)
+2026-12-13T11:31:25.913+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap kapat�ld�: 5314972880
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/accounts/5314972880/close
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = tr.edu.sakarya.bil002.controller.AccountController
+           Method = tr.edu.sakarya.bil002.controller.AccountController#close(String)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"id":3,"accountNumber":"5314972880","ownerName":"MockMvc Test","balance":1.0,"status":"CLOSED","accountType":"STANDARD","createdAt":"2026-12-13T11:31:25.908082","updatedAt":"2026-12-13T11:31:25.9145962"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+2026-12-13T11:31:25.929+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 3607776068 (STANDARD)
+2026-12-13T11:31:25.953+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=3607776068, tip=TRANSFER, tutar=1.0
+2026-12-13T11:31:25.956+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=3607776068, tip=TRANSFER, tutar=1.0
+2026-12-13T11:31:25.956+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Transfer tamamland�: 3607776068 -> 3607776068, tutar=1.0
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/transactions/transfer
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"66"]
+             Body = {"fromAccount":"3607776068","toAccount":"3607776068","amount":1.0}
+    Session Attrs = {}
+
+Handler:
+             Type = tr.edu.sakarya.bil002.controller.TransactionController
+           Method = tr.edu.sakarya.bil002.controller.TransactionController#transfer(TransferRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"message":"Transfer ba�ar�l�","amount":1.0,"toAccount":"3607776068","fromAccount":"3607776068"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+2026-12-13T11:31:25.977+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 5666951965 (STANDARD)
+2026-12-13T11:31:25.988+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=5666951965, tip=DEPOSIT, tutar=0.0
+2026-12-13T11:31:25.988+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yat�r�ld�: hesap=5666951965, tutar=0.0
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/accounts/5666951965/deposit
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"12"]
+             Body = {"amount":0}
+    Session Attrs = {}
+
+Handler:
+             Type = tr.edu.sakarya.bil002.controller.AccountController
+           Method = tr.edu.sakarya.bil002.controller.AccountController#deposit(String, DepositRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"id":5,"accountNumber":"5666951965","ownerName":"MockMvc Test","balance":100.0,"status":"ACTIVE","accountType":"STANDARD","createdAt":"2026-12-13T11:31:25.976092","updatedAt":"2026-12-13T11:31:25.976092"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+2026-12-13T11:31:26.000+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 1816796556 (STANDARD)
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/accounts
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"71"]
+             Body = {"ownerName":"MockMvc","accountType":"STANDARD","initialBalance":-0.01}
+    Session Attrs = {}
+
+Handler:
+             Type = tr.edu.sakarya.bil002.controller.AccountController
+           Method = tr.edu.sakarya.bil002.controller.AccountController#createAccount(AccountCreateRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"id":6,"accountNumber":"1816796556","ownerName":"MockMvc","balance":-0.01,"status":"ACTIVE","accountType":"STANDARD","createdAt":"2026-12-13T11:31:25.9993833","updatedAt":"2026-12-13T11:31:25.9993833"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/accounts/0000000000
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = tr.edu.sakarya.bil002.controller.AccountController
+           Method = tr.edu.sakarya.bil002.controller.AccountController#getAccount(String)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = []
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 7, Failures: 7, Errors: 0, Skipped: 0, Time elapsed: 1.356 s <<< FAILURE! -- in tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest
+[ERROR] tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest.secondFreeze409 -- Time elapsed: 0.326 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<409> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest.secondFreeze409(AccountControllerIntegrationTest.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest.exactWithdrawal200 -- Time elapsed: 0.179 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<422>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest.exactWithdrawal200(AccountControllerIntegrationTest.java:96)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest.fundedClose409 -- Time elapsed: 0.017 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<409> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest.fundedClose409(AccountControllerIntegrationTest.java:120)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest.selfTransfer400 -- Time elapsed: 0.048 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<400> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest.selfTransfer400(AccountControllerIntegrationTest.java:167)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest.zeroDeposit400 -- Time elapsed: 0.018 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<400> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest.zeroDeposit400(AccountControllerIntegrationTest.java:66)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest.createAccount_negativeBalance400 -- Time elapsed: 0.012 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<400> but was:<201>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest.createAccount_negativeBalance400(AccountControllerIntegrationTest.java:41)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest.getAccount_bulunamayan_404Donmeli -- Time elapsed: 0.011 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<404> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest.getAccount_bulunamayan_404Donmeli(AccountControllerIntegrationTest.java:23)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[INFO] Running tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest
+2026-12-13T11:31:26.023+03:00  INFO 16992 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest]: AccountServiceWhiteBoxTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-13T11:31:26.033+03:00  INFO 16992 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest
+2026-12-13T11:31:26.045+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 2479889756 (PREMIUM)
+2026-12-13T11:31:26.064+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 4318179819 (STANDARD)
+2026-12-13T11:31:26.076+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 3761991469 (STANDARD)
+2026-12-13T11:31:26.092+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 8797104809 (STANDARD)
+2026-12-13T11:31:26.099+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=8797104809, tip=INTEREST, tutar=2.0
+2026-12-13T11:31:26.099+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Faiz uyguland�: hesap=8797104809, faiz=2.0
+2026-12-13T11:31:26.109+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 9577427433 (PREMIUM)
+2026-12-13T11:31:26.114+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=9577427433, tip=INTEREST, tutar=4.0
+2026-12-13T11:31:26.115+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Faiz uyguland�: hesap=9577427433, faiz=4.0
+[ERROR] Tests run: 5, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 0.103 s <<< FAILURE! -- in tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest
+[ERROR] tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest.withdraw_gunlukLimitKontrol_premium -- Time elapsed: 0.018 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception thrown: tr.edu.sakarya.bil002.exception.LimitExceededException: G�nl�k �ekim limiti a��ld�: 20000.0 TL
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:75)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:58)
+	at org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3228)
+	at tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest.withdraw_gunlukLimitKontrol_premium(AccountServiceWhiteBoxTest.java:33)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: tr.edu.sakarya.bil002.exception.LimitExceededException: G�nl�k �ekim limiti a��ld�: 20000.0 TL
+	at tr.edu.sakarya.bil002.service.AccountService.checkDailyWithdrawalLimit(AccountService.java:217)
+	at tr.edu.sakarya.bil002.service.AccountService.withdraw(AccountService.java:99)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:355)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:379)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:720)
+	at tr.edu.sakarya.bil002.service.AccountService$$SpringCGLIB$$0.withdraw(<generated>)
+	at tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest.lambda$withdraw_gunlukLimitKontrol_premium$1(AccountServiceWhiteBoxTest.java:33)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:71)
+	... 6 more
+
+[ERROR] tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest.previousDayWithdrawalsDoNotUseTodaysLimit -- Time elapsed: 0.013 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <0.0> but was: <5000.0>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:86)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:81)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1014)
+	at tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest.previousDayWithdrawalsDoNotUseTodaysLimit(AccountServiceWhiteBoxTest.java:77)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest.previousDayDoesNotBlockNewWithdrawal -- Time elapsed: 0.014 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception thrown: tr.edu.sakarya.bil002.exception.LimitExceededException: G�nl�k �ekim limiti a��ld�: 5000.0 TL
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:75)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:58)
+	at org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3228)
+	at tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest.previousDayDoesNotBlockNewWithdrawal(AccountServiceWhiteBoxTest.java:82)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: tr.edu.sakarya.bil002.exception.LimitExceededException: G�nl�k �ekim limiti a��ld�: 5000.0 TL
+	at tr.edu.sakarya.bil002.service.AccountService.checkDailyWithdrawalLimit(AccountService.java:221)
+	at tr.edu.sakarya.bil002.service.AccountService.withdraw(AccountService.java:99)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:355)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:379)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:720)
+	at tr.edu.sakarya.bil002.service.AccountService$$SpringCGLIB$$0.withdraw(<generated>)
+	at tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest.lambda$previousDayDoesNotBlockNewWithdrawal$13(AccountServiceWhiteBoxTest.java:82)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:71)
+	... 6 more
+
+[ERROR] tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest.calculateInterest_standartHesap_dogruFaiz -- Time elapsed: 0.017 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <1002.5> but was: <1002.0>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:86)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:81)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1014)
+	at tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest.calculateInterest_standartHesap_dogruFaiz(AccountServiceWhiteBoxTest.java:21)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest.calculateInterest_premiumHesap_dogruFaiz -- Time elapsed: 0.014 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <1004.17> but was: <1004.0>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:86)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:81)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1014)
+	at tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest.calculateInterest_premiumHesap_dogruFaiz(AccountServiceWhiteBoxTest.java:25)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[INFO] Running tr.edu.sakarya.bil002.bdd.CucumberRunnerTest
+[INFO] Running io.cucumber.junit.platform.engine.CucumberTestEngine
+2026-12-13T11:31:26.604+03:00  INFO 16992 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-13T11:31:26.610+03:00  INFO 16992 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
+
+@hata
+Scenario Outline: H-11 Faiz kurusa yuvarlanarak bakiyeye eklenir # src/test/resources/features/faiz.feature:11
+2026-12-13T11:31:26.663+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 7397345368 (STANDARD)
+  Given a STANDARD account has 1000 TL                           # tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)
+2026-12-13T11:31:26.669+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=7397345368, tip=INTEREST, tutar=2.0
+2026-12-13T11:31:26.669+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Faiz uyguland�: hesap=7397345368, faiz=2.0
+  When monthly interest is applied                               # tr.edu.sakarya.bil002.bdd.BankSteps.interest()
+  Then the operation succeeds                                    # tr.edu.sakarya.bil002.bdd.BankSteps.success()
+  And the first account balance is 1002.50 TL                    # tr.edu.sakarya.bil002.bdd.BankSteps.firstBalance(double)
+      org.opentest4j.AssertionFailedError: expected: <1002.5> but was: <1002.0>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:86)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:81)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1014)
+	at tr.edu.sakarya.bil002.bdd.BankSteps.firstBalance(BankSteps.java:33)
+	at ✽.the first account balance is 1002.50 TL(file:///C:/projeler/bil002/bankaccount/src/test/resources/features/faiz.feature:8)
+
+2026-12-13T11:31:26.684+03:00  INFO 16992 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-13T11:31:26.685+03:00  INFO 16992 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
+
+@hata
+Scenario Outline: H-11 Faiz kurusa yuvarlanarak bakiyeye eklenir # src/test/resources/features/faiz.feature:12
+2026-12-13T11:31:26.692+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 3712159018 (PREMIUM)
+  Given a PREMIUM account has 1000 TL                            # tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)
+2026-12-13T11:31:26.696+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=3712159018, tip=INTEREST, tutar=4.0
+2026-12-13T11:31:26.696+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Faiz uyguland�: hesap=3712159018, faiz=4.0
+  When monthly interest is applied                               # tr.edu.sakarya.bil002.bdd.BankSteps.interest()
+  Then the operation succeeds                                    # tr.edu.sakarya.bil002.bdd.BankSteps.success()
+  And the first account balance is 1004.17 TL                    # tr.edu.sakarya.bil002.bdd.BankSteps.firstBalance(double)
+      org.opentest4j.AssertionFailedError: expected: <1004.17> but was: <1004.0>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:86)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:81)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1014)
+	at tr.edu.sakarya.bil002.bdd.BankSteps.firstBalance(BankSteps.java:33)
+	at ✽.the first account balance is 1004.17 TL(file:///C:/projeler/bil002/bankaccount/src/test/resources/features/faiz.feature:8)
+
+2026-12-13T11:31:26.707+03:00  INFO 16992 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-13T11:31:26.708+03:00  INFO 16992 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
+
+@hata
+Scenario: H-06 Bakiyeli hesap kapatilamaz             # src/test/resources/features/hesap_durumu.feature:16
+2026-12-13T11:31:26.714+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 9584781972 (STANDARD)
+  Given a STANDARD account has 1 TL                   # tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)
+2026-12-13T11:31:26.717+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap kapat�ld�: 9584781972
+  When the customer closes the account                # tr.edu.sakarya.bil002.bdd.BankSteps.close()
+  Then the operation is rejected due to account state # tr.edu.sakarya.bil002.bdd.BankSteps.conflict()
+      org.opentest4j.AssertionFailedError: Unexpected null value, expected: <tr.edu.sakarya.bil002.exception.InvalidAccountStateException> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)
+	at org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3583)
+	at tr.edu.sakarya.bil002.bdd.BankSteps.conflict(BankSteps.java:32)
+	at ✽.the operation is rejected due to account state(file:///C:/projeler/bil002/bankaccount/src/test/resources/features/hesap_durumu.feature:19)
+
+2026-12-13T11:31:26.722+03:00  INFO 16992 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-13T11:31:26.722+03:00  INFO 16992 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
+
+@hata
+Scenario: H-08 Donuk hesaptan para cekilemez          # src/test/resources/features/hesap_durumu.feature:22
+2026-12-13T11:31:26.729+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 7502765367 (STANDARD)
+  Given a STANDARD account has 100 TL                 # tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)
+2026-12-13T11:31:26.731+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 7502765367
+  And the first account is frozen                     # tr.edu.sakarya.bil002.bdd.BankSteps.frozen()
+2026-12-13T11:31:26.738+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=7502765367, tip=WITHDRAWAL, tutar=1.0
+2026-12-13T11:31:26.738+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para �ekildi: hesap=7502765367, tutar=1.0
+  When the customer withdraws 1 TL                    # tr.edu.sakarya.bil002.bdd.BankSteps.withdraw(double)
+  Then the operation is rejected due to account state # tr.edu.sakarya.bil002.bdd.BankSteps.conflict()
+      org.opentest4j.AssertionFailedError: Unexpected null value, expected: <tr.edu.sakarya.bil002.exception.InvalidAccountStateException> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)
+	at org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3583)
+	at tr.edu.sakarya.bil002.bdd.BankSteps.conflict(BankSteps.java:32)
+	at ✽.the operation is rejected due to account state(file:///C:/projeler/bil002/bankaccount/src/test/resources/features/hesap_durumu.feature:26)
+
+2026-12-13T11:31:26.745+03:00  INFO 16992 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-13T11:31:26.745+03:00  INFO 16992 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
+
+@hata
+Scenario: H-04 Bakiyenin tamami cekilebilir # src/test/resources/features/para_cekme.feature:14
+2026-12-13T11:31:26.753+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 8053280065 (STANDARD)
+  Given a STANDARD account has 100 TL       # tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)
+  When the customer withdraws 100 TL        # tr.edu.sakarya.bil002.bdd.BankSteps.withdraw(double)
+  Then the operation succeeds               # tr.edu.sakarya.bil002.bdd.BankSteps.success()
+      org.opentest4j.AssertionFailedError: expected: <null> but was: <tr.edu.sakarya.bil002.exception.InsufficientBalanceException: Yetersiz bakiye>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertNull.failNotNull(AssertNull.java:50)
+	at org.junit.jupiter.api.AssertNull.assertNull(AssertNull.java:35)
+	at org.junit.jupiter.api.AssertNull.assertNull(AssertNull.java:30)
+	at org.junit.jupiter.api.Assertions.assertNull(Assertions.java:279)
+	at tr.edu.sakarya.bil002.bdd.BankSteps.success(BankSteps.java:30)
+	at ✽.the operation succeeds(file:///C:/projeler/bil002/bankaccount/src/test/resources/features/para_cekme.feature:17)
+
+  And the first account balance is 0 TL     # tr.edu.sakarya.bil002.bdd.BankSteps.firstBalance(double)
+2026-12-13T11:31:26.762+03:00  INFO 16992 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-13T11:31:26.763+03:00  INFO 16992 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
+
+@hata
+Scenario: H-02 Sifir TL yatirma reddedilir        # src/test/resources/features/para_yatirma.feature:14
+2026-12-13T11:31:26.770+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 4570160740 (STANDARD)
+  Given a STANDARD account has 100 TL             # tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)
+2026-12-13T11:31:26.774+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=4570160740, tip=DEPOSIT, tutar=0.0
+2026-12-13T11:31:26.774+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yat�r�ld�: hesap=4570160740, tutar=0.0
+  When the customer deposits 0 TL                 # tr.edu.sakarya.bil002.bdd.BankSteps.deposit(double)
+  Then the operation is rejected as invalid input # tr.edu.sakarya.bil002.bdd.BankSteps.invalid()
+      org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalArgumentException> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)
+	at org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3583)
+	at tr.edu.sakarya.bil002.bdd.BankSteps.invalid(BankSteps.java:31)
+	at ✽.the operation is rejected as invalid input(file:///C:/projeler/bil002/bankaccount/src/test/resources/features/para_yatirma.feature:17)
+
+2026-12-13T11:31:26.778+03:00  INFO 16992 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-13T11:31:26.779+03:00  INFO 16992 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
+
+@hata
+Scenario: H-03 Reddedilen yatirma FAILED olarak kaydedilir # src/test/resources/features/para_yatirma.feature:20
+2026-12-13T11:31:26.784+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 7181651061 (STANDARD)
+  Given a STANDARD account has 100 TL                      # tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)
+  When the customer deposits -1 TL                         # tr.edu.sakarya.bil002.bdd.BankSteps.deposit(double)
+  Then the operation is rejected as invalid input          # tr.edu.sakarya.bil002.bdd.BankSteps.invalid()
+  And a failed deposit is present in the history           # tr.edu.sakarya.bil002.bdd.BankSteps.failedHistory()
+      org.opentest4j.AssertionFailedError: expected: <1> but was: <0>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+	at tr.edu.sakarya.bil002.bdd.BankSteps.failedHistory(BankSteps.java:37)
+	at ✽.a failed deposit is present in the history(file:///C:/projeler/bil002/bankaccount/src/test/resources/features/para_yatirma.feature:24)
+
+2026-12-13T11:31:26.797+03:00  INFO 16992 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-13T11:31:26.798+03:00  INFO 16992 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
+
+@hata
+Scenario: H-09 Donuk hedefe transfer reddedilir          # src/test/resources/features/transfer.feature:12
+2026-12-13T11:31:26.805+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 6271430660 (STANDARD)
+  Given a STANDARD account has 100 TL                    # tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)
+2026-12-13T11:31:26.807+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 3492806403 (STANDARD)
+  And another account holds 0 TL                         # tr.edu.sakarya.bil002.bdd.BankSteps.second(double)
+2026-12-13T11:31:26.809+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 3492806403
+  And the second account is frozen                       # tr.edu.sakarya.bil002.bdd.BankSteps.targetFrozen()
+2026-12-13T11:31:26.814+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=6271430660, tip=TRANSFER, tutar=1.0
+2026-12-13T11:31:26.815+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=3492806403, tip=TRANSFER, tutar=1.0
+2026-12-13T11:31:26.815+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Transfer tamamland�: 6271430660 -> 3492806403, tutar=1.0
+  When the customer transfers 1 TL to the second account # tr.edu.sakarya.bil002.bdd.BankSteps.transfer(double)
+  Then the operation is rejected due to account state    # tr.edu.sakarya.bil002.bdd.BankSteps.conflict()
+      org.opentest4j.AssertionFailedError: Unexpected null value, expected: <tr.edu.sakarya.bil002.exception.InvalidAccountStateException> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)
+	at org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3583)
+	at tr.edu.sakarya.bil002.bdd.BankSteps.conflict(BankSteps.java:32)
+	at ✽.the operation is rejected due to account state(file:///C:/projeler/bil002/bankaccount/src/test/resources/features/transfer.feature:17)
+
+2026-12-13T11:31:26.821+03:00  INFO 16992 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-13T11:31:26.822+03:00  INFO 16992 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
+
+@hata
+Scenario: H-10 Ayni hesaba transfer reddedilir          # src/test/resources/features/transfer.feature:20
+2026-12-13T11:31:26.827+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 3047644940 (STANDARD)
+  Given a STANDARD account has 100 TL                   # tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)
+2026-12-13T11:31:26.833+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=3047644940, tip=TRANSFER, tutar=10.0
+2026-12-13T11:31:26.834+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=3047644940, tip=TRANSFER, tutar=10.0
+2026-12-13T11:31:26.834+03:00  INFO 16992 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Transfer tamamland�: 3047644940 -> 3047644940, tutar=10.0
+  When the customer transfers 10 TL to the same account # tr.edu.sakarya.bil002.bdd.BankSteps.self(double)
+  Then the operation is rejected as invalid input       # tr.edu.sakarya.bil002.bdd.BankSteps.invalid()
+      org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalArgumentException> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)
+	at org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3583)
+	at tr.edu.sakarya.bil002.bdd.BankSteps.invalid(BankSteps.java:31)
+	at ✽.the operation is rejected as invalid input(file:///C:/projeler/bil002/bankaccount/src/test/resources/features/transfer.feature:23)
+
+[ERROR] Tests run: 9, Failures: 9, Errors: 0, Skipped: 0, Time elapsed: 0.322 s <<< FAILURE! -- in io.cucumber.junit.platform.engine.CucumberTestEngine
+[ERROR] Aylik faiz - H-11 Faiz kurusa yuvarlanarak bakiyeye eklenir - Examples.Aylik faiz - H-11 Faiz kurusa yuvarlanarak bakiyeye eklenir - Examples - Example #1.1 -- Time elapsed: 0.100 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <1002.5> but was: <1002.0>
+	at tr.edu.sakarya.bil002.bdd.BankSteps.firstBalance(BankSteps.java:33)
+	at ?.the first account balance is 1002.50 TL(file:///C:/projeler/bil002/bankaccount/src/test/resources/features/faiz.feature:8)
+
+[ERROR] Aylik faiz - H-11 Faiz kurusa yuvarlanarak bakiyeye eklenir - Examples.Aylik faiz - H-11 Faiz kurusa yuvarlanarak bakiyeye eklenir - Examples - Example #1.2 -- Time elapsed: 0.020 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <1004.17> but was: <1004.0>
+	at tr.edu.sakarya.bil002.bdd.BankSteps.firstBalance(BankSteps.java:33)
+	at ?.the first account balance is 1004.17 TL(file:///C:/projeler/bil002/bankaccount/src/test/resources/features/faiz.feature:8)
+
+[ERROR] Hesap durumu.Hesap durumu - H-06 Bakiyeli hesap kapatilamaz -- Time elapsed: 0.015 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected null value, expected: <tr.edu.sakarya.bil002.exception.InvalidAccountStateException> but was: <null>
+	at tr.edu.sakarya.bil002.bdd.BankSteps.conflict(BankSteps.java:32)
+	at ?.the operation is rejected due to account state(file:///C:/projeler/bil002/bankaccount/src/test/resources/features/hesap_durumu.feature:19)
+
+[ERROR] Hesap durumu.Hesap durumu - H-08 Donuk hesaptan para cekilemez -- Time elapsed: 0.020 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected null value, expected: <tr.edu.sakarya.bil002.exception.InvalidAccountStateException> but was: <null>
+	at tr.edu.sakarya.bil002.bdd.BankSteps.conflict(BankSteps.java:32)
+	at ?.the operation is rejected due to account state(file:///C:/projeler/bil002/bankaccount/src/test/resources/features/hesap_durumu.feature:26)
+
+[ERROR] Para cekme.Para cekme - H-04 Bakiyenin tamami cekilebilir -- Time elapsed: 0.017 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <null> but was: <tr.edu.sakarya.bil002.exception.InsufficientBalanceException: Yetersiz bakiye>
+	at tr.edu.sakarya.bil002.bdd.BankSteps.success(BankSteps.java:30)
+	at ?.the operation succeeds(file:///C:/projeler/bil002/bankaccount/src/test/resources/features/para_cekme.feature:17)
+
+[ERROR] Para yatirma.Para yatirma - H-02 Sifir TL yatirma reddedilir -- Time elapsed: 0.016 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalArgumentException> but was: <null>
+	at tr.edu.sakarya.bil002.bdd.BankSteps.invalid(BankSteps.java:31)
+	at ?.the operation is rejected as invalid input(file:///C:/projeler/bil002/bankaccount/src/test/resources/features/para_yatirma.feature:17)
+
+[ERROR] Para yatirma.Para yatirma - H-03 Reddedilen yatirma FAILED olarak kaydedilir -- Time elapsed: 0.016 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <1> but was: <0>
+	at tr.edu.sakarya.bil002.bdd.BankSteps.failedHistory(BankSteps.java:37)
+	at ?.a failed deposit is present in the history(file:///C:/projeler/bil002/bankaccount/src/test/resources/features/para_yatirma.feature:24)
+
+[ERROR] Hesaplar arasi transfer.Hesaplar arasi transfer - H-09 Donuk hedefe transfer reddedilir -- Time elapsed: 0.024 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected null value, expected: <tr.edu.sakarya.bil002.exception.InvalidAccountStateException> but was: <null>
+	at tr.edu.sakarya.bil002.bdd.BankSteps.conflict(BankSteps.java:32)
+	at ?.the operation is rejected due to account state(file:///C:/projeler/bil002/bankaccount/src/test/resources/features/transfer.feature:17)
+
+[ERROR] Hesaplar arasi transfer.Hesaplar arasi transfer - H-10 Ayni hesaba transfer reddedilir -- Time elapsed: 0.017 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalArgumentException> but was: <null>
+	at tr.edu.sakarya.bil002.bdd.BankSteps.invalid(BankSteps.java:31)
+	at ?.the operation is rejected as invalid input(file:///C:/projeler/bil002/bankaccount/src/test/resources/features/transfer.feature:23)
+
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.723 s -- in tr.edu.sakarya.bil002.bdd.CucumberRunnerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   expected: <1002.5> but was: <1002.0>
+[ERROR]   expected: <1004.17> but was: <1004.0>
+[ERROR]   Unexpected null value, expected: <tr.edu.sakarya.bil002.exception.InvalidAccountStateException> but was: <null>
+[ERROR]   Unexpected null value, expected: <tr.edu.sakarya.bil002.exception.InvalidAccountStateException> but was: <null>
+[ERROR]   Unexpected null value, expected: <tr.edu.sakarya.bil002.exception.InvalidAccountStateException> but was: <null>
+[ERROR]   Unexpected null value, expected: <java.lang.IllegalArgumentException> but was: <null>
+[ERROR]   expected: <null> but was: <tr.edu.sakarya.bil002.exception.InsufficientBalanceException: Yetersiz bakiye>
+[ERROR]   Unexpected null value, expected: <java.lang.IllegalArgumentException> but was: <null>
+[ERROR]   expected: <1> but was: <0>
+[ERROR]   AccountServiceBlackBoxTest.create_negativeBalanceRejected:183 Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+[ERROR]   AccountServiceBlackBoxTest.deposit_sifirMiktar_reddedilmeli:27 Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+[ERROR]   AccountServiceBlackBoxTest.deposit_sifirTL_sinirDegeri:51 Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+[ERROR]   AccountServiceBlackBoxTest.history_failedDeposit:279 expected: <1> but was: <0>
+[ERROR]   AccountServiceBlackBoxTest.state_frozenCannotFreezeAgain:231 Expected tr.edu.sakarya.bil002.exception.InvalidAccountStateException to be thrown, but nothing was thrown.
+[ERROR]   AccountServiceBlackBoxTest.state_fundedActiveCannotClose:225 Expected tr.edu.sakarya.bil002.exception.InvalidAccountStateException to be thrown, but nothing was thrown.
+[ERROR]   AccountServiceBlackBoxTest.state_fundedFrozenCannotClose:237 Expected tr.edu.sakarya.bil002.exception.InvalidAccountStateException to be thrown, but nothing was thrown.
+[ERROR]   AccountServiceBlackBoxTest.transfer_ayniHesap_reddedilmeli:135 Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+[ERROR]   AccountServiceBlackBoxTest.transfer_closedTarget:267 Expected tr.edu.sakarya.bil002.exception.InvalidAccountStateException to be thrown, but nothing was thrown.
+[ERROR]   AccountServiceBlackBoxTest.transfer_hedefDondurulmus_reddedilmeli:129 Expected tr.edu.sakarya.bil002.exception.InvalidAccountStateException to be thrown, but nothing was thrown.
+[ERROR]   AccountServiceBlackBoxTest.withdraw_frozenRejected:285 Expected tr.edu.sakarya.bil002.exception.InvalidAccountStateException to be thrown, but nothing was thrown.
+[ERROR]   AccountServiceBlackBoxTest.withdraw_tamBakiye_cekilebilmeli:75 Unexpected exception thrown: tr.edu.sakarya.bil002.exception.InsufficientBalanceException: Yetersiz bakiye
+[ERROR]   AccountControllerIntegrationTest.createAccount_negativeBalance400:41 Status expected:<400> but was:<201>
+[ERROR]   AccountControllerIntegrationTest.exactWithdrawal200:96 Status expected:<200> but was:<422>
+[ERROR]   AccountControllerIntegrationTest.fundedClose409:120 Status expected:<409> but was:<200>
+[ERROR]   AccountControllerIntegrationTest.getAccount_bulunamayan_404Donmeli:23 Status expected:<404> but was:<200>
+[ERROR]   AccountControllerIntegrationTest.secondFreeze409:104 Status expected:<409> but was:<200>
+[ERROR]   AccountControllerIntegrationTest.selfTransfer400:167 Status expected:<400> but was:<200>
+[ERROR]   AccountControllerIntegrationTest.zeroDeposit400:66 Status expected:<400> but was:<200>
+[ERROR]   AccountServiceWhiteBoxTest.calculateInterest_premiumHesap_dogruFaiz:25 expected: <1004.17> but was: <1004.0>
+[ERROR]   AccountServiceWhiteBoxTest.calculateInterest_standartHesap_dogruFaiz:21 expected: <1002.5> but was: <1002.0>
+[ERROR]   AccountServiceWhiteBoxTest.previousDayDoesNotBlockNewWithdrawal:82 Unexpected exception thrown: tr.edu.sakarya.bil002.exception.LimitExceededException: G�nl�k �ekim limiti a��ld�: 5000.0 TL
+[ERROR]   AccountServiceWhiteBoxTest.previousDayWithdrawalsDoNotUseTodaysLimit:77 expected: <0.0> but was: <5000.0>
+[ERROR]   AccountServiceWhiteBoxTest.withdraw_gunlukLimitKontrol_premium:33 Unexpected exception thrown: tr.edu.sakarya.bil002.exception.LimitExceededException: G�nl�k �ekim limiti a��ld�: 20000.0 TL
+[INFO] 
+[ERROR] Tests run: 33, Failures: 33, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  20.247 s
+[INFO] Finished at: 2026-12-13T11:31:27+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project bankaccount-api: There are test failures.
+[ERROR] 
+[ERROR] Please refer to C:\projeler\bil002\bankaccount\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

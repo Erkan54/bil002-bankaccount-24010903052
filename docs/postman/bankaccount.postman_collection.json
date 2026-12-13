@@ -1,0 +1,1308 @@
+{
+  "info": {
+    "name": "BIL002 BankAccount Gereksinim Testleri",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "PDF gereksinimlerine gore hazirlandi. Henuz gercek servis uzerinde calistirilmadi. Her bagimsiz senaryo kendi hesaplarini acar. API listeleme endpointi icin belgede tanimli hatali girdi yoktur; yapay hata beklentisi uretilmedi."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "API-01 Gecerli hesap olusturma",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ownerName\": \"Deniz Test\", \"accountType\": \"STANDARD\", \"initialBalance\": 100}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "const r=pm.response.json(); pm.environment.set('hesapNo',r.accountNumber); pm.test('Hesap alanlari',()=>{pm.expect(r.accountNumber).to.match(/^[1-9][0-9]{9}$/);pm.expect(r.balance).to.eql(100);pm.expect(r.status).to.eql('ACTIVE');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-02 Bos ad reddedilir",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ownerName\": \"   \", \"accountType\": \"STANDARD\", \"initialBalance\": 0}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "",
+              "pm.test('Hata govdesi', () => { const r=pm.response.json(); ['timestamp','status','error','message','path'].forEach(k=>pm.expect(r).to.have.property(k)); pm.expect(r.status).to.eql(pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-03 Gecersiz tur reddedilir",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ownerName\": \"Deniz\", \"accountType\": \"standard\", \"initialBalance\": 0}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "",
+              "pm.test('Hata govdesi', () => { const r=pm.response.json(); ['timestamp','status','error','message','path'].forEach(k=>pm.expect(r).to.have.property(k)); pm.expect(r.status).to.eql(pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-04 Negatif bakiye reddedilir",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ownerName\": \"Deniz\", \"accountType\": \"STANDARD\", \"initialBalance\": -0.01}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "",
+              "pm.test('Hata govdesi', () => { const r=pm.response.json(); ['timestamp','status','error','message','path'].forEach(k=>pm.expect(r).to.have.property(k)); pm.expect(r.status).to.eql(pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-05 Hesap listesi",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "pm.test('Liste',()=>pm.expect(pm.response.json()).to.be.an('array'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-06 Hesap sorgulama",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts/{{hesapNo}}"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base = pm.environment.get('baseUrl') || pm.collectionVariables.get('baseUrl');\nfunction create(balance, key, done) {\n  pm.sendRequest({url: base + '/api/accounts', method:'POST', header:{'Content-Type':'application/json','User-Agent':'Mozilla/5.0'},\n    body:{mode:'raw',raw:JSON.stringify({ownerName:'BIL002 Otomasyon',accountType:'STANDARD',initialBalance:balance})}},\n    (err,res) => { if(err) throw err; if(res.code!==201) throw new Error('Setup hesap acilamadi: '+res.code);\n      pm.variables.set(key,res.json().accountNumber); done(); });\n}\ncreate(100, 'hesapNo', () => {});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "pm.test('Bakiye',()=>pm.expect(pm.response.json().balance).to.eql(100));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API-07 Olmayan hesap",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts/0000000000"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "",
+              "pm.test('Hata govdesi', () => { const r=pm.response.json(); ['timestamp','status','error','message','path'].forEach(k=>pm.expect(r).to.have.property(k)); pm.expect(r.status).to.eql(pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "deposit 0.01 → 200",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts/{{hesapNo}}/deposit",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount\": 0.01}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base = pm.environment.get('baseUrl') || pm.collectionVariables.get('baseUrl');\nfunction create(balance, key, done) {\n  pm.sendRequest({url: base + '/api/accounts', method:'POST', header:{'Content-Type':'application/json','User-Agent':'Mozilla/5.0'},\n    body:{mode:'raw',raw:JSON.stringify({ownerName:'BIL002 Otomasyon',accountType:'STANDARD',initialBalance:balance})}},\n    (err,res) => { if(err) throw err; if(res.code!==201) throw new Error('Setup hesap acilamadi: '+res.code);\n      pm.variables.set(key,res.json().accountNumber); done(); });\n}\ncreate(100, 'hesapNo', () => {});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "pm.test('Yeni bakiye',()=>pm.expect(pm.response.json().balance).to.be.closeTo(100.01,0.001));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "deposit 10000 → 200",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts/{{hesapNo}}/deposit",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount\": 10000}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base = pm.environment.get('baseUrl') || pm.collectionVariables.get('baseUrl');\nfunction create(balance, key, done) {\n  pm.sendRequest({url: base + '/api/accounts', method:'POST', header:{'Content-Type':'application/json','User-Agent':'Mozilla/5.0'},\n    body:{mode:'raw',raw:JSON.stringify({ownerName:'BIL002 Otomasyon',accountType:'STANDARD',initialBalance:balance})}},\n    (err,res) => { if(err) throw err; if(res.code!==201) throw new Error('Setup hesap acilamadi: '+res.code);\n      pm.variables.set(key,res.json().accountNumber); done(); });\n}\ncreate(100, 'hesapNo', () => {});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "pm.test('Yeni bakiye',()=>pm.expect(pm.response.json().balance).to.be.closeTo(10100,0.001));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "deposit 0 → 400",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts/{{hesapNo}}/deposit",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount\": 0}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base = pm.environment.get('baseUrl') || pm.collectionVariables.get('baseUrl');\nfunction create(balance, key, done) {\n  pm.sendRequest({url: base + '/api/accounts', method:'POST', header:{'Content-Type':'application/json','User-Agent':'Mozilla/5.0'},\n    body:{mode:'raw',raw:JSON.stringify({ownerName:'BIL002 Otomasyon',accountType:'STANDARD',initialBalance:balance})}},\n    (err,res) => { if(err) throw err; if(res.code!==201) throw new Error('Setup hesap acilamadi: '+res.code);\n      pm.variables.set(key,res.json().accountNumber); done(); });\n}\ncreate(100, 'hesapNo', () => {});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/accounts/'+pm.variables.get('hesapNo'),method:'GET'},(err,res)=>{pm.test('Red bakiyeyi korur',()=>{pm.expect(err).to.eql(null);pm.expect(res.json().balance).to.eql(100);});});",
+              "pm.test('Hata govdesi', () => { const r=pm.response.json(); ['timestamp','status','error','message','path'].forEach(k=>pm.expect(r).to.have.property(k)); pm.expect(r.status).to.eql(pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "deposit 10000.01 → 422",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts/{{hesapNo}}/deposit",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount\": 10000.01}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base = pm.environment.get('baseUrl') || pm.collectionVariables.get('baseUrl');\nfunction create(balance, key, done) {\n  pm.sendRequest({url: base + '/api/accounts', method:'POST', header:{'Content-Type':'application/json','User-Agent':'Mozilla/5.0'},\n    body:{mode:'raw',raw:JSON.stringify({ownerName:'BIL002 Otomasyon',accountType:'STANDARD',initialBalance:balance})}},\n    (err,res) => { if(err) throw err; if(res.code!==201) throw new Error('Setup hesap acilamadi: '+res.code);\n      pm.variables.set(key,res.json().accountNumber); done(); });\n}\ncreate(100, 'hesapNo', () => {});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 422', () => pm.response.to.have.status(422));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/accounts/'+pm.variables.get('hesapNo'),method:'GET'},(err,res)=>{pm.test('Red bakiyeyi korur',()=>{pm.expect(err).to.eql(null);pm.expect(res.json().balance).to.eql(100);});});",
+              "pm.test('Hata govdesi', () => { const r=pm.response.json(); ['timestamp','status','error','message','path'].forEach(k=>pm.expect(r).to.have.property(k)); pm.expect(r.status).to.eql(pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "withdraw 1 → 200",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts/{{hesapNo}}/withdraw",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount\": 1}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base = pm.environment.get('baseUrl') || pm.collectionVariables.get('baseUrl');\nfunction create(balance, key, done) {\n  pm.sendRequest({url: base + '/api/accounts', method:'POST', header:{'Content-Type':'application/json','User-Agent':'Mozilla/5.0'},\n    body:{mode:'raw',raw:JSON.stringify({ownerName:'BIL002 Otomasyon',accountType:'STANDARD',initialBalance:balance})}},\n    (err,res) => { if(err) throw err; if(res.code!==201) throw new Error('Setup hesap acilamadi: '+res.code);\n      pm.variables.set(key,res.json().accountNumber); done(); });\n}\ncreate(100, 'hesapNo', () => {});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "pm.test('Yeni bakiye',()=>pm.expect(pm.response.json().balance).to.be.closeTo(99,0.001));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "withdraw 100 → 200",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts/{{hesapNo}}/withdraw",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount\": 100}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base = pm.environment.get('baseUrl') || pm.collectionVariables.get('baseUrl');\nfunction create(balance, key, done) {\n  pm.sendRequest({url: base + '/api/accounts', method:'POST', header:{'Content-Type':'application/json','User-Agent':'Mozilla/5.0'},\n    body:{mode:'raw',raw:JSON.stringify({ownerName:'BIL002 Otomasyon',accountType:'STANDARD',initialBalance:balance})}},\n    (err,res) => { if(err) throw err; if(res.code!==201) throw new Error('Setup hesap acilamadi: '+res.code);\n      pm.variables.set(key,res.json().accountNumber); done(); });\n}\ncreate(100, 'hesapNo', () => {});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "pm.test('Yeni bakiye',()=>pm.expect(pm.response.json().balance).to.be.closeTo(0,0.001));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "withdraw 100.01 → 422",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts/{{hesapNo}}/withdraw",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount\": 100.01}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base = pm.environment.get('baseUrl') || pm.collectionVariables.get('baseUrl');\nfunction create(balance, key, done) {\n  pm.sendRequest({url: base + '/api/accounts', method:'POST', header:{'Content-Type':'application/json','User-Agent':'Mozilla/5.0'},\n    body:{mode:'raw',raw:JSON.stringify({ownerName:'BIL002 Otomasyon',accountType:'STANDARD',initialBalance:balance})}},\n    (err,res) => { if(err) throw err; if(res.code!==201) throw new Error('Setup hesap acilamadi: '+res.code);\n      pm.variables.set(key,res.json().accountNumber); done(); });\n}\ncreate(100, 'hesapNo', () => {});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 422', () => pm.response.to.have.status(422));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/accounts/'+pm.variables.get('hesapNo'),method:'GET'},(err,res)=>{pm.test('Red bakiyeyi korur',()=>{pm.expect(err).to.eql(null);pm.expect(res.json().balance).to.eql(100);});});",
+              "pm.test('Hata govdesi', () => { const r=pm.response.json(); ['timestamp','status','error','message','path'].forEach(k=>pm.expect(r).to.have.property(k)); pm.expect(r.status).to.eql(pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "withdraw 0 → 400",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts/{{hesapNo}}/withdraw",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount\": 0}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base = pm.environment.get('baseUrl') || pm.collectionVariables.get('baseUrl');\nfunction create(balance, key, done) {\n  pm.sendRequest({url: base + '/api/accounts', method:'POST', header:{'Content-Type':'application/json','User-Agent':'Mozilla/5.0'},\n    body:{mode:'raw',raw:JSON.stringify({ownerName:'BIL002 Otomasyon',accountType:'STANDARD',initialBalance:balance})}},\n    (err,res) => { if(err) throw err; if(res.code!==201) throw new Error('Setup hesap acilamadi: '+res.code);\n      pm.variables.set(key,res.json().accountNumber); done(); });\n}\ncreate(100, 'hesapNo', () => {});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/accounts/'+pm.variables.get('hesapNo'),method:'GET'},(err,res)=>{pm.test('Red bakiyeyi korur',()=>{pm.expect(err).to.eql(null);pm.expect(res.json().balance).to.eql(100);});});",
+              "pm.test('Hata govdesi', () => { const r=pm.response.json(); ['timestamp','status','error','message','path'].forEach(k=>pm.expect(r).to.have.property(k)); pm.expect(r.status).to.eql(pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "freeze basarili",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts/{{hesapNo}}/freeze"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base = pm.environment.get('baseUrl') || pm.collectionVariables.get('baseUrl');\nfunction create(balance, key, done) {\n  pm.sendRequest({url: base + '/api/accounts', method:'POST', header:{'Content-Type':'application/json','User-Agent':'Mozilla/5.0'},\n    body:{mode:'raw',raw:JSON.stringify({ownerName:'BIL002 Otomasyon',accountType:'STANDARD',initialBalance:balance})}},\n    (err,res) => { if(err) throw err; if(res.code!==201) throw new Error('Setup hesap acilamadi: '+res.code);\n      pm.variables.set(key,res.json().accountNumber); done(); });\n}\ncreate(100, 'hesapNo', () => {});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "pm.test('Durum',()=>pm.expect(pm.response.json().status).to.eql('FROZEN'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "freeze olmayan hesap",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts/0000000000/freeze"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "",
+              "pm.test('Hata govdesi', () => { const r=pm.response.json(); ['timestamp','status','error','message','path'].forEach(k=>pm.expect(r).to.have.property(k)); pm.expect(r.status).to.eql(pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "unfreeze basarili",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts/{{hesapNo}}/unfreeze"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base = pm.environment.get('baseUrl') || pm.collectionVariables.get('baseUrl');\nfunction create(balance, key, done) {\n  pm.sendRequest({url: base + '/api/accounts', method:'POST', header:{'Content-Type':'application/json','User-Agent':'Mozilla/5.0'},\n    body:{mode:'raw',raw:JSON.stringify({ownerName:'BIL002 Otomasyon',accountType:'STANDARD',initialBalance:balance})}},\n    (err,res) => { if(err) throw err; if(res.code!==201) throw new Error('Setup hesap acilamadi: '+res.code);\n      pm.variables.set(key,res.json().accountNumber); done(); });\n}\ncreate(100,'hesapNo',()=>pm.sendRequest({url:base+'/api/accounts/'+pm.variables.get('hesapNo')+'/freeze',method:'POST'},(err,res)=>{if(err||res.code!==200)throw new Error('freeze setup failed');}));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "pm.test('Durum',()=>pm.expect(pm.response.json().status).to.eql('ACTIVE'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "unfreeze olmayan hesap",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts/0000000000/unfreeze"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "",
+              "pm.test('Hata govdesi', () => { const r=pm.response.json(); ['timestamp','status','error','message','path'].forEach(k=>pm.expect(r).to.have.property(k)); pm.expect(r.status).to.eql(pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "close basarili",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts/{{hesapNo}}/close"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base = pm.environment.get('baseUrl') || pm.collectionVariables.get('baseUrl');\nfunction create(balance, key, done) {\n  pm.sendRequest({url: base + '/api/accounts', method:'POST', header:{'Content-Type':'application/json','User-Agent':'Mozilla/5.0'},\n    body:{mode:'raw',raw:JSON.stringify({ownerName:'BIL002 Otomasyon',accountType:'STANDARD',initialBalance:balance})}},\n    (err,res) => { if(err) throw err; if(res.code!==201) throw new Error('Setup hesap acilamadi: '+res.code);\n      pm.variables.set(key,res.json().accountNumber); done(); });\n}\ncreate(0, 'hesapNo', () => {});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "pm.test('Durum',()=>pm.expect(pm.response.json().status).to.eql('CLOSED'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "close olmayan hesap",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts/0000000000/close"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "",
+              "pm.test('Hata govdesi', () => { const r=pm.response.json(); ['timestamp','status','error','message','path'].forEach(k=>pm.expect(r).to.have.property(k)); pm.expect(r.status).to.eql(pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "interest basarili",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts/{{hesapNo}}/interest"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base = pm.environment.get('baseUrl') || pm.collectionVariables.get('baseUrl');\nfunction create(balance, key, done) {\n  pm.sendRequest({url: base + '/api/accounts', method:'POST', header:{'Content-Type':'application/json','User-Agent':'Mozilla/5.0'},\n    body:{mode:'raw',raw:JSON.stringify({ownerName:'BIL002 Otomasyon',accountType:'STANDARD',initialBalance:balance})}},\n    (err,res) => { if(err) throw err; if(res.code!==201) throw new Error('Setup hesap acilamadi: '+res.code);\n      pm.variables.set(key,res.json().accountNumber); done(); });\n}\ncreate(100, 'hesapNo', () => {});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "pm.test('Durum',()=>pm.expect(pm.response.json().status).to.eql('ACTIVE'));pm.test('Faiz',()=>pm.expect(pm.response.json().balance).to.be.closeTo(100.25,0.001));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "interest olmayan hesap",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts/0000000000/interest"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "",
+              "pm.test('Hata govdesi', () => { const r=pm.response.json(); ['timestamp','status','error','message','path'].forEach(k=>pm.expect(r).to.have.property(k)); pm.expect(r.status).to.eql(pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bos gecmis /api/accounts/{{hesapNo}}/transactions",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts/{{hesapNo}}/transactions"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base = pm.environment.get('baseUrl') || pm.collectionVariables.get('baseUrl');\nfunction create(balance, key, done) {\n  pm.sendRequest({url: base + '/api/accounts', method:'POST', header:{'Content-Type':'application/json','User-Agent':'Mozilla/5.0'},\n    body:{mode:'raw',raw:JSON.stringify({ownerName:'BIL002 Otomasyon',accountType:'STANDARD',initialBalance:balance})}},\n    (err,res) => { if(err) throw err; if(res.code!==201) throw new Error('Setup hesap acilamadi: '+res.code);\n      pm.variables.set(key,res.json().accountNumber); done(); });\n}\ncreate(100, 'hesapNo', () => {});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "pm.test('Acilista kayit yok',()=>pm.expect(pm.response.json()).to.eql([]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Olmayan hesap gecmisi /api/accounts/{{hesapNo}}/transactions",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts/0000000000/transactions"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "",
+              "pm.test('Hata govdesi', () => { const r=pm.response.json(); ['timestamp','status','error','message','path'].forEach(k=>pm.expect(r).to.have.property(k)); pm.expect(r.status).to.eql(pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bos gecmis /api/transactions/{{hesapNo}}",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/transactions/{{hesapNo}}"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base = pm.environment.get('baseUrl') || pm.collectionVariables.get('baseUrl');\nfunction create(balance, key, done) {\n  pm.sendRequest({url: base + '/api/accounts', method:'POST', header:{'Content-Type':'application/json','User-Agent':'Mozilla/5.0'},\n    body:{mode:'raw',raw:JSON.stringify({ownerName:'BIL002 Otomasyon',accountType:'STANDARD',initialBalance:balance})}},\n    (err,res) => { if(err) throw err; if(res.code!==201) throw new Error('Setup hesap acilamadi: '+res.code);\n      pm.variables.set(key,res.json().accountNumber); done(); });\n}\ncreate(100, 'hesapNo', () => {});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "pm.test('Acilista kayit yok',()=>pm.expect(pm.response.json()).to.eql([]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Olmayan hesap gecmisi /api/transactions/{{hesapNo}}",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/transactions/0000000000"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "",
+              "pm.test('Hata govdesi', () => { const r=pm.response.json(); ['timestamp','status','error','message','path'].forEach(k=>pm.expect(r).to.have.property(k)); pm.expect(r.status).to.eql(pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transfer basarili",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/transactions/transfer",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"fromAccount\": \"{{hesapNo}}\", \"toAccount\": \"{{hedefNo}}\", \"amount\": 25}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base = pm.environment.get('baseUrl') || pm.collectionVariables.get('baseUrl');\nfunction create(balance, key, done) {\n  pm.sendRequest({url: base + '/api/accounts', method:'POST', header:{'Content-Type':'application/json','User-Agent':'Mozilla/5.0'},\n    body:{mode:'raw',raw:JSON.stringify({ownerName:'BIL002 Otomasyon',accountType:'STANDARD',initialBalance:balance})}},\n    (err,res) => { if(err) throw err; if(res.code!==201) throw new Error('Setup hesap acilamadi: '+res.code);\n      pm.variables.set(key,res.json().accountNumber); done(); });\n}\ncreate(100,'hesapNo',()=>create(0,'hedefNo',()=>{}));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "pm.test('Transfer yaniti',()=>pm.expect(pm.response.json().amount).to.eql(25));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ayni hesaba transfer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/transactions/transfer",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"fromAccount\": \"{{hesapNo}}\", \"toAccount\": \"{{hesapNo}}\", \"amount\": 1}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base = pm.environment.get('baseUrl') || pm.collectionVariables.get('baseUrl');\nfunction create(balance, key, done) {\n  pm.sendRequest({url: base + '/api/accounts', method:'POST', header:{'Content-Type':'application/json','User-Agent':'Mozilla/5.0'},\n    body:{mode:'raw',raw:JSON.stringify({ownerName:'BIL002 Otomasyon',accountType:'STANDARD',initialBalance:balance})}},\n    (err,res) => { if(err) throw err; if(res.code!==201) throw new Error('Setup hesap acilamadi: '+res.code);\n      pm.variables.set(key,res.json().accountNumber); done(); });\n}\ncreate(100, 'hesapNo', () => {});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "",
+              "pm.test('Hata govdesi', () => { const r=pm.response.json(); ['timestamp','status','error','message','path'].forEach(k=>pm.expect(r).to.have.property(k)); pm.expect(r.status).to.eql(pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Olmayan hesaba transfer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/transactions/transfer",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"fromAccount\": \"{{hesapNo}}\", \"toAccount\": \"0000000000\", \"amount\": 1}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base = pm.environment.get('baseUrl') || pm.collectionVariables.get('baseUrl');\nfunction create(balance, key, done) {\n  pm.sendRequest({url: base + '/api/accounts', method:'POST', header:{'Content-Type':'application/json','User-Agent':'Mozilla/5.0'},\n    body:{mode:'raw',raw:JSON.stringify({ownerName:'BIL002 Otomasyon',accountType:'STANDARD',initialBalance:balance})}},\n    (err,res) => { if(err) throw err; if(res.code!==201) throw new Error('Setup hesap acilamadi: '+res.code);\n      pm.variables.set(key,res.json().accountNumber); done(); });\n}\ncreate(100, 'hesapNo', () => {});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "",
+              "pm.test('Hata govdesi', () => { const r=pm.response.json(); ['timestamp','status','error','message','path'].forEach(k=>pm.expect(r).to.have.property(k)); pm.expect(r.status).to.eql(pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Aktif hesap cozulmez",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts/{{hesapNo}}/unfreeze"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base = pm.environment.get('baseUrl') || pm.collectionVariables.get('baseUrl');\nfunction create(balance, key, done) {\n  pm.sendRequest({url: base + '/api/accounts', method:'POST', header:{'Content-Type':'application/json','User-Agent':'Mozilla/5.0'},\n    body:{mode:'raw',raw:JSON.stringify({ownerName:'BIL002 Otomasyon',accountType:'STANDARD',initialBalance:balance})}},\n    (err,res) => { if(err) throw err; if(res.code!==201) throw new Error('Setup hesap acilamadi: '+res.code);\n      pm.variables.set(key,res.json().accountNumber); done(); });\n}\ncreate(100, 'hesapNo', () => {});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "",
+              "pm.test('Hata govdesi', () => { const r=pm.response.json(); ['timestamp','status','error','message','path'].forEach(k=>pm.expect(r).to.have.property(k)); pm.expect(r.status).to.eql(pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bakiyeli hesap kapanmaz",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0"
+          }
+        ],
+        "url": "{{baseUrl}}/api/accounts/{{hesapNo}}/close"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base = pm.environment.get('baseUrl') || pm.collectionVariables.get('baseUrl');\nfunction create(balance, key, done) {\n  pm.sendRequest({url: base + '/api/accounts', method:'POST', header:{'Content-Type':'application/json','User-Agent':'Mozilla/5.0'},\n    body:{mode:'raw',raw:JSON.stringify({ownerName:'BIL002 Otomasyon',accountType:'STANDARD',initialBalance:balance})}},\n    (err,res) => { if(err) throw err; if(res.code!==201) throw new Error('Setup hesap acilamadi: '+res.code);\n      pm.variables.set(key,res.json().accountNumber); done(); });\n}\ncreate(100, 'hesapNo', () => {});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+              "pm.test('JSON yanit', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "",
+              "pm.test('Hata govdesi', () => { const r=pm.response.json(); ['timestamp','status','error','message','path'].forEach(k=>pm.expect(r).to.have.property(k)); pm.expect(r.status).to.eql(pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "started": "2026-12-13T11:12:19.862422+03:00",
+  "users": 50,
+  "duration_seconds": 60,
+  "process_exit": 0,
+  "wall_seconds": 66.281,
+  "percentile_method": "nearest rank ceil(0.90*N)",
+  "load": {
+    "samples": 12166,
+    "mean_ms": 128.933,
+    "p90_ms": 137.0,
+    "throughput_per_second": 202.605,
+    "errors": 0,
+    "error_percent": 0.0,
+    "observed_seconds": 60.048
+  },
+  "labels": {
+    "Bakiye sorgu": {
+      "samples": 6072,
+      "mean_ms": 127.162,
+      "p90_ms": 135.0,
+      "throughput_per_second": 101.833,
+      "errors": 0,
+      "error_percent": 0.0,
+      "observed_seconds": 59.627
+    },
+    "Setup hesap": {
+      "samples": 1,
+      "mean_ms": 484.0,
+      "p90_ms": 484.0,
+      "throughput_per_second": 2.066,
+      "errors": 0,
+      "error_percent": 0.0,
+      "observed_seconds": 0.484
+    },
+    "Tutarlilik": {
+      "samples": 1,
+      "mean_ms": 258.0,
+      "p90_ms": 258.0,
+      "throughput_per_second": 3.876,
+      "errors": 1,
+      "error_percent": 100.0,
+      "observed_seconds": 0.258
+    },
+    "Yatirma": {
+      "samples": 6094,
+      "mean_ms": 130.697,
+      "p90_ms": 138.0,
+      "throughput_per_second": 101.485,
+      "errors": 0,
+      "error_percent": 0.0,
+      "observed_seconds": 60.048
+    }
+  },
+  "http_response_codes": {
+    "200": 12167,
+    "201": 1
+  },
+  "failures": [
+    {
+      "label": "Tutarlilik",
+      "code": "200",
+      "message": "R-2.5 G-4 expected=6094.00 actual=4775.0"
+    }
+  ],
+  "consistency": {
+    "successful_deposits": 6094,
+    "expected_balance": 6094.0,
+    "actual_balance": 4775.0,
+    "difference": -1319.0
+  },
+  "jmeter_errors": []
+}

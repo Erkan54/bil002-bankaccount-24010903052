@@ -1,0 +1,2014 @@
+{
+  "started": "2026-12-13T08:10:13.345Z",
+  "error": null,
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 32,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 52,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 32,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 58,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 32,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 101,
+      "pending": 0,
+      "failed": 14
+    },
+    "testScripts": {
+      "total": 32,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 20,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failures": [
+    {
+      "item": "API-04 Negatif bakiye reddedilir",
+      "assertion": "HTTP 400",
+      "message": "expected response to have status code 400 but got 201"
+    },
+    {
+      "item": "API-04 Negatif bakiye reddedilir",
+      "assertion": "Hata govdesi",
+      "message": "expected { id: 37, …(7) } to have property 'timestamp'"
+    },
+    {
+      "item": "API-07 Olmayan hesap",
+      "assertion": "HTTP 404",
+      "message": "expected response to have status code 404 but got 200"
+    },
+    {
+      "item": "API-07 Olmayan hesap",
+      "assertion": "JSON yanit",
+      "message": "the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string"
+    },
+    {
+      "item": "API-07 Olmayan hesap",
+      "assertion": "Hata govdesi",
+      "message": "No data, empty input at 1:1\n\n^"
+    },
+    {
+      "item": "deposit 0 → 400",
+      "assertion": "HTTP 400",
+      "message": "expected response to have status code 400 but got 200"
+    },
+    {
+      "item": "deposit 0 → 400",
+      "assertion": "Hata govdesi",
+      "message": "expected { id: 43, …(7) } to have property 'timestamp'"
+    },
+    {
+      "item": "withdraw 100 → 200",
+      "assertion": "HTTP 200",
+      "message": "expected response to have status code 200 but got 422"
+    },
+    {
+      "item": "withdraw 100 → 200",
+      "assertion": "Yeni bakiye",
+      "message": "expected undefined to be a number"
+    },
+    {
+      "item": "interest basarili",
+      "assertion": "Faiz",
+      "message": "expected 100 to be close to 100.25 +/- 0.001"
+    },
+    {
+      "item": "Ayni hesaba transfer",
+      "assertion": "HTTP 400",
+      "message": "expected response to have status code 400 but got 200"
+    },
+    {
+      "item": "Ayni hesaba transfer",
+      "assertion": "Hata govdesi",
+      "message": "expected { fromAccount: '1592334834', …(3) } to have property 'timestamp'"
+    },
+    {
+      "item": "Bakiyeli hesap kapanmaz",
+      "assertion": "HTTP 409",
+      "message": "expected response to have status code 409 but got 200"
+    },
+    {
+      "item": "Bakiyeli hesap kapanmaz",
+      "assertion": "Hata govdesi",
+      "message": "expected { id: 68, …(7) } to have property 'timestamp'"
+    }
+  ],
+  "requests": [
+    {
+      "name": "API-01 Gecerli hesap olusturma",
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\": \"Deniz Test\", \"accountType\": \"STANDARD\", \"initialBalance\": 100}",
+      "status": 201,
+      "elapsed_ms": 319,
+      "response": {
+        "id": 36,
+        "accountNumber": "4244935325",
+        "ownerName": "Deniz Test",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:12.473934127",
+        "updatedAt": "2026-12-13T08:10:12.473934127"
+      }
+    },
+    {
+      "name": "API-02 Bos ad reddedilir",
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\": \"   \", \"accountType\": \"STANDARD\", \"initialBalance\": 0}",
+      "status": 400,
+      "elapsed_ms": 131,
+      "response": {
+        "timestamp": "2026-12-13T08:10:12.849929538",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Hesap sahibi adı boş olamaz",
+        "path": "/api/accounts"
+      }
+    },
+    {
+      "name": "API-03 Gecersiz tur reddedilir",
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\": \"Deniz\", \"accountType\": \"standard\", \"initialBalance\": 0}",
+      "status": 400,
+      "elapsed_ms": 150,
+      "response": {
+        "timestamp": "2026-12-13T08:10:13.195956518",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Hesap türü STANDARD veya PREMIUM olmalıdır",
+        "path": "/api/accounts"
+      }
+    },
+    {
+      "name": "API-04 Negatif bakiye reddedilir",
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\": \"Deniz\", \"accountType\": \"STANDARD\", \"initialBalance\": -0.01}",
+      "status": 201,
+      "elapsed_ms": 129,
+      "response": {
+        "id": 37,
+        "accountNumber": "8806391325",
+        "ownerName": "Deniz",
+        "balance": -0.01,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:13.531349924",
+        "updatedAt": "2026-12-13T08:10:13.531349924"
+      }
+    },
+    {
+      "name": "API-05 Hesap listesi",
+      "method": "GET",
+      "url": "<BASE_URL>/api/accounts",
+      "status": 200,
+      "elapsed_ms": 158,
+      "response": [
+        {
+          "id": 1,
+          "accountNumber": "4097611428",
+          "ownerName": "BIL002 Test",
+          "balance": -0.01,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:09:36.355935",
+          "updatedAt": "2026-12-13T08:09:36.355935"
+        },
+        {
+          "id": 2,
+          "accountNumber": "3131942426",
+          "ownerName": "BIL002 Test",
+          "balance": 0,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:09:36.715897",
+          "updatedAt": "2026-12-13T08:09:36.715897"
+        },
+        {
+          "id": 3,
+          "accountNumber": "2335837252",
+          "ownerName": "BIL002 Test",
+          "balance": 0,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:09:37.387275",
+          "updatedAt": "2026-12-13T08:09:37.387275"
+        },
+        {
+          "id": 4,
+          "accountNumber": "6082000540",
+          "ownerName": "BIL002 Test",
+          "balance": 0,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:09:38.075717",
+          "updatedAt": "2026-12-13T08:09:38.075717"
+        },
+        {
+          "id": 5,
+          "accountNumber": "4018167831",
+          "ownerName": "BIL002 Test",
+          "balance": 0.01,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:09:38.758546",
+          "updatedAt": "2026-12-13T08:09:38.758546"
+        },
+        {
+          "id": 6,
+          "accountNumber": "8330822352",
+          "ownerName": "BIL002 Test",
+          "balance": 15000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:09:39.385827",
+          "updatedAt": "2026-12-13T08:09:39.385827"
+        },
+        {
+          "id": 7,
+          "accountNumber": "1802866721",
+          "ownerName": "BIL002 CREATE-UNIQUE",
+          "balance": 100,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:09:40.043174",
+          "updatedAt": "2026-12-13T08:09:40.043174"
+        },
+        {
+          "id": 8,
+          "accountNumber": "8971142148",
+          "ownerName": "BIL002 CREATE-UNIQUE",
+          "balance": 100,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:09:40.328425",
+          "updatedAt": "2026-12-13T08:09:40.328425"
+        },
+        {
+          "id": 9,
+          "accountNumber": "9807034386",
+          "ownerName": "BIL002 CREATE-UNIQUE",
+          "balance": 100,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:09:40.641077",
+          "updatedAt": "2026-12-13T08:09:40.641077"
+        },
+        {
+          "id": 10,
+          "accountNumber": "6809301801",
+          "ownerName": "BIL002 DEPOSIT-STANDARD-01",
+          "balance": 100,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:09:40.952097",
+          "updatedAt": "2026-12-13T08:09:40.952097"
+        },
+        {
+          "id": 11,
+          "accountNumber": "2732423263",
+          "ownerName": "BIL002 DEPOSIT-STANDARD-02",
+          "balance": 100,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:09:42.332034",
+          "updatedAt": "2026-12-13T08:09:42.332034"
+        },
+        {
+          "id": 12,
+          "accountNumber": "7527570559",
+          "ownerName": "BIL002 DEPOSIT-STANDARD-03",
+          "balance": 100.01,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:09:43.503787",
+          "updatedAt": "2026-12-13T08:09:43.819825"
+        },
+        {
+          "id": 13,
+          "accountNumber": "1053504765",
+          "ownerName": "BIL002 DEPOSIT-STANDARD-04",
+          "balance": 10099.99,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:09:44.774122",
+          "updatedAt": "2026-12-13T08:09:45.112506"
+        },
+        {
+          "id": 14,
+          "accountNumber": "3486148063",
+          "ownerName": "BIL002 DEPOSIT-STANDARD-05",
+          "balance": 10100,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:09:45.993845",
+          "updatedAt": "2026-12-13T08:09:46.329711"
+        },
+        {
+          "id": 15,
+          "accountNumber": "5892627900",
+          "ownerName": "BIL002 DEPOSIT-STANDARD-06",
+          "balance": 100,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:09:47.333778",
+          "updatedAt": "2026-12-13T08:09:47.333778"
+        },
+        {
+          "id": 16,
+          "accountNumber": "9968682404",
+          "ownerName": "BIL002 DEPOSIT-PREMIUM-01",
+          "balance": 100,
+          "status": "ACTIVE",
+          "accountType": "PREMIUM",
+          "createdAt": "2026-12-13T08:09:48.52353",
+          "updatedAt": "2026-12-13T08:09:48.52353"
+        },
+        {
+          "id": 17,
+          "accountNumber": "5303279167",
+          "ownerName": "BIL002 DEPOSIT-PREMIUM-02",
+          "balance": 100,
+          "status": "ACTIVE",
+          "accountType": "PREMIUM",
+          "createdAt": "2026-12-13T08:09:49.73093",
+          "updatedAt": "2026-12-13T08:09:49.73093"
+        },
+        {
+          "id": 18,
+          "accountNumber": "1169495607",
+          "ownerName": "BIL002 DEPOSIT-PREMIUM-03",
+          "balance": 100.01,
+          "status": "ACTIVE",
+          "accountType": "PREMIUM",
+          "createdAt": "2026-12-13T08:09:51.074381",
+          "updatedAt": "2026-12-13T08:09:51.382332"
+        },
+        {
+          "id": 19,
+          "accountNumber": "9859007892",
+          "ownerName": "BIL002 DEPOSIT-PREMIUM-04",
+          "balance": 50099.99,
+          "status": "ACTIVE",
+          "accountType": "PREMIUM",
+          "createdAt": "2026-12-13T08:09:52.416197",
+          "updatedAt": "2026-12-13T08:09:52.724653"
+        },
+        {
+          "id": 20,
+          "accountNumber": "3187117110",
+          "ownerName": "BIL002 DEPOSIT-PREMIUM-05",
+          "balance": 50100,
+          "status": "ACTIVE",
+          "accountType": "PREMIUM",
+          "createdAt": "2026-12-13T08:09:53.694728",
+          "updatedAt": "2026-12-13T08:09:53.981872"
+        },
+        {
+          "id": 21,
+          "accountNumber": "3208812404",
+          "ownerName": "BIL002 DEPOSIT-PREMIUM-06",
+          "balance": 100,
+          "status": "ACTIVE",
+          "accountType": "PREMIUM",
+          "createdAt": "2026-12-13T08:09:54.895219",
+          "updatedAt": "2026-12-13T08:09:54.895219"
+        },
+        {
+          "id": 22,
+          "accountNumber": "6462530881",
+          "ownerName": "BIL002 WITHDRAW-AMOUNT-01",
+          "balance": 100,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:09:56.10425",
+          "updatedAt": "2026-12-13T08:09:56.10425"
+        },
+        {
+          "id": 23,
+          "accountNumber": "6077827352",
+          "ownerName": "BIL002 WITHDRAW-AMOUNT-02",
+          "balance": 100,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:09:57.348168",
+          "updatedAt": "2026-12-13T08:09:57.348168"
+        },
+        {
+          "id": 24,
+          "accountNumber": "7915661153",
+          "ownerName": "BIL002 WITHDRAW-AMOUNT-03",
+          "balance": 99.99,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:09:58.549618",
+          "updatedAt": "2026-12-13T08:09:58.836621"
+        },
+        {
+          "id": 25,
+          "accountNumber": "1767574453",
+          "ownerName": "BIL002 WITHDRAW-AMOUNT-04",
+          "balance": 0.010000000000005116,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:09:59.791843",
+          "updatedAt": "2026-12-13T08:10:00.107294"
+        },
+        {
+          "id": 26,
+          "accountNumber": "1150853396",
+          "ownerName": "BIL002 WITHDRAW-AMOUNT-05",
+          "balance": 100,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:10:00.993783",
+          "updatedAt": "2026-12-13T08:10:00.993783"
+        },
+        {
+          "id": 27,
+          "accountNumber": "3638115990",
+          "ownerName": "BIL002 WITHDRAW-AMOUNT-06",
+          "balance": 100,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:10:02.271517",
+          "updatedAt": "2026-12-13T08:10:02.271517"
+        },
+        {
+          "id": 28,
+          "accountNumber": "2733297145",
+          "ownerName": "BIL002 DAILY-STANDARD-01",
+          "balance": 95000.01,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:10:03.626973",
+          "updatedAt": "2026-12-13T08:10:03.92925"
+        },
+        {
+          "id": 29,
+          "accountNumber": "2861310166",
+          "ownerName": "BIL002 DAILY-STANDARD-02",
+          "balance": 95000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:10:04.545861",
+          "updatedAt": "2026-12-13T08:10:04.872174"
+        },
+        {
+          "id": 30,
+          "accountNumber": "7247890964",
+          "ownerName": "BIL002 DAILY-STANDARD-03",
+          "balance": 100000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:10:05.497226",
+          "updatedAt": "2026-12-13T08:10:05.497226"
+        },
+        {
+          "id": 31,
+          "accountNumber": "1844975286",
+          "ownerName": "BIL002 DAILY-STANDARD-ACCUMULATED",
+          "balance": 95000,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:10:07.377288",
+          "updatedAt": "2026-12-13T08:10:08.010121"
+        },
+        {
+          "id": 32,
+          "accountNumber": "6373103039",
+          "ownerName": "BIL002 DAILY-PREMIUM-01",
+          "balance": 80000.01,
+          "status": "ACTIVE",
+          "accountType": "PREMIUM",
+          "createdAt": "2026-12-13T08:10:08.917608",
+          "updatedAt": "2026-12-13T08:10:09.211395"
+        },
+        {
+          "id": 33,
+          "accountNumber": "9649040545",
+          "ownerName": "BIL002 DAILY-PREMIUM-02",
+          "balance": 100000,
+          "status": "ACTIVE",
+          "accountType": "PREMIUM",
+          "createdAt": "2026-12-13T08:10:09.787626",
+          "updatedAt": "2026-12-13T08:10:09.787626"
+        },
+        {
+          "id": 34,
+          "accountNumber": "2587691054",
+          "ownerName": "BIL002 DAILY-PREMIUM-03",
+          "balance": 100000,
+          "status": "ACTIVE",
+          "accountType": "PREMIUM",
+          "createdAt": "2026-12-13T08:10:10.67475",
+          "updatedAt": "2026-12-13T08:10:10.67475"
+        },
+        {
+          "id": 35,
+          "accountNumber": "7833427897",
+          "ownerName": "BIL002 DAILY-PREMIUM-ACCUMULATED",
+          "balance": 80000.99,
+          "status": "ACTIVE",
+          "accountType": "PREMIUM",
+          "createdAt": "2026-12-13T08:10:11.567622",
+          "updatedAt": "2026-12-13T08:10:13.55333"
+        },
+        {
+          "id": 36,
+          "accountNumber": "4244935325",
+          "ownerName": "Deniz Test",
+          "balance": 100,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:10:12.473934",
+          "updatedAt": "2026-12-13T08:10:12.473934"
+        },
+        {
+          "id": 37,
+          "accountNumber": "8806391325",
+          "ownerName": "Deniz",
+          "balance": -0.01,
+          "status": "ACTIVE",
+          "accountType": "STANDARD",
+          "createdAt": "2026-12-13T08:10:13.53135",
+          "updatedAt": "2026-12-13T08:10:13.53135"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\":\"BIL002 Otomasyon\",\"accountType\":\"STANDARD\",\"initialBalance\":100}",
+      "status": 201,
+      "elapsed_ms": 152,
+      "response": {
+        "id": 39,
+        "accountNumber": "9072872122",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:14.237270446",
+        "updatedAt": "2026-12-13T08:10:14.237270446"
+      }
+    },
+    {
+      "name": "API-06 Hesap sorgulama",
+      "method": "GET",
+      "url": "<BASE_URL>/api/accounts/9072872122",
+      "status": 200,
+      "elapsed_ms": 131,
+      "response": {
+        "id": 39,
+        "accountNumber": "9072872122",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:14.23727",
+        "updatedAt": "2026-12-13T08:10:14.23727"
+      }
+    },
+    {
+      "name": "API-07 Olmayan hesap",
+      "method": "GET",
+      "url": "<BASE_URL>/api/accounts/0000000000",
+      "status": 200,
+      "elapsed_ms": 129,
+      "response": ""
+    },
+    {
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\":\"BIL002 Otomasyon\",\"accountType\":\"STANDARD\",\"initialBalance\":100}",
+      "status": 201,
+      "elapsed_ms": 150,
+      "response": {
+        "id": 40,
+        "accountNumber": "6561700838",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:15.077866611",
+        "updatedAt": "2026-12-13T08:10:15.077866611"
+      }
+    },
+    {
+      "name": "deposit 0.01 → 200",
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts/6561700838/deposit",
+      "body": "{\"amount\": 0.01}",
+      "status": 200,
+      "elapsed_ms": 150,
+      "response": {
+        "id": 40,
+        "accountNumber": "6561700838",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100.01,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:15.077867",
+        "updatedAt": "2026-12-13T08:10:15.260897068"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\":\"BIL002 Otomasyon\",\"accountType\":\"STANDARD\",\"initialBalance\":100}",
+      "status": 201,
+      "elapsed_ms": 129,
+      "response": {
+        "id": 42,
+        "accountNumber": "3330862739",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:15.579556469",
+        "updatedAt": "2026-12-13T08:10:15.579556469"
+      }
+    },
+    {
+      "name": "deposit 10000 → 200",
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts/3330862739/deposit",
+      "body": "{\"amount\": 10000}",
+      "status": 200,
+      "elapsed_ms": 129,
+      "response": {
+        "id": 42,
+        "accountNumber": "3330862739",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 10100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:15.579556",
+        "updatedAt": "2026-12-13T08:10:15.74179542"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\":\"BIL002 Otomasyon\",\"accountType\":\"STANDARD\",\"initialBalance\":100}",
+      "status": 201,
+      "elapsed_ms": 142,
+      "response": {
+        "id": 43,
+        "accountNumber": "1319219950",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:16.076656325",
+        "updatedAt": "2026-12-13T08:10:16.076656325"
+      }
+    },
+    {
+      "name": "deposit 0 → 400",
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts/1319219950/deposit",
+      "body": "{\"amount\": 0}",
+      "status": 200,
+      "elapsed_ms": 133,
+      "response": {
+        "id": 43,
+        "accountNumber": "1319219950",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:16.076656",
+        "updatedAt": "2026-12-13T08:10:16.076656"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "<BASE_URL>/api/accounts/1319219950",
+      "status": 200,
+      "elapsed_ms": 132,
+      "response": {
+        "id": 43,
+        "accountNumber": "1319219950",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:16.076656",
+        "updatedAt": "2026-12-13T08:10:16.076656"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\":\"BIL002 Otomasyon\",\"accountType\":\"STANDARD\",\"initialBalance\":100}",
+      "status": 201,
+      "elapsed_ms": 124,
+      "response": {
+        "id": 45,
+        "accountNumber": "5246695908",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:16.690024618",
+        "updatedAt": "2026-12-13T08:10:16.690024618"
+      }
+    },
+    {
+      "name": "deposit 10000.01 → 422",
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts/5246695908/deposit",
+      "body": "{\"amount\": 10000.01}",
+      "status": 422,
+      "elapsed_ms": 152,
+      "response": {
+        "timestamp": "2026-12-13T08:10:16.863956973",
+        "status": 422,
+        "error": "Unprocessable Entity",
+        "message": "Tek seferlik para yatırma limiti aşıldı: 10000.0 TL",
+        "path": "/api/accounts/5246695908/deposit"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "<BASE_URL>/api/accounts/5246695908",
+      "status": 200,
+      "elapsed_ms": 139,
+      "response": {
+        "id": 45,
+        "accountNumber": "5246695908",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:16.690025",
+        "updatedAt": "2026-12-13T08:10:16.690025"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\":\"BIL002 Otomasyon\",\"accountType\":\"STANDARD\",\"initialBalance\":100}",
+      "status": 201,
+      "elapsed_ms": 152,
+      "response": {
+        "id": 46,
+        "accountNumber": "9904324011",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:17.357587646",
+        "updatedAt": "2026-12-13T08:10:17.357587646"
+      }
+    },
+    {
+      "name": "withdraw 1 → 200",
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts/9904324011/withdraw",
+      "body": "{\"amount\": 1}",
+      "status": 200,
+      "elapsed_ms": 140,
+      "response": {
+        "id": 46,
+        "accountNumber": "9904324011",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 99,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:17.357588",
+        "updatedAt": "2026-12-13T08:10:17.532634966"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\":\"BIL002 Otomasyon\",\"accountType\":\"STANDARD\",\"initialBalance\":100}",
+      "status": 201,
+      "elapsed_ms": 135,
+      "response": {
+        "id": 47,
+        "accountNumber": "3497746661",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:17.822840867",
+        "updatedAt": "2026-12-13T08:10:17.822840867"
+      }
+    },
+    {
+      "name": "withdraw 100 → 200",
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts/3497746661/withdraw",
+      "body": "{\"amount\": 100}",
+      "status": 422,
+      "elapsed_ms": 147,
+      "response": {
+        "timestamp": "2026-12-13T08:10:18.011869398",
+        "status": 422,
+        "error": "Unprocessable Entity",
+        "message": "Yetersiz bakiye",
+        "path": "/api/accounts/3497746661/withdraw"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\":\"BIL002 Otomasyon\",\"accountType\":\"STANDARD\",\"initialBalance\":100}",
+      "status": 201,
+      "elapsed_ms": 138,
+      "response": {
+        "id": 49,
+        "accountNumber": "2771968926",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:18.335774421",
+        "updatedAt": "2026-12-13T08:10:18.335774421"
+      }
+    },
+    {
+      "name": "withdraw 100.01 → 422",
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts/2771968926/withdraw",
+      "body": "{\"amount\": 100.01}",
+      "status": 422,
+      "elapsed_ms": 131,
+      "response": {
+        "timestamp": "2026-12-13T08:10:18.516494546",
+        "status": 422,
+        "error": "Unprocessable Entity",
+        "message": "Yetersiz bakiye",
+        "path": "/api/accounts/2771968926/withdraw"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "<BASE_URL>/api/accounts/2771968926",
+      "status": 200,
+      "elapsed_ms": 130,
+      "response": {
+        "id": 49,
+        "accountNumber": "2771968926",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:18.335774",
+        "updatedAt": "2026-12-13T08:10:18.335774"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\":\"BIL002 Otomasyon\",\"accountType\":\"STANDARD\",\"initialBalance\":100}",
+      "status": 201,
+      "elapsed_ms": 130,
+      "response": {
+        "id": 50,
+        "accountNumber": "7635645939",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:18.951193346",
+        "updatedAt": "2026-12-13T08:10:18.951193346"
+      }
+    },
+    {
+      "name": "withdraw 0 → 400",
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts/7635645939/withdraw",
+      "body": "{\"amount\": 0}",
+      "status": 400,
+      "elapsed_ms": 125,
+      "response": {
+        "timestamp": "2026-12-13T08:10:19.116323461",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Çekilecek tutar sıfırdan büyük olmalıdır",
+        "path": "/api/accounts/7635645939/withdraw"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "<BASE_URL>/api/accounts/7635645939",
+      "status": 200,
+      "elapsed_ms": 131,
+      "response": {
+        "id": 50,
+        "accountNumber": "7635645939",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:18.951193",
+        "updatedAt": "2026-12-13T08:10:18.951193"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\":\"BIL002 Otomasyon\",\"accountType\":\"STANDARD\",\"initialBalance\":100}",
+      "status": 201,
+      "elapsed_ms": 136,
+      "response": {
+        "id": 52,
+        "accountNumber": "2940200708",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:19.594315291",
+        "updatedAt": "2026-12-13T08:10:19.594315291"
+      }
+    },
+    {
+      "name": "freeze basarili",
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts/2940200708/freeze",
+      "status": 200,
+      "elapsed_ms": 130,
+      "response": {
+        "id": 52,
+        "accountNumber": "2940200708",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "FROZEN",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:19.594315",
+        "updatedAt": "2026-12-13T08:10:19.800127133"
+      }
+    },
+    {
+      "name": "freeze olmayan hesap",
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts/0000000000/freeze",
+      "status": 404,
+      "elapsed_ms": 150,
+      "response": {
+        "timestamp": "2026-12-13T08:10:20.176665493",
+        "status": 404,
+        "error": "Not Found",
+        "message": "Hesap bulunamadı: 0000000000",
+        "path": "/api/accounts/0000000000/freeze"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\":\"BIL002 Otomasyon\",\"accountType\":\"STANDARD\",\"initialBalance\":100}",
+      "status": 201,
+      "elapsed_ms": 128,
+      "response": {
+        "id": 53,
+        "accountNumber": "4516124774",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:20.510840824",
+        "updatedAt": "2026-12-13T08:10:20.510840824"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts/4516124774/freeze",
+      "status": 200,
+      "elapsed_ms": 132,
+      "response": {
+        "id": 53,
+        "accountNumber": "4516124774",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "FROZEN",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:20.510841",
+        "updatedAt": "2026-12-13T08:10:20.648230819"
+      }
+    },
+    {
+      "name": "unfreeze basarili",
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts/4516124774/unfreeze",
+      "status": 200,
+      "elapsed_ms": 131,
+      "response": {
+        "id": 53,
+        "accountNumber": "4516124774",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:20.510841",
+        "updatedAt": "2026-12-13T08:10:20.818816937"
+      }
+    },
+    {
+      "name": "unfreeze olmayan hesap",
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts/0000000000/unfreeze",
+      "status": 404,
+      "elapsed_ms": 127,
+      "response": {
+        "timestamp": "2026-12-13T08:10:21.161428773",
+        "status": 404,
+        "error": "Not Found",
+        "message": "Hesap bulunamadı: 0000000000",
+        "path": "/api/accounts/0000000000/unfreeze"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\":\"BIL002 Otomasyon\",\"accountType\":\"STANDARD\",\"initialBalance\":0}",
+      "status": 201,
+      "elapsed_ms": 129,
+      "response": {
+        "id": 55,
+        "accountNumber": "7892477083",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 0,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:21.473724389",
+        "updatedAt": "2026-12-13T08:10:21.473724389"
+      }
+    },
+    {
+      "name": "close basarili",
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts/7892477083/close",
+      "status": 200,
+      "elapsed_ms": 137,
+      "response": {
+        "id": 55,
+        "accountNumber": "7892477083",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 0,
+        "status": "CLOSED",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:21.473724",
+        "updatedAt": "2026-12-13T08:10:21.630388297"
+      }
+    },
+    {
+      "name": "close olmayan hesap",
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts/0000000000/close",
+      "status": 404,
+      "elapsed_ms": 135,
+      "response": {
+        "timestamp": "2026-12-13T08:10:21.976139636",
+        "status": 404,
+        "error": "Not Found",
+        "message": "Hesap bulunamadı: 0000000000",
+        "path": "/api/accounts/0000000000/close"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\":\"BIL002 Otomasyon\",\"accountType\":\"STANDARD\",\"initialBalance\":100}",
+      "status": 201,
+      "elapsed_ms": 127,
+      "response": {
+        "id": 56,
+        "accountNumber": "1177248585",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:22.284637149",
+        "updatedAt": "2026-12-13T08:10:22.284637149"
+      }
+    },
+    {
+      "name": "interest basarili",
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts/1177248585/interest",
+      "status": 200,
+      "elapsed_ms": 140,
+      "response": {
+        "id": 56,
+        "accountNumber": "1177248585",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:22.284637",
+        "updatedAt": "2026-12-13T08:10:22.284637"
+      }
+    },
+    {
+      "name": "interest olmayan hesap",
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts/0000000000/interest",
+      "status": 404,
+      "elapsed_ms": 150,
+      "response": {
+        "timestamp": "2026-12-13T08:10:22.811619813",
+        "status": 404,
+        "error": "Not Found",
+        "message": "Hesap bulunamadı: 0000000000",
+        "path": "/api/accounts/0000000000/interest"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\":\"BIL002 Otomasyon\",\"accountType\":\"STANDARD\",\"initialBalance\":100}",
+      "status": 201,
+      "elapsed_ms": 124,
+      "response": {
+        "id": 58,
+        "accountNumber": "5017635994",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:23.097464711",
+        "updatedAt": "2026-12-13T08:10:23.097464711"
+      }
+    },
+    {
+      "name": "Bos gecmis /api/accounts/5017635994/transactions",
+      "method": "GET",
+      "url": "<BASE_URL>/api/accounts/5017635994/transactions",
+      "status": 200,
+      "elapsed_ms": 125,
+      "response": []
+    },
+    {
+      "name": "Olmayan hesap gecmisi /api/accounts/5017635994/transactions",
+      "method": "GET",
+      "url": "<BASE_URL>/api/accounts/0000000000/transactions",
+      "status": 404,
+      "elapsed_ms": 145,
+      "response": {
+        "timestamp": "2026-12-13T08:10:23.61801737",
+        "status": 404,
+        "error": "Not Found",
+        "message": "Hesap bulunamadı: 0000000000",
+        "path": "/api/accounts/0000000000/transactions"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\":\"BIL002 Otomasyon\",\"accountType\":\"STANDARD\",\"initialBalance\":100}",
+      "status": 201,
+      "elapsed_ms": 129,
+      "response": {
+        "id": 60,
+        "accountNumber": "8264772500",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:23.932668688",
+        "updatedAt": "2026-12-13T08:10:23.932668688"
+      }
+    },
+    {
+      "name": "Bos gecmis /api/transactions/8264772500",
+      "method": "GET",
+      "url": "<BASE_URL>/api/transactions/8264772500",
+      "status": 200,
+      "elapsed_ms": 136,
+      "response": []
+    },
+    {
+      "name": "Olmayan hesap gecmisi /api/transactions/8264772500",
+      "method": "GET",
+      "url": "<BASE_URL>/api/transactions/0000000000",
+      "status": 404,
+      "elapsed_ms": 130,
+      "response": {
+        "timestamp": "2026-12-13T08:10:24.429612431",
+        "status": 404,
+        "error": "Not Found",
+        "message": "Hesap bulunamadı: 0000000000",
+        "path": "/api/transactions/0000000000"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\":\"BIL002 Otomasyon\",\"accountType\":\"STANDARD\",\"initialBalance\":100}",
+      "status": 201,
+      "elapsed_ms": 132,
+      "response": {
+        "id": 61,
+        "accountNumber": "1246465917",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:24.754880556",
+        "updatedAt": "2026-12-13T08:10:24.754880556"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\":\"BIL002 Otomasyon\",\"accountType\":\"STANDARD\",\"initialBalance\":0}",
+      "status": 201,
+      "elapsed_ms": 126,
+      "response": {
+        "id": 62,
+        "accountNumber": "3670519829",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 0,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:24.887690448",
+        "updatedAt": "2026-12-13T08:10:24.887690448"
+      }
+    },
+    {
+      "name": "Transfer basarili",
+      "method": "POST",
+      "url": "<BASE_URL>/api/transactions/transfer",
+      "body": "{\"fromAccount\": \"1246465917\", \"toAccount\": \"3670519829\", \"amount\": 25}",
+      "status": 200,
+      "elapsed_ms": 155,
+      "response": {
+        "fromAccount": "1246465917",
+        "toAccount": "3670519829",
+        "amount": 25,
+        "message": "Transfer başarılı"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\":\"BIL002 Otomasyon\",\"accountType\":\"STANDARD\",\"initialBalance\":100}",
+      "status": 201,
+      "elapsed_ms": 124,
+      "response": {
+        "id": 64,
+        "accountNumber": "1592334834",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:25.379536446",
+        "updatedAt": "2026-12-13T08:10:25.379536446"
+      }
+    },
+    {
+      "name": "Ayni hesaba transfer",
+      "method": "POST",
+      "url": "<BASE_URL>/api/transactions/transfer",
+      "body": "{\"fromAccount\": \"1592334834\", \"toAccount\": \"1592334834\", \"amount\": 1}",
+      "status": 200,
+      "elapsed_ms": 131,
+      "response": {
+        "fromAccount": "1592334834",
+        "toAccount": "1592334834",
+        "amount": 1,
+        "message": "Transfer başarılı"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\":\"BIL002 Otomasyon\",\"accountType\":\"STANDARD\",\"initialBalance\":100}",
+      "status": 201,
+      "elapsed_ms": 130,
+      "response": {
+        "id": 65,
+        "accountNumber": "6393756939",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:25.865055264",
+        "updatedAt": "2026-12-13T08:10:25.865055264"
+      }
+    },
+    {
+      "name": "Olmayan hesaba transfer",
+      "method": "POST",
+      "url": "<BASE_URL>/api/transactions/transfer",
+      "body": "{\"fromAccount\": \"6393756939\", \"toAccount\": \"0000000000\", \"amount\": 1}",
+      "status": 404,
+      "elapsed_ms": 131,
+      "response": {
+        "timestamp": "2026-12-13T08:10:26.025615437",
+        "status": 404,
+        "error": "Not Found",
+        "message": "Hesap bulunamadı: 0000000000",
+        "path": "/api/transactions/transfer"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\":\"BIL002 Otomasyon\",\"accountType\":\"STANDARD\",\"initialBalance\":100}",
+      "status": 201,
+      "elapsed_ms": 126,
+      "response": {
+        "id": 66,
+        "accountNumber": "7066343289",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:26.348552982",
+        "updatedAt": "2026-12-13T08:10:26.348552982"
+      }
+    },
+    {
+      "name": "Aktif hesap cozulmez",
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts/7066343289/unfreeze",
+      "status": 409,
+      "elapsed_ms": 148,
+      "response": {
+        "timestamp": "2026-12-13T08:10:26.526302052",
+        "status": 409,
+        "error": "Conflict",
+        "message": "Sadece dondurulmuş hesaplar aktifleştirilebilir",
+        "path": "/api/accounts/7066343289/unfreeze"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts",
+      "body": "{\"ownerName\":\"BIL002 Otomasyon\",\"accountType\":\"STANDARD\",\"initialBalance\":100}",
+      "status": 201,
+      "elapsed_ms": 120,
+      "response": {
+        "id": 68,
+        "accountNumber": "9140703391",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "ACTIVE",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:26.839046099",
+        "updatedAt": "2026-12-13T08:10:26.839046099"
+      }
+    },
+    {
+      "name": "Bakiyeli hesap kapanmaz",
+      "method": "POST",
+      "url": "<BASE_URL>/api/accounts/9140703391/close",
+      "status": 200,
+      "elapsed_ms": 131,
+      "response": {
+        "id": 68,
+        "accountNumber": "9140703391",
+        "ownerName": "BIL002 Otomasyon",
+        "balance": 100,
+        "status": "CLOSED",
+        "accountType": "STANDARD",
+        "createdAt": "2026-12-13T08:10:26.839046",
+        "updatedAt": "2026-12-13T08:10:26.988302474"
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "HTTP 201",
+      "passed": true,
+      "message": null,
+      "item": "API-01 Gecerli hesap olusturma"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "API-01 Gecerli hesap olusturma"
+    },
+    {
+      "name": "Hesap alanlari",
+      "passed": true,
+      "message": null,
+      "item": "API-01 Gecerli hesap olusturma"
+    },
+    {
+      "name": "HTTP 400",
+      "passed": true,
+      "message": null,
+      "item": "API-02 Bos ad reddedilir"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "API-02 Bos ad reddedilir"
+    },
+    {
+      "name": "Hata govdesi",
+      "passed": true,
+      "message": null,
+      "item": "API-02 Bos ad reddedilir"
+    },
+    {
+      "name": "HTTP 400",
+      "passed": true,
+      "message": null,
+      "item": "API-03 Gecersiz tur reddedilir"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "API-03 Gecersiz tur reddedilir"
+    },
+    {
+      "name": "Hata govdesi",
+      "passed": true,
+      "message": null,
+      "item": "API-03 Gecersiz tur reddedilir"
+    },
+    {
+      "name": "HTTP 400",
+      "passed": false,
+      "message": "expected response to have status code 400 but got 201",
+      "item": "API-04 Negatif bakiye reddedilir"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "API-04 Negatif bakiye reddedilir"
+    },
+    {
+      "name": "Hata govdesi",
+      "passed": false,
+      "message": "expected { id: 37, …(7) } to have property 'timestamp'",
+      "item": "API-04 Negatif bakiye reddedilir"
+    },
+    {
+      "name": "HTTP 200",
+      "passed": true,
+      "message": null,
+      "item": "API-05 Hesap listesi"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "API-05 Hesap listesi"
+    },
+    {
+      "name": "Liste",
+      "passed": true,
+      "message": null,
+      "item": "API-05 Hesap listesi"
+    },
+    {
+      "name": "HTTP 200",
+      "passed": true,
+      "message": null,
+      "item": "API-06 Hesap sorgulama"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "API-06 Hesap sorgulama"
+    },
+    {
+      "name": "Bakiye",
+      "passed": true,
+      "message": null,
+      "item": "API-06 Hesap sorgulama"
+    },
+    {
+      "name": "HTTP 404",
+      "passed": false,
+      "message": "expected response to have status code 404 but got 200",
+      "item": "API-07 Olmayan hesap"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": false,
+      "message": "the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string",
+      "item": "API-07 Olmayan hesap"
+    },
+    {
+      "name": "Hata govdesi",
+      "passed": false,
+      "message": "No data, empty input at 1:1\n\n^",
+      "item": "API-07 Olmayan hesap"
+    },
+    {
+      "name": "HTTP 200",
+      "passed": true,
+      "message": null,
+      "item": "deposit 0.01 → 200"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "deposit 0.01 → 200"
+    },
+    {
+      "name": "Yeni bakiye",
+      "passed": true,
+      "message": null,
+      "item": "deposit 0.01 → 200"
+    },
+    {
+      "name": "HTTP 200",
+      "passed": true,
+      "message": null,
+      "item": "deposit 10000 → 200"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "deposit 10000 → 200"
+    },
+    {
+      "name": "Yeni bakiye",
+      "passed": true,
+      "message": null,
+      "item": "deposit 10000 → 200"
+    },
+    {
+      "name": "HTTP 400",
+      "passed": false,
+      "message": "expected response to have status code 400 but got 200",
+      "item": "deposit 0 → 400"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "deposit 0 → 400"
+    },
+    {
+      "name": "Hata govdesi",
+      "passed": false,
+      "message": "expected { id: 43, …(7) } to have property 'timestamp'",
+      "item": "deposit 0 → 400"
+    },
+    {
+      "name": "Red bakiyeyi korur",
+      "passed": true,
+      "message": null,
+      "item": "deposit 0 → 400"
+    },
+    {
+      "name": "HTTP 422",
+      "passed": true,
+      "message": null,
+      "item": "deposit 10000.01 → 422"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "deposit 10000.01 → 422"
+    },
+    {
+      "name": "Hata govdesi",
+      "passed": true,
+      "message": null,
+      "item": "deposit 10000.01 → 422"
+    },
+    {
+      "name": "Red bakiyeyi korur",
+      "passed": true,
+      "message": null,
+      "item": "deposit 10000.01 → 422"
+    },
+    {
+      "name": "HTTP 200",
+      "passed": true,
+      "message": null,
+      "item": "withdraw 1 → 200"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "withdraw 1 → 200"
+    },
+    {
+      "name": "Yeni bakiye",
+      "passed": true,
+      "message": null,
+      "item": "withdraw 1 → 200"
+    },
+    {
+      "name": "HTTP 200",
+      "passed": false,
+      "message": "expected response to have status code 200 but got 422",
+      "item": "withdraw 100 → 200"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "withdraw 100 → 200"
+    },
+    {
+      "name": "Yeni bakiye",
+      "passed": false,
+      "message": "expected undefined to be a number",
+      "item": "withdraw 100 → 200"
+    },
+    {
+      "name": "HTTP 422",
+      "passed": true,
+      "message": null,
+      "item": "withdraw 100.01 → 422"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "withdraw 100.01 → 422"
+    },
+    {
+      "name": "Hata govdesi",
+      "passed": true,
+      "message": null,
+      "item": "withdraw 100.01 → 422"
+    },
+    {
+      "name": "Red bakiyeyi korur",
+      "passed": true,
+      "message": null,
+      "item": "withdraw 100.01 → 422"
+    },
+    {
+      "name": "HTTP 400",
+      "passed": true,
+      "message": null,
+      "item": "withdraw 0 → 400"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "withdraw 0 → 400"
+    },
+    {
+      "name": "Hata govdesi",
+      "passed": true,
+      "message": null,
+      "item": "withdraw 0 → 400"
+    },
+    {
+      "name": "Red bakiyeyi korur",
+      "passed": true,
+      "message": null,
+      "item": "withdraw 0 → 400"
+    },
+    {
+      "name": "HTTP 200",
+      "passed": true,
+      "message": null,
+      "item": "freeze basarili"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "freeze basarili"
+    },
+    {
+      "name": "Durum",
+      "passed": true,
+      "message": null,
+      "item": "freeze basarili"
+    },
+    {
+      "name": "HTTP 404",
+      "passed": true,
+      "message": null,
+      "item": "freeze olmayan hesap"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "freeze olmayan hesap"
+    },
+    {
+      "name": "Hata govdesi",
+      "passed": true,
+      "message": null,
+      "item": "freeze olmayan hesap"
+    },
+    {
+      "name": "HTTP 200",
+      "passed": true,
+      "message": null,
+      "item": "unfreeze basarili"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "unfreeze basarili"
+    },
+    {
+      "name": "Durum",
+      "passed": true,
+      "message": null,
+      "item": "unfreeze basarili"
+    },
+    {
+      "name": "HTTP 404",
+      "passed": true,
+      "message": null,
+      "item": "unfreeze olmayan hesap"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "unfreeze olmayan hesap"
+    },
+    {
+      "name": "Hata govdesi",
+      "passed": true,
+      "message": null,
+      "item": "unfreeze olmayan hesap"
+    },
+    {
+      "name": "HTTP 200",
+      "passed": true,
+      "message": null,
+      "item": "close basarili"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "close basarili"
+    },
+    {
+      "name": "Durum",
+      "passed": true,
+      "message": null,
+      "item": "close basarili"
+    },
+    {
+      "name": "HTTP 404",
+      "passed": true,
+      "message": null,
+      "item": "close olmayan hesap"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "close olmayan hesap"
+    },
+    {
+      "name": "Hata govdesi",
+      "passed": true,
+      "message": null,
+      "item": "close olmayan hesap"
+    },
+    {
+      "name": "HTTP 200",
+      "passed": true,
+      "message": null,
+      "item": "interest basarili"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "interest basarili"
+    },
+    {
+      "name": "Durum",
+      "passed": true,
+      "message": null,
+      "item": "interest basarili"
+    },
+    {
+      "name": "Faiz",
+      "passed": false,
+      "message": "expected 100 to be close to 100.25 +/- 0.001",
+      "item": "interest basarili"
+    },
+    {
+      "name": "HTTP 404",
+      "passed": true,
+      "message": null,
+      "item": "interest olmayan hesap"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "interest olmayan hesap"
+    },
+    {
+      "name": "Hata govdesi",
+      "passed": true,
+      "message": null,
+      "item": "interest olmayan hesap"
+    },
+    {
+      "name": "HTTP 200",
+      "passed": true,
+      "message": null,
+      "item": "Bos gecmis /api/accounts/{{hesapNo}}/transactions"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "Bos gecmis /api/accounts/{{hesapNo}}/transactions"
+    },
+    {
+      "name": "Acilista kayit yok",
+      "passed": true,
+      "message": null,
+      "item": "Bos gecmis /api/accounts/{{hesapNo}}/transactions"
+    },
+    {
+      "name": "HTTP 404",
+      "passed": true,
+      "message": null,
+      "item": "Olmayan hesap gecmisi /api/accounts/{{hesapNo}}/transactions"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "Olmayan hesap gecmisi /api/accounts/{{hesapNo}}/transactions"
+    },
+    {
+      "name": "Hata govdesi",
+      "passed": true,
+      "message": null,
+      "item": "Olmayan hesap gecmisi /api/accounts/{{hesapNo}}/transactions"
+    },
+    {
+      "name": "HTTP 200",
+      "passed": true,
+      "message": null,
+      "item": "Bos gecmis /api/transactions/{{hesapNo}}"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "Bos gecmis /api/transactions/{{hesapNo}}"
+    },
+    {
+      "name": "Acilista kayit yok",
+      "passed": true,
+      "message": null,
+      "item": "Bos gecmis /api/transactions/{{hesapNo}}"
+    },
+    {
+      "name": "HTTP 404",
+      "passed": true,
+      "message": null,
+      "item": "Olmayan hesap gecmisi /api/transactions/{{hesapNo}}"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "Olmayan hesap gecmisi /api/transactions/{{hesapNo}}"
+    },
+    {
+      "name": "Hata govdesi",
+      "passed": true,
+      "message": null,
+      "item": "Olmayan hesap gecmisi /api/transactions/{{hesapNo}}"
+    },
+    {
+      "name": "HTTP 200",
+      "passed": true,
+      "message": null,
+      "item": "Transfer basarili"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "Transfer basarili"
+    },
+    {
+      "name": "Transfer yaniti",
+      "passed": true,
+      "message": null,
+      "item": "Transfer basarili"
+    },
+    {
+      "name": "HTTP 400",
+      "passed": false,
+      "message": "expected response to have status code 400 but got 200",
+      "item": "Ayni hesaba transfer"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "Ayni hesaba transfer"
+    },
+    {
+      "name": "Hata govdesi",
+      "passed": false,
+      "message": "expected { fromAccount: '1592334834', …(3) } to have property 'timestamp'",
+      "item": "Ayni hesaba transfer"
+    },
+    {
+      "name": "HTTP 404",
+      "passed": true,
+      "message": null,
+      "item": "Olmayan hesaba transfer"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "Olmayan hesaba transfer"
+    },
+    {
+      "name": "Hata govdesi",
+      "passed": true,
+      "message": null,
+      "item": "Olmayan hesaba transfer"
+    },
+    {
+      "name": "HTTP 409",
+      "passed": true,
+      "message": null,
+      "item": "Aktif hesap cozulmez"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "Aktif hesap cozulmez"
+    },
+    {
+      "name": "Hata govdesi",
+      "passed": true,
+      "message": null,
+      "item": "Aktif hesap cozulmez"
+    },
+    {
+      "name": "HTTP 409",
+      "passed": false,
+      "message": "expected response to have status code 409 but got 200",
+      "item": "Bakiyeli hesap kapanmaz"
+    },
+    {
+      "name": "JSON yanit",
+      "passed": true,
+      "message": null,
+      "item": "Bakiyeli hesap kapanmaz"
+    },
+    {
+      "name": "Hata govdesi",
+      "passed": false,
+      "message": "expected { id: 68, …(7) } to have property 'timestamp'",
+      "item": "Bakiyeli hesap kapanmaz"
+    }
+  ]
+}

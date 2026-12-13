@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="tr.edu.sakarya.bil002.bdd.LiveCucumberTest" time="4.843" tests="8" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="17"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1254"/>
+    <property name="java.class.path" value="C:\projeler\bil002\bankaccount-hazirlik\target\test-classes;C:\projeler\bil002\bankaccount-hazirlik\target\classes;C:\Users\ahmet\.m2\repository\org\junit\jupiter\junit-jupiter\5.14.1\junit-jupiter-5.14.1.jar;C:\Users\ahmet\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.14.1\junit-jupiter-api-5.14.1.jar;C:\Users\ahmet\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\ahmet\.m2\repository\org\junit\platform\junit-platform-commons\1.14.1\junit-platform-commons-1.14.1.jar;C:\Users\ahmet\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.14.1\junit-jupiter-params-5.14.1.jar;C:\Users\ahmet\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.14.1\junit-jupiter-engine-5.14.1.jar;C:\Users\ahmet\.m2\repository\com\google\code\gson\gson\2.13.2\gson-2.13.2.jar;C:\Users\ahmet\.m2\repository\com\google\errorprone\error_prone_annotations\2.41.0\error_prone_annotations-2.41.0.jar;C:\Users\ahmet\.m2\repository\io\cucumber\cucumber-java\7.34.9\cucumber-java-7.34.9.jar;C:\Users\ahmet\.m2\repository\io\cucumber\cucumber-core\7.34.9\cucumber-core-7.34.9.jar;C:\Users\ahmet\.m2\repository\io\cucumber\cucumber-gherkin\7.34.9\cucumber-gherkin-7.34.9.jar;C:\Users\ahmet\.m2\repository\io\cucumber\cucumber-gherkin-messages\7.34.9\cucumber-gherkin-messages-7.34.9.jar;C:\Users\ahmet\.m2\repository\io\cucumber\gherkin\36.1.0\gherkin-36.1.0.jar;C:\Users\ahmet\.m2\repository\io\cucumber\messages\30.1.0\messages-30.1.0.jar;C:\Users\ahmet\.m2\repository\io\cucumber\messages-ndjson\0.3.7\messages-ndjson-0.3.7.jar;C:\Users\ahmet\.m2\repository\io\cucumber\pretty-formatter\2.4.1\pretty-formatter-2.4.1.jar;C:\Users\ahmet\.m2\repository\io\cucumber\query\14.7.0\query-14.7.0.jar;C:\Users\ahmet\.m2\repository\io\cucumber\teamcity-formatter\0.2.0\teamcity-formatter-0.2.0.jar;C:\Users\ahmet\.m2\repository\io\cucumber\testng-xml-formatter\0.7.0\testng-xml-formatter-0.7.0.jar;C:\Users\ahmet\.m2\repository\io\cucumber\usage-formatter\0.1.0\usage-formatter-0.1.0.jar;C:\Users\ahmet\.m2\repository\io\cucumber\tag-expressions\8.1.0\tag-expressions-8.1.0.jar;C:\Users\ahmet\.m2\repository\io\cucumber\cucumber-expressions\18.1.0\cucumber-expressions-18.1.0.jar;C:\Users\ahmet\.m2\repository\io\cucumber\cucumber-json-formatter\0.3.2\cucumber-json-formatter-0.3.2.jar;C:\Users\ahmet\.m2\repository\io\cucumber\datatable\7.34.9\datatable-7.34.9.jar;C:\Users\ahmet\.m2\repository\io\cucumber\cucumber-plugin\7.34.9\cucumber-plugin-7.34.9.jar;C:\Users\ahmet\.m2\repository\io\cucumber\docstring\7.34.9\docstring-7.34.9.jar;C:\Users\ahmet\.m2\repository\io\cucumber\html-formatter\22.3.0\html-formatter-22.3.0.jar;C:\Users\ahmet\.m2\repository\io\cucumber\junit-xml-formatter\0.11.0\junit-xml-formatter-0.11.0.jar;C:\Users\ahmet\.m2\repository\io\cucumber\ci-environment\12.0.0\ci-environment-12.0.0.jar;C:\Users\ahmet\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\ahmet\.m2\repository\io\cucumber\cucumber-junit-platform-engine\7.34.9\cucumber-junit-platform-engine-7.34.9.jar;C:\Users\ahmet\.m2\repository\org\junit\platform\junit-platform-engine\1.14.1\junit-platform-engine-1.14.1.jar;C:\Users\ahmet\.m2\repository\org\junit\platform\junit-platform-suite\1.14.1\junit-platform-suite-1.14.1.jar;C:\Users\ahmet\.m2\repository\org\junit\platform\junit-platform-suite-api\1.14.1\junit-platform-suite-api-1.14.1.jar;C:\Users\ahmet\.m2\repository\org\junit\platform\junit-platform-suite-engine\1.14.1\junit-platform-suite-engine-1.14.1.jar;C:\Users\ahmet\.m2\repository\org\junit\platform\junit-platform-suite-commons\1.14.1\junit-platform-suite-commons-1.14.1.jar;C:\Users\ahmet\.m2\repository\org\junit\platform\junit-platform-launcher\1.14.1\junit-platform-launcher-1.14.1.jar;"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Europe/Istanbul"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="17"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="TR"/>
+    <property name="sun.boot.library.path" value="C:\projeler\bil002\tools\jdk-17.0.21.1+2\bin"/>
+    <property name="sun.java.command" value="C:\Users\ahmet\AppData\Local\Temp\surefire11398150487151666059\surefirebooter-20261213111748519_3.jar C:\Users\ahmet\AppData\Local\Temp\surefire11398150487151666059 2026-12-13T11-17-48_395-jvmRun1 surefire-20261213111748519_1tmp surefire_0-20261213111748519_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\projeler\bil002\bankaccount-hazirlik\target\test-classes;C:\projeler\bil002\bankaccount-hazirlik\target\classes;C:\Users\ahmet\.m2\repository\org\junit\jupiter\junit-jupiter\5.14.1\junit-jupiter-5.14.1.jar;C:\Users\ahmet\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.14.1\junit-jupiter-api-5.14.1.jar;C:\Users\ahmet\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\ahmet\.m2\repository\org\junit\platform\junit-platform-commons\1.14.1\junit-platform-commons-1.14.1.jar;C:\Users\ahmet\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.14.1\junit-jupiter-params-5.14.1.jar;C:\Users\ahmet\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.14.1\junit-jupiter-engine-5.14.1.jar;C:\Users\ahmet\.m2\repository\com\google\code\gson\gson\2.13.2\gson-2.13.2.jar;C:\Users\ahmet\.m2\repository\com\google\errorprone\error_prone_annotations\2.41.0\error_prone_annotations-2.41.0.jar;C:\Users\ahmet\.m2\repository\io\cucumber\cucumber-java\7.34.9\cucumber-java-7.34.9.jar;C:\Users\ahmet\.m2\repository\io\cucumber\cucumber-core\7.34.9\cucumber-core-7.34.9.jar;C:\Users\ahmet\.m2\repository\io\cucumber\cucumber-gherkin\7.34.9\cucumber-gherkin-7.34.9.jar;C:\Users\ahmet\.m2\repository\io\cucumber\cucumber-gherkin-messages\7.34.9\cucumber-gherkin-messages-7.34.9.jar;C:\Users\ahmet\.m2\repository\io\cucumber\gherkin\36.1.0\gherkin-36.1.0.jar;C:\Users\ahmet\.m2\repository\io\cucumber\messages\30.1.0\messages-30.1.0.jar;C:\Users\ahmet\.m2\repository\io\cucumber\messages-ndjson\0.3.7\messages-ndjson-0.3.7.jar;C:\Users\ahmet\.m2\repository\io\cucumber\pretty-formatter\2.4.1\pretty-formatter-2.4.1.jar;C:\Users\ahmet\.m2\repository\io\cucumber\query\14.7.0\query-14.7.0.jar;C:\Users\ahmet\.m2\repository\io\cucumber\teamcity-formatter\0.2.0\teamcity-formatter-0.2.0.jar;C:\Users\ahmet\.m2\repository\io\cucumber\testng-xml-formatter\0.7.0\testng-xml-formatter-0.7.0.jar;C:\Users\ahmet\.m2\repository\io\cucumber\usage-formatter\0.1.0\usage-formatter-0.1.0.jar;C:\Users\ahmet\.m2\repository\io\cucumber\tag-expressions\8.1.0\tag-expressions-8.1.0.jar;C:\Users\ahmet\.m2\repository\io\cucumber\cucumber-expressions\18.1.0\cucumber-expressions-18.1.0.jar;C:\Users\ahmet\.m2\repository\io\cucumber\cucumber-json-formatter\0.3.2\cucumber-json-formatter-0.3.2.jar;C:\Users\ahmet\.m2\repository\io\cucumber\datatable\7.34.9\datatable-7.34.9.jar;C:\Users\ahmet\.m2\repository\io\cucumber\cucumber-plugin\7.34.9\cucumber-plugin-7.34.9.jar;C:\Users\ahmet\.m2\repository\io\cucumber\docstring\7.34.9\docstring-7.34.9.jar;C:\Users\ahmet\.m2\repository\io\cucumber\html-formatter\22.3.0\html-formatter-22.3.0.jar;C:\Users\ahmet\.m2\repository\io\cucumber\junit-xml-formatter\0.11.0\junit-xml-formatter-0.11.0.jar;C:\Users\ahmet\.m2\repository\io\cucumber\ci-environment\12.0.0\ci-environment-12.0.0.jar;C:\Users\ahmet\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\ahmet\.m2\repository\io\cucumber\cucumber-junit-platform-engine\7.34.9\cucumber-junit-platform-engine-7.34.9.jar;C:\Users\ahmet\.m2\repository\org\junit\platform\junit-platform-engine\1.14.1\junit-platform-engine-1.14.1.jar;C:\Users\ahmet\.m2\repository\org\junit\platform\junit-platform-suite\1.14.1\junit-platform-suite-1.14.1.jar;C:\Users\ahmet\.m2\repository\org\junit\platform\junit-platform-suite-api\1.14.1\junit-platform-suite-api-1.14.1.jar;C:\Users\ahmet\.m2\repository\org\junit\platform\junit-platform-suite-engine\1.14.1\junit-platform-suite-engine-1.14.1.jar;C:\Users\ahmet\.m2\repository\org\junit\platform\junit-platform-suite-commons\1.14.1\junit-platform-suite-commons-1.14.1.jar;C:\Users\ahmet\.m2\repository\org\junit\platform\junit-platform-launcher\1.14.1\junit-platform-launcher-1.14.1.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\ahmet"/>
+    <property name="user.language" value="tr"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-11-17"/>
+    <property name="java.home" value="C:\projeler\bil002\tools\jdk-17.0.21.1+2"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\projeler\bil002\bankaccount-hazirlik"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="bank.config" value="C:\projeler\bil002\private\canli.json"/>
+    <property name="surefire.real.class.path" value="C:\Users\ahmet\AppData\Local\Temp\surefire11398150487151666059\surefirebooter-20261213111748519_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="17.0.21.1+2"/>
+    <property name="user.name" value="ahmet"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="Cp1254"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-17.0.21.1+2"/>
+    <property name="localRepository" value="C:\Users\ahmet\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="C:\Users\ahmet\AppData\Local\Temp\"/>
+    <property name="java.version" value="17.0.21.1"/>
+    <property name="user.dir" value="C:\projeler\bil002\bankaccount-hazirlik"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="excludedGroups" value="hata"/>
+    <property name="native.encoding" value="Cp1254"/>
+    <property name="java.library.path" value="C:\projeler\bil002\tools\jdk-17.0.21.1+2\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\projeler\bil002\tools\jdk-17.0.21.1+2\bin;C:\Users\ahmet\.codex\tmp\arg0-windows\codex-arg09RsStA;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Users\ahmet\AppData\Local\Programs\Python\Python313\Scripts;C:\Program Files\Git\cmd;C:\Program Files\MATLAB\R2024b\bin;C:\Program Files (x86)\Incredibuild;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\dotnet\;C:\ProgramData\chocolatey\bin;C:\Program Files\nodejs\;C:\MinGW\bin;C:\Program Files (x86)\Microsoft SQL Server\160\Tools\Binn\;C:\Program Files\Microsoft SQL Server\160\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files (x86)\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files (x86)\cloudflared\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Users\ahmet\src\flutter\bin;C:\Users\ahmet\.local\bin;C:\Program Files\MySQL\MySQL Shell 8.0\bin\;C:\Users\ahmet\AppData\Local\Programs\Python\Python310\Scripts\;C:\Users\ahmet\AppData\Local\Programs\Python\Python310\;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Users\ahmet\AppData\Local\Programs\Python\Python313\Scripts\;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Users\ahmet\AppData\Local\Programs\Python\Python313\Scripts;C:\Program Files\Git\cmd;C:\Program Files\MATLAB\R2024b\bin;C:\Program Files (x86)\Incredibuild;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Users\ahmet\AppData\Local\Programs\Python\Python313\;C:\Program Files\dotnet\;C:\Program Files\nodejs\;C:\ProgramData\chocolatey\bin;C:\Users\ahmet\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\ahmet\AppData\Local\Programs\Python\Python313\;C:\Users\ahmet\AppData\Local\Programs\Python\Python313\&#10;&#10;Scripts\;C:\Users\ahmet\AppData\Local\Programs\Microsoft VS Cod;C:\Users\ahmet\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\ahmet\AppData\Roaming\npm;C:\Users\ahmet\.dotnet\tools;C:\Users\ahmet\.lmstudio\bin;C:\Users\ahmet\AppData\Local\Programs\Antigravity\bin;C:\Users\ahmet\AppData\Local\Programs\Antigravity IDE\bin;C:\Program Files\JetBrains\CLion 2026.2.3.1\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.3\bin;c:\Users\ahmet\.vscode\extensions\openai.chatgpt-26.1209.32027-win32-x64\bin\windows-x86_64;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="17.0.21.1+2"/>
+    <property name="java.specification.maintenance.version" value="1"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="61.0"/>
+  </properties>
+  <testcase name="Sifir bakiyenin faizi sifirdir" classname="LiveCucumberTest" time="0.898">
+    <system-out><![CDATA[
+&amp#27;[1mScenario:&amp#27;[22m Sifir bakiyenin faizi sifirdir  &amp#27;[90m# classpath:features/faiz.feature:14&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22ma &amp#27;[1mSTANDARD&amp#27;[22m account has &amp#27;[1m0&amp#27;[22m TL&amp#27;[39m     &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mmonthly interest is applied&amp#27;[39m      &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.interest()&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mthe operation succeeds&amp#27;[39m           &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.success()&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mthe first account balance is &amp#27;[1m0&amp#27;[22m TL&amp#27;[39m &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.firstBalance(double)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Dondurma bakiyeyi korur" classname="LiveCucumberTest" time="0.573">
+    <system-out><![CDATA[
+&amp#27;[1mScenario:&amp#27;[22m Dondurma bakiyeyi korur           &amp#27;[90m# classpath:features/hesap_durumu.feature:3&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22ma &amp#27;[1mSTANDARD&amp#27;[22m account has &amp#27;[1m100&amp#27;[22m TL&amp#27;[39m     &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe customer freezes the account&amp#27;[39m   &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.freeze()&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mthe operation succeeds&amp#27;[39m             &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.success()&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mthe first account state is &amp#27;[1mFROZEN&amp#27;[22m&amp#27;[39m   &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.state(java.lang.String)&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mthe first account balance is &amp#27;[1m100&amp#27;[22m TL&amp#27;[39m &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.firstBalance(double)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Aktif hesapta dondurma kaldirma reddedilir" classname="LiveCucumberTest" time="0.292">
+    <system-out><![CDATA[
+&amp#27;[1mScenario:&amp#27;[22m Aktif hesapta dondurma kaldirma reddedilir    &amp#27;[90m# classpath:features/hesap_durumu.feature:10&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22ma &amp#27;[1mSTANDARD&amp#27;[22m account has &amp#27;[1m0&amp#27;[22m TL&amp#27;[39m                   &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe customer unfreezes the account&amp#27;[39m             &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.unfreeze()&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mthe operation is rejected due to account state&amp#27;[39m &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.conflict()&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Example #1.1" classname="LiveCucumberTest" time="0.443">
+    <system-out><![CDATA[
+&amp#27;[1mScenario Outline:&amp#27;[22m Gecerli cekim bakiyeden dusulur &amp#27;[90m# classpath:features/para_cekme.feature:10&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22ma &amp#27;[1mSTANDARD&amp#27;[22m account has &amp#27;[1m100&amp#27;[22m TL&amp#27;[39m           &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe customer withdraws &amp#27;[1m0.01&amp#27;[22m TL&amp#27;[39m           &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.withdraw(double)&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mthe operation succeeds&amp#27;[39m                   &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.success()&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mthe first account balance is &amp#27;[1m99.99&amp#27;[22m TL&amp#27;[39m     &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.firstBalance(double)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Example #1.1" classname="LiveCucumberTest" time="0.43">
+    <system-out><![CDATA[
+&amp#27;[1mScenario Outline:&amp#27;[22m Gecerli tutarlar bakiyeye eklenir &amp#27;[90m# classpath:features/para_yatirma.feature:10&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22ma &amp#27;[1mSTANDARD&amp#27;[22m account has &amp#27;[1m100&amp#27;[22m TL&amp#27;[39m             &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe customer deposits &amp#27;[1m0.01&amp#27;[22m TL&amp#27;[39m              &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.deposit(double)&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mthe operation succeeds&amp#27;[39m                     &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.success()&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mthe first account balance is &amp#27;[1m100.01&amp#27;[22m TL&amp#27;[39m      &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.firstBalance(double)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Example #1.2" classname="LiveCucumberTest" time="0.434">
+    <system-out><![CDATA[
+&amp#27;[1mScenario Outline:&amp#27;[22m Gecerli cekim bakiyeden dusulur &amp#27;[90m# classpath:features/para_cekme.feature:11&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22ma &amp#27;[1mSTANDARD&amp#27;[22m account has &amp#27;[1m100&amp#27;[22m TL&amp#27;[39m           &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe customer withdraws &amp#27;[1m99.99&amp#27;[22m TL&amp#27;[39m          &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.withdraw(double)&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mthe operation succeeds&amp#27;[39m                   &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.success()&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mthe first account balance is &amp#27;[1m0.01&amp#27;[22m TL&amp#27;[39m      &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.firstBalance(double)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Example #1.2" classname="LiveCucumberTest" time="0.418">
+    <system-out><![CDATA[
+&amp#27;[1mScenario Outline:&amp#27;[22m Gecerli tutarlar bakiyeye eklenir &amp#27;[90m# classpath:features/para_yatirma.feature:11&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22ma &amp#27;[1mSTANDARD&amp#27;[22m account has &amp#27;[1m100&amp#27;[22m TL&amp#27;[39m             &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe customer deposits &amp#27;[1m10000&amp#27;[22m TL&amp#27;[39m             &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.deposit(double)&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mthe operation succeeds&amp#27;[39m                     &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.success()&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mthe first account balance is &amp#27;[1m10100&amp#27;[22m TL&amp#27;[39m       &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.firstBalance(double)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Farkli aktif hesaplarda toplam para korunur" classname="LiveCucumberTest" time="0.667">
+    <system-out><![CDATA[
+&amp#27;[1mScenario:&amp#27;[22m Farkli aktif hesaplarda toplam para korunur       &amp#27;[90m# classpath:features/transfer.feature:3&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22ma &amp#27;[1mSTANDARD&amp#27;[22m account has &amp#27;[1m100&amp#27;[22m TL&amp#27;[39m                     &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22manother account holds &amp#27;[1m0&amp#27;[22m TL&amp#27;[39m                          &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.second(double)&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe customer transfers &amp#27;[1m25&amp#27;[22m TL to the second account&amp#27;[39m &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.transfer(double)&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mthe operation succeeds&amp#27;[39m                             &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.success()&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mthe first account balance is &amp#27;[1m75&amp#27;[22m TL&amp#27;[39m                  &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.firstBalance(double)&amp#27;[39m
+  &amp#27;[32mâœ”&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mthe second account balance is &amp#27;[1m25&amp#27;[22m TL&amp#27;[39m                 &amp#27;[90m# tr.edu.sakarya.bil002.bdd.BankSteps.secondBalance(double)&amp#27;[39m
+]]></system-out>
+  </testcase>
+</testsuite>
