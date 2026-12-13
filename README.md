@@ -9,7 +9,7 @@ hataları bulmak ve bulgularınızı raporlamaktır. Doğru davranışın tek re
 [docs/GEREKSINIMLER.md](docs/GEREKSINIMLER.md) belgesidir.
 
 > 📘 **Başlamadan önce [docs/ODEV_REHBERI.md](docs/ODEV_REHBERI.md) belgesini okuyun.** Ödev
-> isterleri, son teslim tarihi (**20 Aralık 2026 Pazar**), dosyaların nereye konacağı, teslim
+> isterleri, son teslim tarihi (**18 Aralık 2026 Cuma (kullanıcının PDF yönergesine göre)**), dosyaların nereye konacağı, teslim
 > kuralları ve hatayı yakalayan testlerin nasıl etiketleneceği orada anlatılıyor.
 
 ---
@@ -156,3 +156,20 @@ otomatik çalışır. Sırasıyla: Checkstyle → derleme → testler (`hata` et
 zorunlu) → `hata` etiketli testler (kırmızı olması beklenir, pipeline'ı bozmaz; özeti çalışmanın
 **Summary** sayfasında) → JaCoCo raporu. Testler başarısız olsa bile JaCoCo raporu, test sonuçları
 ve Checkstyle raporu **Actions → ilgili çalışma → Artifacts** bölümünden indirilebilir.
+
+
+## Ahmet Nurullah Erkan — 24010903052 çalışması
+
+Bu repo hocanın resmî şablonundan başlatıldı. Yerel doğrulama: 83 normal test geçti; 33 hata testi mevcut kusurları yakaladı; Checkstyle 0 ihlal; service dal kapsamı %100.
+
+- [Tam rapor](docs/RAPOR.md), [sunum notları](docs/SUNUM_NOTLARI.md), [kurulum](docs/KURULUM.md).
+- Yeni TDD özelliği: GET /api/accounts/{no}/summary. Red/green/refactor ayrı commit'lerdedir. Eski kasıtlı hatalar korunur.
+- Canlı ölçümler ve 14 davranış bulgusu raporda. Token repoda bulunmaz.
+- Bu bilgisayarda `.\testleri-calistir.cmd` normal testleri çalıştırır. Diğer bilgisayarda Java 17 + Maven ile `mvn test -DexcludedGroups=hata` kullanın.
+- `mvn test -Dgroups=hata` kırmızı dönmelidir. Tam `mvn test` de kasıtlı hata testleri nedeniyle kırmızı olabilir. Ardından `mvn jacoco:report` ile iki grubun birleşik raporunu üretin.
+- `canli-java/` ayrıca seçildiğinde çalışan gerçek HTTP kabul modülüdür. `BANK_BASE_URL` veya gizli JSON dosyasını gösteren `-Dbank.config=...` gerekir; token'ı repo dosyasına yazmayın. Ana yerel testler internet gerektirmez.
+- `canli/live_acceptance.py`, `canli/run_postman.cjs` ve `canli/run_performance.py` ayrıca canlı ölçüm üretir. Newman için `npm install --prefix ../tools/newman newman` kullanılabilir.
+- Öğrenciye özel canlı örnek kapanınca yeniden başlatılmalıdır. Her senaryo yeni hesap açar.
+- Kod/rapor Codex yardımıyla hazırlandı; commit yazarı Codex olarak açıkça tutuldu.
+
+Selenium bölümü ayrı yerel repodadır: `C:\projeler\bil002\selenium-ui`. GitHub'a yayım ve BYS teslimi ayrıca yapılacaktır.

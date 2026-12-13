@@ -19,3 +19,9 @@ Thumbs.db
 
 ### Log ###
 *.log
+
+# Personal live configuration
+.env
+*.local.json
+__pycache__/
+*.pyc
