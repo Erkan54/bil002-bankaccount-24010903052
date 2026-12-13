@@ -1,0 +1,97 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------< tr.edu.sakarya.bil002:bankaccount-api >----------------
+[INFO] Building bankaccount-api 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ bankaccount-api ---
+[INFO] argLine set to -javaagent:C:\\Users\\ahmet\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\projeler\\bil002\\bankaccount\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ bankaccount-api ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ bankaccount-api ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 24 source files with javac [debug parameters release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ bankaccount-api ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ bankaccount-api ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 7 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ bankaccount-api ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running tr.edu.sakarya.bil002.integration.AccountSummaryTddTest
+11:27:08.094 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.integration.AccountSummaryTddTest]: AccountSummaryTddTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+11:27:08.389 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.integration.AccountSummaryTddTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-12-13T11:27:09.043+03:00  INFO 3252 --- [bankaccount-api] [           main] t.e.s.b.i.AccountSummaryTddTest          : Starting AccountSummaryTddTest using Java 17.0.21.1 with PID 3252 (started by ahmet in C:\projeler\bil002\bankaccount)
+2026-12-13T11:27:09.044+03:00  INFO 3252 --- [bankaccount-api] [           main] t.e.s.b.i.AccountSummaryTddTest          : No active profile set, falling back to 1 default profile: "default"
+2026-12-13T11:27:11.479+03:00  INFO 3252 --- [bankaccount-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-13T11:27:11.592+03:00  INFO 3252 --- [bankaccount-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 94 ms. Found 2 JPA repository interfaces.
+2026-12-13T11:27:13.586+03:00  INFO 3252 --- [bankaccount-api] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-13T11:27:13.798+03:00  INFO 3252 --- [bankaccount-api] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-13T11:27:13.888+03:00  INFO 3252 --- [bankaccount-api] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-13T11:27:15.067+03:00  INFO 3252 --- [bankaccount-api] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-13T11:27:15.161+03:00  INFO 3252 --- [bankaccount-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-13T11:27:15.693+03:00  INFO 3252 --- [bankaccount-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:bankdb user=SA
+2026-12-13T11:27:15.696+03:00  INFO 3252 --- [bankaccount-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-13T11:27:17.696+03:00  INFO 3252 --- [bankaccount-api] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-13T11:27:17.751+03:00  INFO 3252 --- [bankaccount-api] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-13T11:27:20.228+03:00  INFO 3252 --- [bankaccount-api] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:bankdb'
+2026-12-13T11:27:20.441+03:00  INFO 3252 --- [bankaccount-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-13T11:27:20.441+03:00  INFO 3252 --- [bankaccount-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-13T11:27:20.445+03:00  INFO 3252 --- [bankaccount-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-13T11:27:20.492+03:00  INFO 3252 --- [bankaccount-api] [           main] t.e.s.b.i.AccountSummaryTddTest          : Started AccountSummaryTddTest in 11.759 seconds (process running for 13.935)
+mvn.cmd : OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpa
+th has been appended
+At line:2 char:222
++ ... $env:Path"; & 'C:\Users\ahmet\Downloads\apache-maven-3.9.11-bin\apach ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (OpenJDK 64-Bit ...s been appended:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-12-13T11:27:21.333+03:00  INFO 3252 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 7757188304 (STANDARD)
+2026-12-13T11:27:21.911+03:00  INFO 3252 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 5181335464 (STANDARD)
+2026-12-13T11:27:21.915+03:00  INFO 3252 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 3363474168 (STANDARD)
+2026-12-13T11:27:21.937+03:00  INFO 3252 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=5181335464, tip=DEPOSIT, tutar=125.0
+2026-12-13T11:27:21.937+03:00  INFO 3252 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yat�r�ld�: hesap=5181335464, tutar=125.0
+2026-12-13T11:27:21.966+03:00  INFO 3252 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=5181335464, tip=WITHDRAWAL, tutar=20.0
+2026-12-13T11:27:21.966+03:00  INFO 3252 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para �ekildi: hesap=5181335464, tutar=20.0
+2026-12-13T11:27:22.002+03:00  INFO 3252 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=5181335464, tip=TRANSFER, tutar=50.0
+2026-12-13T11:27:22.003+03:00  INFO 3252 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=3363474168, tip=TRANSFER, tutar=50.0
+2026-12-13T11:27:22.004+03:00  INFO 3252 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Transfer tamamland�: 5181335464 -> 3363474168, tutar=50.0
+2026-12-13T11:27:22.033+03:00  INFO 3252 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : �stek reddedildi [404] /api/accounts/0000000000/summary -> Hesap bulunamad�: 0000000000
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.46 s -- in tr.edu.sakarya.bil002.integration.AccountSummaryTddTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ bankaccount-api ---
+[INFO] Loading execution data file C:\projeler\bil002\bankaccount\target\jacoco.exec
+[INFO] Analyzed bundle 'bankaccount-api' with 22 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  28.639 s
+[INFO] Finished at: 2026-12-13T11:27:23+03:00
+[INFO] ------------------------------------------------------------------------
