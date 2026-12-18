@@ -1,1766 +1,2816 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>BIL002 Rapor — Ahmet Nurullah Erkan 24010903052</title><style>
-@page { size:A4; margin:16mm 14mm; }
-body { font-family:"Segoe UI",Arial,sans-serif; font-size:10pt; line-height:1.45; color:#172033; }
-h1 { color:#143b68; font-size:20pt; margin-top:22pt; }
-h2 { color:#143b68; font-size:14pt; margin-top:18pt; }
-h3 { font-size:11pt; margin-top:14pt; }
-h1,h2,h3 { break-after:avoid; }
-p { margin:7pt 0; }
-table { border-collapse:collapse; width:100%; margin:9pt 0; font-size:8pt; table-layout:fixed; }
-th,td { border:1px solid #b9c8d9; padding:4pt; overflow-wrap:anywhere; vertical-align:top; }
-th { background:#e8eff7; }
-tr { break-inside:avoid; }
-thead { display:table-header-group; }
-img { max-width:100%; height:auto; }
-pre { background:#f3f5f8; padding:8pt; white-space:pre-wrap; overflow-wrap:anywhere; font-size:8pt; }
-code { font-family:Consolas,monospace; font-size:8pt; overflow-wrap:anywhere; }
-a { color:#174ea6; text-decoration:none; }
-.notice { border:1px solid #d97706; padding:9pt; background:#fffbeb; }
-</style></head><body><div class="notice">Yerel çalışma tamamlandı. GitHub repo bağlantıları ve uzaktaki Actions sonucu yayım sonrası eklenecek. BYS teslimi henüz yapılmadı.</div><h1>BIL 002 Dönem Projesi Test Raporu</h1>
-<p>Öğrenci Adı: <strong>Ahmet Nurullah Erkan</strong><br />
-Öğrenci No: <strong>24010903052</strong><br />
-Tarih: 13 Aralık 2026 (Europe/Istanbul)<br />
-Kısım 1 Repo URL: GitHub yayını bekleniyor (yerel repo hazır)<br />
-Kısım 2 Repo URL: GitHub yayını bekleniyor (ayrı yerel repo hazır)</p>
-<p>Kaynak: <a href="https://github.com/mykucukkara/bankaccount-api">Hocanın resmî şablonu</a>, başlangıç commit'i <code>f0e9cbd</code>. PDF'teki son teslim <strong>18 Aralık 2026 Cuma</strong> esas alındı. Şablon README/rehberindeki 20 Aralık ifadesiyle fark vardır; kullanıcıdan gelen PDF'teki daha erken tarih takip edildi. Gereksinimler ve mevcut CI dosyası değiştirilmedi.</p>
-<p><strong>Doğrulanmış sonuç:</strong> Yerelde 83 normal test geçti; 33 hata testi kasıtlı hataları yakalayarak kırmızı kaldı. Checkstyle 0 ihlal. Service paketinde 56/56 dal, 129/129 satır ve 676/676 instruction kapsandı. Canlı serviste 89 kabul senaryosu ve JMeter ölçümü yapıldı. Selenium 14/14 başarılıdır. Toplam 14 farklı davranış bulgusu raporlandı. GitHub'a yayım, uzaktaki Actions sonucu ve BYS teslimi henüz yapılmadı. Token kanıtlardan temizlendi.</p>
-<h1>Kısım 1 — BankAccount API Testleri</h1>
-<h2>1. Statik test sonuçları</h2>
-<p><code>mvn -B checkstyle:check</code> Java 17 ile çalıştırıldı: <strong>0 ihlal, BUILD SUCCESS</strong>. Mevcut Checkstyle yapılandırması değiştirilmedi. SonarQube kurulmadı; statik kod incelemesi ve Checkstyle kullanıldı. Kaynak incelemesindeki mantıksal bulguların tamamı davranış testleriyle doğrulandı.</p>
-<table>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>BIL 002 · Test Raporu · Ahmet Nurullah Erkan</title><style>
+@page {size: A4; margin:16mm 15mm 17mm;}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;color:#192f44;font-size:10pt;line-height:1.39;margin:0 auto;background:white}
+.cover{break-after:page; padding:3mm 3mm 0; color:#122e4c}
+.brand{border-top:4pt solid #102f4e;padding:14pt 0;display:flex;align-items:center;justify-content:space-between;font-size:9pt;letter-spacing:.55pt}
+.brand strong{font-size:13pt;letter-spacing:1pt;color:#046d6b}
+.over,.repo span{color:#08756d;font-size:9.5pt;letter-spacing:1.4pt;font-weight:700}
+.over{margin:23mm 0 3mm}
+.title{font-size:40pt;font-weight:700;line-height:1.1;letter-spacing:-1.4pt}
+.by{font-size:17pt;font-weight:600;margin:11mm 0 1mm}
+.no{font-size:13pt;color:#425e76;margin-bottom:17mm;letter-spacing:1.2pt}
+.repo{padding:5mm 0 6mm;border-top:1px solid #b4c9d3}
+.repo b{display:block;font-weight:600;font-size:14pt;margin:1mm 0}
+.repo a{font-size:11pt;white-space:nowrap}
+.date{font-size:11pt;border-top:1px solid #b4c9d3;padding-top:6mm;margin-top:5mm}
+h1,h2,h3 {break-after:avoid;line-height:1.18;margin:12pt 0 6pt; color:#163855}
+h1{font-size:20pt;font-weight:700;letter-spacing:-.3pt;border-top:4pt solid #183c5a;padding-top:8pt;margin-top:0}
+h2 {font-size:15pt;font-weight:700;letter-spacing:-.2pt;color:#0b5362}
+h3 {font-size:11.5pt;font-weight:650;color:#0a615e}
+.new{break-before:page;margin-top:0}
+p{margin:5.5pt 0;orphans:2;widows:2;}
+a{color:#005e99;text-decoration:underline;text-underline-offset:1.7pt}
+b,strong{font-weight:650}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.35pt;line-height:1.28;margin:7pt 0 8pt;}
+th{background:#173d58;color:white;font-weight:600;text-align:left}
+td,th{padding:4.1pt 4pt;overflow-wrap:anywhere;vertical-align:top;border-bottom:.55pt solid #cedee3}
+tr:nth-child(even) td{background:#f1f6f7}
+td:first-child{font-weight:550}
+thead{display:table-header-group}tr,.bug,pre,li{break-inside:avoid}
+.t8 td, .t12 td,.t19 td,.t20 td{padding:3.3pt;font-size:8pt}
+.t12 td,.t12 th {font-size:7.95pt;padding:3pt}
+.t12 td:nth-child(3){font-size:7.65pt}
+.t19,.t20{font-size:8pt}
+.t16 td{padding:4pt}
+.ok{color:#006858;font-weight:650}.fail{color:#9d370f;font-weight:650}
+.figure{margin:7pt 0;break-inside:avoid;text-align:center}
+img{max-width:100%;vertical-align:middle;max-height:91mm}
+.run img{max-height:106mm;border:.6pt solid #c9d7de}
+pre{padding:8pt;background:#f0f6f8;border-left:2pt solid #23817c;white-space:pre-wrap;overflow-wrap:anywhere;font-size:8.6pt}
+code{font-family:Consolas,monospace;font-size:.95em;overflow-wrap:anywhere}
+ul{padding-left:16pt;margin:4pt 0}
+.bug{margin:11pt 0 5pt;padding-top:7pt;border-top:.9pt solid #68a09c}
+.bug h3{margin:0 0 5pt 0;font-size:11pt}
+.bug ul{list-style-type:none;padding:0;font-size:9.2pt}
+.bug li{margin:1.4pt 0}
+.bug li code{font-size:8pt}
+
+.t2 td,.t3 td{padding:3pt 3.8pt}
+.t4,.t5,.t6{margin:4pt 0}
+.t4 td,.t5 td,.t6 td{padding:1.6pt 3pt;line-height:1.21}
+.t4 th,.t5 th,.t6 th{padding:2.4pt 3pt}
+.t8 td{padding:1.6pt 3.5pt}
+.t8 td:first-child code{font-size:7.25pt}
+.t19 td{padding:1.05pt 3pt;line-height:1.22}
+.t20 td{padding:2.5pt 3pt;line-height:1.22}
+img[src$="jacoco-service.png"]{max-height:39mm}
+img[src$="selenium-cucumber.png"]{max-height:56mm}
+img[src$="actions-selenium.png"]{max-height:77mm}
+img[src$="actions-bankaccount.png"]{max-height:105mm}
+img[src$="performans-grafik.png"]{max-height:108mm}
+img[src$="bakiye-tutarsizligi.png"]{max-height:76mm}
+img[src$="jmeter-dashboard.png"]{max-height:98mm}
+@media screen{body{max-width:890px;padding:32px}.cover{padding-bottom:50px}.new{margin-top:25pt}}
+</style></head><body><section class="cover">
+<div class="brand"><strong>BIL 002</strong><span>SAKARYA UYGULAMALI BİLİMLER ÜNİVERSİTESİ</span></div>
+<div class="over">YAZILIM DOĞRULAMA VE SINAMA</div>
+<div class="title">Dönem Projesi<br>Test Raporu</div>
+<div class="by">Ahmet Nurullah Erkan</div>
+<div class="no">24010903052</div>
+<div class="repo"><span>KISIM 1 &nbsp; / &nbsp; %75</span><b>BankAccount API testleri</b>
+<a href="https://github.com/Erkan54/bil002-bankaccount-24010903052">https://github.com/Erkan54/bil002-bankaccount-24010903052</a></div>
+<div class="repo"><span>KISIM 2 &nbsp; / &nbsp; %25</span><b>Selenium ve Cucumber ile web otomasyonu</b>
+<a href="https://github.com/Erkan54/bil002-selenium-24010903052">https://github.com/Erkan54/bil002-selenium-24010903052</a></div>
+<div class="date">18 Aralık 2026</div>
+</section><h1 id="bolum0">Kısım 1 — BankAccount API testleri</h1>
+<p>Testler <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/GEREKSINIMLER.md">gereksinim belgesine</a> göre tasarlandı. Uygulamadaki kasıtlı hatalar korundu. <a href="https://github.com/mykucukkara/bankaccount-api">Şablonun</a> uygulama koduna yalnızca TDD ile geliştirilen hesap özeti özelliği eklendi. Testlerde her bağımsız işlem dizisi için yeni hesaplar kullanıldı.</p>
+<p><strong>14 farklı davranış sorunu bulundu.</strong> Canlı serviste 12 işlevsel hata ve eşzamanlı yük altında bir bakiye tutarsızlığı saptandı. Geçmiş tarihli işlem kaydı gerektiren günlük limit hatası yerelde doğrulandı. Aynı kusur birden fazla testte görülebildiği için test ve bulgu sayıları farklıdır.</p>
+<table class="t0">
 <thead>
 <tr>
-  <th>Araç</th>
-  <th>Dosya / kural</th>
-  <th>Sonuç</th>
-  <th>Yorum</th>
+<th style="width:23%">İnceleme</th>
+<th style="width:29%">Kapsam</th>
+<th style="width:48%">Sonuç</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>Checkstyle 10.17.0</td>
-  <td>Şablondaki adlandırma, import, girinti ve biçim kuralları</td>
-  <td>0 ihlal</td>
-  <td>Yapılandırma korunarak çalıştırıldı</td>
+<td>Yerel BankAccount</td>
+<td>83 normal ve 33 hata testi</td>
+<td>Normal testler geçti. Etiketli testlerin tümü gereksinim ihlali gösterdi.</td>
 </tr>
 <tr>
-  <td>Kod incelemesi + beyaz kutu</td>
-  <td>TransactionService.getDailyWithdrawalTotal, R-3.5/G-6</td>
-  <td>H-14</td>
-  <td>Tarih süzgeci yok; dünün fixture'ı bugünkü toplamda göründü</td>
+<td>Servis kod kapsamı</td>
+<td>JaCoCo dal sayacı</td>
+<td>56/56 dal çalıştı. Hedef en az %80.</td>
 </tr>
 <tr>
-  <td>Kod incelemesi + BVA</td>
-  <td>AccountService.calculateInterest, R-8.3</td>
-  <td>H-11</td>
-  <td>Tamsayı işlemleri kuruş kaybını açıklıyor; beklenen/gerçekleşen testle kanıtlandı</td>
+<td>Canlı kabul</td>
+<td>89 bağımsız senaryo</td>
+<td>60 geçti, 29 kaldı. Çalıştırma hatası yok.</td>
+</tr>
+<tr>
+<td>Yük altında doğruluk</td>
+<td>50 kullanıcı, 60 saniye</td>
+<td>6.094 TL başarılı işlem kaydına karşı 4.775 TL bakiye görüldü.</td>
+</tr>
+<tr>
+<td>Tarayıcı otomasyonu</td>
+<td>3 özellik dosyası</td>
+<td>7 olumlu ve 7 olumsuz senaryonun tümü geçti.</td>
 </tr>
 </tbody>
 </table>
-<p>Kanıtlar: <a href="yerel/checkstyle-result.xml">Checkstyle XML</a>, <a href="yerel/checkstyle.log">komut günlüğü</a>.</p>
-<h2>2. Kara kutu test vakaları</h2>
-<p>PDF'teki gereksinimlerden, kaynak kod görülmeden tasarlanan 89 canlı API senaryosu çalıştırıldı. <strong>60 PASS, 29 FAIL, 0 ERROR</strong>; 316 HTTP isteği ve 806 doğrulama kaydı oluştu. 58 doğrulama başarısızdır; aynı davranış birden çok assertion ve senaryoyu etkileyebilir. Bu yüzden 29 başarısız senaryo, 29 ayrı hata olarak raporlanmadı. Canlıda 12 fonksiyonel ve 1 eşzamanlılık davranışı; ek yerel beyaz kutuda 1 tarih davranışı olmak üzere 14 bulgu kaydedildi.</p>
+<h2 id="bolum1">1. Statik test sonuçları</h2>
+<p>Java 17 ile <code>mvn -B checkstyle:check</code> komutu başarıyla tamamlandı. Checkstyle biçim kurallarını inceler. Hesaplama ve tarih mantığındaki aşağıdaki iki sorun kod incelemesinde değerlendirildi ve davranış testleriyle doğrulandı.</p>
+<table class="t1">
+<thead>
+<tr>
+<th style="width:16%">Araç</th>
+<th style="width:21%">Dosya ve satır</th>
+<th style="width:22%">Kural veya bulgu</th>
+<th style="width:12%">Önem</th>
+<th style="width:29%">Değerlendirme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checkstyle 10.17.0</td>
+<td><code>src/main/java</code></td>
+<td>Şablonun biçim ve adlandırma kuralları</td>
+<td>0 ihlal</td>
+<td>Yapılandırma korundu.</td>
+</tr>
+<tr>
+<td>Kod incelemesi</td>
+<td><code>AccountService.java</code> 171</td>
+<td>H-11 · R-8.3</td>
+<td class="fail">Kritik</td>
+<td>Tamsayı bölmesi kuruşları kaybettiriyor.</td>
+</tr>
+<tr>
+<td>Kod incelemesi</td>
+<td><code>TransactionService.java</code> 56–62</td>
+<td>H-14 · R-3.5 ve G-6</td>
+<td>Yüksek</td>
+<td>Başarılı çekimler toplanırken işlem tarihi süzülmüyor.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/yerel/checkstyle-result.xml">Checkstyle XML</a> · <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/yerel/checkstyle.log">Çalışma günlüğü</a> · <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/tree/main/src/main/java/tr/edu/sakarya/bil002/service">Servis kaynakları</a></p>
+<h2 class="new" id="bolum2">2. Kara kutu test vakaları</h2>
+<p>Girdiler ve beklenen sonuçlar gereksinimlerden çıkarıldı. Yerelde 45 test metodu çalıştı. EP-02 ve BVA-01 aynı girdiyi iki farklı teknikle inceler. Tüm metotlar Ek A’da, 13 Aralık'ta çalıştırılan 89 canlı kabul senaryosu Ek B’dedir.</p>
 <h3>2.1 Denklik sınıfları</h3>
-<p>Ad: null/boş/boşluk/geçerli; tür: STANDARD/PREMIUM/geçersiz; bakiye: negatif/sıfır/pozitif; hesap: mevcut/olmayan; durum: ACTIVE/FROZEN/CLOSED sınıfları denenmiştir. CREATE ve STATE vakaları aşağıdaki tabloya ve ham kanıta bağlanır.</p>
+<p>Aynı kurala tabi girdiler gruplandı. Örneğin adın hiç gönderilmemesi, boş olması ve yalnızca boşluk içermesi ayrı ayrı denendi.</p>
+<table class="t2">
+<thead>
+<tr>
+<th style="width:23%">Test ID</th>
+<th style="width:24%">Giriş</th>
+<th style="width:21%">Beklenen</th>
+<th style="width:21%">Gerçekleşen</th>
+<th style="width:11%">Sonuç</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EP-01</td>
+<td>100 TL’ye 50 TL yatır</td>
+<td>150 TL</td>
+<td>150 TL</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>EP-02</td>
+<td>0 TL yatır</td>
+<td>Ret</td>
+<td>Kabul</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>EP-03</td>
+<td>−1 TL yatır</td>
+<td>Ret, bakiye 100 TL</td>
+<td>Ret, bakiye 100 TL</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>EP-04</td>
+<td>FROZEN hesaba 1 TL yatır</td>
+<td>Ret</td>
+<td>Ret</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>EP-05</td>
+<td>CLOSED hesaba 1 TL yatır</td>
+<td>Ret</td>
+<td>Ret</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-NAME-1</td>
+<td>Ad null</td>
+<td>Ret</td>
+<td>Ret</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-NAME-2</td>
+<td>Ad boş</td>
+<td>Ret</td>
+<td>Ret</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-NAME-3</td>
+<td>Ad yalnızca boşluk</td>
+<td>Ret</td>
+<td>Ret</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-TYPE-1</td>
+<td>Tür null</td>
+<td>Ret</td>
+<td>Ret</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-TYPE-2</td>
+<td>Tür <code>standard</code></td>
+<td>Ret</td>
+<td>Ret</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-TYPE-3</td>
+<td>Tür GOLD</td>
+<td>Ret</td>
+<td>Ret</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-NULL</td>
+<td>İlk bakiye null</td>
+<td>0 TL, ACTIVE, boş geçmiş</td>
+<td>0 TL, ACTIVE, boş geçmiş</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-UNIQUE</td>
+<td>İki hesap aç</td>
+<td>Farklı numaralar</td>
+<td>Farklı numaralar</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>EP-FAILED</td>
+<td>−1 TL yatır, geçmişi oku</td>
+<td>1 kayıt</td>
+<td>0 kayıt</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>EP-FROZEN-WITHDRAW</td>
+<td>FROZEN hesaptan 1 TL çek</td>
+<td>Ret</td>
+<td>Kabul</td>
+<td class="fail">Kaldı</td>
+</tr>
+</tbody>
+</table>
+<p>Bu tablo yerel servis testlerini gösterir. EP-03 ile negatif tutarın reddedildiğini ve bakiyenin korunduğunu doğruladım. EP-FAILED ile reddedilen işlemin geçmişte görünmediğini saptadım.</p>
 <h3>2.2 Sınır değer analizi</h3>
-<p>Yatırma: -0.01, 0, 0.01; STANDARD 9999.99/10000/10000.01; PREMIUM 49999.99/50000/50000.01. Çekme: -0.01/0/0.01 ve 99.99/100/100.01. Günlük limit: STANDARD 4999.99/5000/5000.01; PREMIUM 19999.99/20000/20000.01. Faiz: yarım kuruş için 2 TL STANDARD bakiye. Beklenen ve gerçekleşen her değer <a href="canli/sonuclar.json">JSON kanıtındaki</a> <code>checks.expected/actual</code> alanlarında saklanır.</p>
-<h3>2.3 Karar tablosu</h3>
-<table>
+<table class="t3">
 <thead>
 <tr>
-  <th>Kaynak</th>
-  <th>Hedef</th>
-  <th>Aynı hesap</th>
-  <th>Tutar / bakiye</th>
-  <th>Beklenen</th>
-  <th>Gerçekleşen</th>
-  <th>Test</th>
+<th style="width:22%">Test ID</th>
+<th style="width:11%">Değişken</th>
+<th style="width:11%">Sınır (TL)</th>
+<th style="width:12%">Girdi (TL)</th>
+<th style="width:17%">Beklenen</th>
+<th style="width:17%">Gerçekleşen</th>
+<th style="width:10%">Sonuç</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>ACTIVE</td>
-  <td>ACTIVE</td>
-  <td>Hayır</td>
-  <td>25 / 100</td>
-  <td>200; 75 ve 25</td>
-  <td>Uygun</td>
-  <td>TRANSFER-01</td>
+<td>DEPOSIT-STANDARD-01</td>
+<td>Yatırma</td>
+<td>0</td>
+<td>-0,01</td>
+<td>400, FAILED</td>
+<td>400, kayıt yok</td>
+<td class="fail">Kaldı</td>
 </tr>
 <tr>
-  <td>ACTIVE</td>
-  <td>ACTIVE</td>
-  <td>Hayır</td>
-  <td>100 / 100</td>
-  <td>200; 0 ve 100</td>
-  <td>Uygun</td>
-  <td>TRANSFER-02</td>
+<td>DEPOSIT-STANDARD-02</td>
+<td>Yatırma</td>
+<td>0</td>
+<td>0</td>
+<td>400, FAILED</td>
+<td>200, SUCCESS</td>
+<td class="fail">Kaldı</td>
 </tr>
 <tr>
-  <td>ACTIVE</td>
-  <td>ACTIVE</td>
-  <td>Hayır</td>
-  <td>100.01 / 100</td>
-  <td>422; bakiye korunur</td>
-  <td>Uygun</td>
-  <td>TRANSFER-03</td>
+<td>DEPOSIT-STANDARD-03</td>
+<td>Yatırma</td>
+<td>0</td>
+<td>0,01</td>
+<td>200, SUCCESS</td>
+<td>200, SUCCESS</td>
+<td class="ok">Geçti</td>
 </tr>
 <tr>
-  <td>ACTIVE</td>
-  <td>ACTIVE</td>
-  <td>Hayır</td>
-  <td>0 veya -0.01</td>
-  <td>400</td>
-  <td>Uygun</td>
-  <td>TRANSFER-04/05</td>
+<td>WITHDRAW-AMOUNT-01</td>
+<td>Çekme</td>
+<td>0</td>
+<td>-0,01</td>
+<td>400, FAILED</td>
+<td>400, kayıt yok</td>
+<td class="fail">Kaldı</td>
 </tr>
 <tr>
-  <td>FROZEN</td>
-  <td>ACTIVE</td>
-  <td>Hayır</td>
-  <td>1 / 100</td>
-  <td>409</td>
-  <td>Uygun</td>
-  <td>TRANSFER-06</td>
+<td>WITHDRAW-AMOUNT-02</td>
+<td>Çekme</td>
+<td>0</td>
+<td>0</td>
+<td>400, FAILED</td>
+<td>400, kayıt yok</td>
+<td class="fail">Kaldı</td>
 </tr>
 <tr>
-  <td>ACTIVE</td>
-  <td>FROZEN</td>
-  <td>Hayır</td>
-  <td>1 / 100</td>
-  <td>409</td>
-  <td>200; 99 ve 1</td>
-  <td>TRANSFER-07</td>
+<td>WITHDRAW-AMOUNT-03</td>
+<td>Çekme</td>
+<td>0</td>
+<td>0,01</td>
+<td>200, SUCCESS</td>
+<td>200, SUCCESS</td>
+<td class="ok">Geçti</td>
 </tr>
 <tr>
-  <td>CLOSED</td>
-  <td>ACTIVE</td>
-  <td>Hayır</td>
-  <td>1 / 0</td>
-  <td>409</td>
-  <td>Uygun</td>
-  <td>TRANSFER-08</td>
+<td>WITHDRAW-AMOUNT-04</td>
+<td>Çekme</td>
+<td>100</td>
+<td>99,99</td>
+<td>200, SUCCESS</td>
+<td>200, SUCCESS</td>
+<td class="ok">Geçti</td>
 </tr>
 <tr>
-  <td>ACTIVE</td>
-  <td>CLOSED</td>
-  <td>Hayır</td>
-  <td>1 / 100</td>
-  <td>409</td>
-  <td>200; 99 ve 1</td>
-  <td>TRANSFER-09</td>
+<td>WITHDRAW-AMOUNT-05</td>
+<td>Çekme</td>
+<td>100</td>
+<td>100</td>
+<td>200, SUCCESS</td>
+<td>422, kayıt yok</td>
+<td class="fail">Kaldı</td>
 </tr>
 <tr>
-  <td>ACTIVE</td>
-  <td>ACTIVE</td>
-  <td>Evet</td>
-  <td>10 / 100</td>
-  <td>400</td>
-  <td>200</td>
-  <td>TRANSFER-SELF</td>
+<td>WITHDRAW-AMOUNT-06</td>
+<td>Çekme</td>
+<td>100</td>
+<td>100,01</td>
+<td>422, FAILED</td>
+<td>422, kayıt yok</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>INTEREST-06</td>
+<td>Aylık faiz</td>
+<td>0,005</td>
+<td>2 TL bakiye</td>
+<td>0,01 TL faiz</td>
+<td>0 TL faiz</td>
+<td class="fail">Kaldı</td>
 </tr>
 </tbody>
 </table>
-<h3>2.4 Durum geçiş tablosu</h3>
-<p>§4.2'nin 11 satırı ST-01–ST-11 ile çalıştırıldı. ST-04 ve ST-08 bakiyeli hesabı kapatma; ST-05 tekrar dondurma hatalarını gösterir. Diğer sekiz geçiş gereksinime uygundur. Her durum testi işlem sonrası durumu, bakiyeyi ve durum değişikliğinin transaction kaydı üretmemesini kontrol eder.</p>
-<h3>Tüm canlı testlerin sonuçları</h3>
-<table>
+<p>İlk dokuz canlı testte 100 TL bakiyeli STANDARD hesap kullandım. HTTP koduyla birlikte işlem geçmişini de kontrol ettim. Son satırda 2 TL’nin aylık faizi yarım kuruştur ve 1 kuruşa yuvarlanmalıdır.</p>
+<h3 class="new">2.3 Karar tabloları</h3>
+<p><strong>Transfer.</strong> Kaynak ve hedef durumu, aynı hesaba gönderim ve bakiye yeterliliği incelendi.</p>
+<table class="t4">
 <thead>
 <tr>
-  <th>Test ID</th>
-  <th>Gereksinim</th>
-  <th>Teknik</th>
-  <th>Senaryo</th>
-  <th>Sonuç</th>
+<th style="width:13%">Kaynak</th>
+<th style="width:13%">Hedef</th>
+<th style="width:10%">Aynı hesap</th>
+<th style="width:13%">Tutar / bakiye</th>
+<th style="width:18%">Beklenen</th>
+<th style="width:15%">Gerçekleşen</th>
+<th style="width:18%">Test</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>CREATE-INVALID-01</td>
-  <td>R-1.1</td>
-  <td>EP</td>
-  <td>Hesap acma: ownerName=None</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>CREATE-INVALID-02</td>
-  <td>R-1.1</td>
-  <td>EP</td>
-  <td>Hesap acma: ownerName=''</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>CREATE-INVALID-03</td>
-  <td>R-1.1</td>
-  <td>EP</td>
-  <td>Hesap acma: ownerName='   '</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>CREATE-INVALID-04</td>
-  <td>R-1.2</td>
-  <td>EP</td>
-  <td>Hesap acma: accountType=None</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>CREATE-INVALID-05</td>
-  <td>R-1.2</td>
-  <td>EP</td>
-  <td>Hesap acma: accountType='standard'</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>CREATE-INVALID-06</td>
-  <td>R-1.2</td>
-  <td>EP</td>
-  <td>Hesap acma: accountType='GOLD'</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>CREATE-INVALID-07</td>
-  <td>R-1.4</td>
-  <td>EP</td>
-  <td>Hesap acma: initialBalance=-0.01</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>CREATE-VALID-01</td>
-  <td>R-1.3, R-1.4, R-1.5, R-1.6, R-1.7</td>
-  <td>BVA</td>
-  <td>Gecerli hesap ve numara/baslangic gecmisi</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>CREATE-VALID-02</td>
-  <td>R-1.3, R-1.4, R-1.5, R-1.6, R-1.7</td>
-  <td>BVA</td>
-  <td>Gecerli hesap ve numara/baslangic gecmisi</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>CREATE-VALID-03</td>
-  <td>R-1.3, R-1.4, R-1.5, R-1.6, R-1.7</td>
-  <td>BVA</td>
-  <td>Gecerli hesap ve numara/baslangic gecmisi</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>CREATE-VALID-04</td>
-  <td>R-1.3, R-1.4, R-1.5, R-1.6, R-1.7</td>
-  <td>BVA</td>
-  <td>Gecerli hesap ve numara/baslangic gecmisi</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>CREATE-VALID-05</td>
-  <td>R-1.3, R-1.4, R-1.5, R-1.6, R-1.7</td>
-  <td>BVA</td>
-  <td>Gecerli hesap ve numara/baslangic gecmisi</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>CREATE-UNIQUE</td>
-  <td>R-1.5</td>
-  <td>EP</td>
-  <td>Ardisik hesap numaralari benzersiz</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>DEPOSIT-STANDARD-01</td>
-  <td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
-  <td>BVA</td>
-  <td>STANDARD yatirma -0.01</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>DEPOSIT-STANDARD-02</td>
-  <td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
-  <td>BVA</td>
-  <td>STANDARD yatirma 0</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>DEPOSIT-STANDARD-03</td>
-  <td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
-  <td>BVA</td>
-  <td>STANDARD yatirma 0.01</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>DEPOSIT-STANDARD-04</td>
-  <td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
-  <td>BVA</td>
-  <td>STANDARD yatirma 9999.99</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>DEPOSIT-STANDARD-05</td>
-  <td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
-  <td>BVA</td>
-  <td>STANDARD yatirma 10000</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>DEPOSIT-STANDARD-06</td>
-  <td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
-  <td>BVA</td>
-  <td>STANDARD yatirma 10000.01</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>DEPOSIT-PREMIUM-01</td>
-  <td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
-  <td>BVA</td>
-  <td>PREMIUM yatirma -0.01</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>DEPOSIT-PREMIUM-02</td>
-  <td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
-  <td>BVA</td>
-  <td>PREMIUM yatirma 0</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>DEPOSIT-PREMIUM-03</td>
-  <td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
-  <td>BVA</td>
-  <td>PREMIUM yatirma 0.01</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>DEPOSIT-PREMIUM-04</td>
-  <td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
-  <td>BVA</td>
-  <td>PREMIUM yatirma 49999.99</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>DEPOSIT-PREMIUM-05</td>
-  <td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
-  <td>BVA</td>
-  <td>PREMIUM yatirma 50000</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>DEPOSIT-PREMIUM-06</td>
-  <td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
-  <td>BVA</td>
-  <td>PREMIUM yatirma 50000.01</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>WITHDRAW-AMOUNT-01</td>
-  <td>R-3.2, R-3.4, R-3.6, R-3.7, R-3.8, G-4</td>
-  <td>BVA</td>
-  <td>100 TL bakiyeden -0.01 cekim</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>WITHDRAW-AMOUNT-02</td>
-  <td>R-3.2, R-3.4, R-3.6, R-3.7, R-3.8, G-4</td>
-  <td>BVA</td>
-  <td>100 TL bakiyeden 0 cekim</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>WITHDRAW-AMOUNT-03</td>
-  <td>R-3.2, R-3.4, R-3.6, R-3.7, R-3.8, G-4</td>
-  <td>BVA</td>
-  <td>100 TL bakiyeden 0.01 cekim</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>WITHDRAW-AMOUNT-04</td>
-  <td>R-3.2, R-3.4, R-3.6, R-3.7, R-3.8, G-4</td>
-  <td>BVA</td>
-  <td>100 TL bakiyeden 99.99 cekim</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>WITHDRAW-AMOUNT-05</td>
-  <td>R-3.2, R-3.4, R-3.6, R-3.7, R-3.8, G-4</td>
-  <td>BVA</td>
-  <td>100 TL bakiyeden 100 cekim</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>WITHDRAW-AMOUNT-06</td>
-  <td>R-3.2, R-3.4, R-3.6, R-3.7, R-3.8, G-4</td>
-  <td>BVA</td>
-  <td>100 TL bakiyeden 100.01 cekim</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>DAILY-STANDARD-01</td>
-  <td>R-3.5, §3</td>
-  <td>BVA</td>
-  <td>STANDARD gunluk limit tek cekim: 4999.99</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>DAILY-STANDARD-02</td>
-  <td>R-3.5, §3</td>
-  <td>BVA</td>
-  <td>STANDARD gunluk limit tek cekim: 5000</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>DAILY-STANDARD-03</td>
-  <td>R-3.5, §3</td>
-  <td>BVA</td>
-  <td>STANDARD gunluk limit tek cekim: 5000.01</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>DAILY-STANDARD-ACCUMULATED</td>
-  <td>R-3.5, §3</td>
-  <td>BVA</td>
-  <td>STANDARD gunluk limit cok islemde toplamla denetlenir</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>DAILY-PREMIUM-01</td>
-  <td>R-3.5, §3</td>
-  <td>BVA</td>
-  <td>PREMIUM gunluk limit tek cekim: 19999.99</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>DAILY-PREMIUM-02</td>
-  <td>R-3.5, §3</td>
-  <td>BVA</td>
-  <td>PREMIUM gunluk limit tek cekim: 20000</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>DAILY-PREMIUM-03</td>
-  <td>R-3.5, §3</td>
-  <td>BVA</td>
-  <td>PREMIUM gunluk limit tek cekim: 20000.01</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>DAILY-PREMIUM-ACCUMULATED</td>
-  <td>R-3.5, §3</td>
-  <td>BVA</td>
-  <td>PREMIUM gunluk limit cok islemde toplamla denetlenir</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>ST-01</td>
-  <td>§4.2, R-5.1, R-6.1, R-7.1, R-7.2, R-7.4</td>
-  <td>Durum gecisi</td>
-  <td>ACTIVE + freeze, bakiye 0</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>ST-02</td>
-  <td>§4.2, R-5.1, R-6.1, R-7.1, R-7.2, R-7.4</td>
-  <td>Durum gecisi</td>
-  <td>ACTIVE + unfreeze, bakiye 0</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>ST-03</td>
-  <td>§4.2, R-5.1, R-6.1, R-7.1, R-7.2, R-7.4</td>
-  <td>Durum gecisi</td>
-  <td>ACTIVE + close, bakiye 0</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>ST-04</td>
-  <td>§4.2, R-5.1, R-6.1, R-7.1, R-7.2, R-7.4</td>
-  <td>Durum gecisi</td>
-  <td>ACTIVE + close, bakiye 1</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>ST-05</td>
-  <td>§4.2, R-5.1, R-6.1, R-7.1, R-7.2, R-7.4</td>
-  <td>Durum gecisi</td>
-  <td>FROZEN + freeze, bakiye 0</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>ST-06</td>
-  <td>§4.2, R-5.1, R-6.1, R-7.1, R-7.2, R-7.4</td>
-  <td>Durum gecisi</td>
-  <td>FROZEN + unfreeze, bakiye 0</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>ST-07</td>
-  <td>§4.2, R-5.1, R-6.1, R-7.1, R-7.2, R-7.4</td>
-  <td>Durum gecisi</td>
-  <td>FROZEN + close, bakiye 0</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>ST-08</td>
-  <td>§4.2, R-5.1, R-6.1, R-7.1, R-7.2, R-7.4</td>
-  <td>Durum gecisi</td>
-  <td>FROZEN + close, bakiye 1</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>ST-09</td>
-  <td>§4.2, R-5.1, R-6.1, R-7.1, R-7.2, R-7.4</td>
-  <td>Durum gecisi</td>
-  <td>CLOSED + freeze, bakiye 0</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>ST-10</td>
-  <td>§4.2, R-5.1, R-6.1, R-7.1, R-7.2, R-7.4</td>
-  <td>Durum gecisi</td>
-  <td>CLOSED + unfreeze, bakiye 0</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>ST-11</td>
-  <td>§4.2, R-5.1, R-6.1, R-7.1, R-7.2, R-7.4</td>
-  <td>Durum gecisi</td>
-  <td>CLOSED + close, bakiye 0</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>STATE-FROZEN-deposit</td>
-  <td>R-2.3, §6, G-4</td>
-  <td>Karar tablosu</td>
-  <td>FROZEN hesapta deposit reddedilir</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>STATE-FROZEN-withdraw</td>
-  <td>R-3.3, §6, G-4</td>
-  <td>Karar tablosu</td>
-  <td>FROZEN hesapta withdraw reddedilir</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>STATE-FROZEN-interest</td>
-  <td>R-8.1, §6, G-4</td>
-  <td>Karar tablosu</td>
-  <td>FROZEN hesapta interest reddedilir</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>STATE-CLOSED-deposit</td>
-  <td>R-2.3, §6, G-4</td>
-  <td>Karar tablosu</td>
-  <td>CLOSED hesapta deposit reddedilir</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>STATE-CLOSED-withdraw</td>
-  <td>R-3.3, §6, G-4</td>
-  <td>Karar tablosu</td>
-  <td>CLOSED hesapta withdraw reddedilir</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>STATE-CLOSED-interest</td>
-  <td>R-8.1, §6, G-4</td>
-  <td>Karar tablosu</td>
-  <td>CLOSED hesapta interest reddedilir</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>TRANSFER-01</td>
-  <td>R-4.1, R-4.3, R-4.5, R-4.6, R-4.7, G-4, G-5</td>
-  <td>Karar tablosu</td>
-  <td>ACTIVE → ACTIVE, tutar 25, kaynak bakiye 100</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>TRANSFER-02</td>
-  <td>R-4.1, R-4.3, R-4.5, R-4.6, R-4.7, G-4, G-5</td>
-  <td>Karar tablosu</td>
-  <td>ACTIVE → ACTIVE, tutar 100, kaynak bakiye 100</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>TRANSFER-03</td>
-  <td>R-4.1, R-4.3, R-4.5, R-4.6, R-4.7, G-4, G-5</td>
-  <td>Karar tablosu</td>
-  <td>ACTIVE → ACTIVE, tutar 100.01, kaynak bakiye 100</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>TRANSFER-04</td>
-  <td>R-4.1, R-4.3, R-4.5, R-4.6, R-4.7, G-4, G-5</td>
-  <td>Karar tablosu</td>
-  <td>ACTIVE → ACTIVE, tutar 0, kaynak bakiye 100</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>TRANSFER-05</td>
-  <td>R-4.1, R-4.3, R-4.5, R-4.6, R-4.7, G-4, G-5</td>
-  <td>Karar tablosu</td>
-  <td>ACTIVE → ACTIVE, tutar -0.01, kaynak bakiye 100</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>TRANSFER-06</td>
-  <td>R-4.1, R-4.3, R-4.5, R-4.6, R-4.7, G-4, G-5</td>
-  <td>Karar tablosu</td>
-  <td>FROZEN → ACTIVE, tutar 1, kaynak bakiye 100</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>TRANSFER-07</td>
-  <td>R-4.1, R-4.3, R-4.5, R-4.6, R-4.7, G-4, G-5</td>
-  <td>Karar tablosu</td>
-  <td>ACTIVE → FROZEN, tutar 1, kaynak bakiye 100</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>TRANSFER-08</td>
-  <td>R-4.1, R-4.3, R-4.5, R-4.6, R-4.7, G-4, G-5</td>
-  <td>Karar tablosu</td>
-  <td>CLOSED → ACTIVE, tutar 1, kaynak bakiye 0</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>TRANSFER-09</td>
-  <td>R-4.1, R-4.3, R-4.5, R-4.6, R-4.7, G-4, G-5</td>
-  <td>Karar tablosu</td>
-  <td>ACTIVE → CLOSED, tutar 1, kaynak bakiye 100</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>TRANSFER-SELF</td>
-  <td>R-4.4, G-4</td>
-  <td>Karar tablosu</td>
-  <td>Ayni hesaba transfer reddedilir</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>TRANSFER-LIMIT</td>
-  <td>R-4.8, §3</td>
-  <td>EP</td>
-  <td>Transfer cekim limitine dahil edilmez</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>INTEREST-01</td>
-  <td>R-8.2, R-8.3, R-8.4, R-8.5</td>
-  <td>BVA</td>
-  <td>STANDARD 1000 TL aylik faiz 2.5</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>INTEREST-02</td>
-  <td>R-8.2, R-8.3, R-8.4, R-8.5</td>
-  <td>BVA</td>
-  <td>PREMIUM 1000 TL aylik faiz 4.17</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>INTEREST-03</td>
-  <td>R-8.2, R-8.3, R-8.4, R-8.5</td>
-  <td>BVA</td>
-  <td>STANDARD 12000 TL aylik faiz 30</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>INTEREST-04</td>
-  <td>R-8.2, R-8.3, R-8.4, R-8.5</td>
-  <td>BVA</td>
-  <td>PREMIUM 2500.5 TL aylik faiz 10.42</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>INTEREST-05</td>
-  <td>R-8.2, R-8.3, R-8.4, R-8.5</td>
-  <td>BVA</td>
-  <td>STANDARD 0 TL aylik faiz 0</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>INTEREST-06</td>
-  <td>R-8.2, R-8.3, R-8.4, R-8.5</td>
-  <td>BVA</td>
-  <td>STANDARD 2 TL aylik faiz 0.01</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>HISTORY-ORDER</td>
-  <td>R-9.2, R-9.3</td>
-  <td>EP</td>
-  <td>Gecmiste basarili/basarisiz tum kayitlar, en yeni once</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>HISTORY-ACTIVE</td>
-  <td>R-9.4</td>
-  <td>EP</td>
-  <td>ACTIVE hesapta bos gecmis sorgulanir</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>HISTORY-FROZEN</td>
-  <td>R-9.4</td>
-  <td>EP</td>
-  <td>FROZEN hesapta bos gecmis sorgulanir</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>HISTORY-CLOSED</td>
-  <td>R-9.4</td>
-  <td>EP</td>
-  <td>CLOSED hesapta bos gecmis sorgulanir</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>MISSING-01</td>
-  <td>R-2.1, R-3.1, R-9.1, R-10.2, §7</td>
-  <td>API</td>
-  <td>Olmayan hesap: /api/accounts/0000000000</td>
-  <td>FAIL</td>
-</tr>
-<tr>
-  <td>MISSING-02</td>
-  <td>R-2.1, R-3.1, R-9.1, R-10.2, §7</td>
-  <td>API</td>
-  <td>Olmayan hesap: /api/accounts/0000000000/transactions</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>MISSING-03</td>
-  <td>R-2.1, R-3.1, R-9.1, R-10.2, §7</td>
-  <td>API</td>
-  <td>Olmayan hesap: /api/transactions/0000000000</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>MISSING-04</td>
-  <td>R-2.1, R-3.1, R-9.1, R-10.2, §7</td>
-  <td>API</td>
-  <td>Olmayan hesap: /api/accounts/0000000000/deposit</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>MISSING-05</td>
-  <td>R-2.1, R-3.1, R-9.1, R-10.2, §7</td>
-  <td>API</td>
-  <td>Olmayan hesap: /api/accounts/0000000000/withdraw</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>MISSING-06</td>
-  <td>R-2.1, R-3.1, R-9.1, R-10.2, §7</td>
-  <td>API</td>
-  <td>Olmayan hesap: /api/accounts/0000000000/freeze</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>MISSING-07</td>
-  <td>R-2.1, R-3.1, R-9.1, R-10.2, §7</td>
-  <td>API</td>
-  <td>Olmayan hesap: /api/accounts/0000000000/unfreeze</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>MISSING-08</td>
-  <td>R-2.1, R-3.1, R-9.1, R-10.2, §7</td>
-  <td>API</td>
-  <td>Olmayan hesap: /api/accounts/0000000000/close</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>MISSING-09</td>
-  <td>R-2.1, R-3.1, R-9.1, R-10.2, §7</td>
-  <td>API</td>
-  <td>Olmayan hesap: /api/accounts/0000000000/interest</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>MISSING-TRANSFER</td>
-  <td>R-4.2, G-5</td>
-  <td>API</td>
-  <td>Olmayan transfer hedefi bakiyeyi degistirmez</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>API-MALFORMED</td>
-  <td>§7</td>
-  <td>API</td>
-  <td>Bozuk JSON reddedilir</td>
-  <td>PASS</td>
-</tr>
-<tr>
-  <td>API-MISSING-AMOUNT</td>
-  <td>§7, G-4</td>
-  <td>API</td>
-  <td>Eksik amount alani</td>
-  <td>PASS</td>
+<td>ACTIVE</td>
+<td>ACTIVE</td>
+<td>Hayır</td>
+<td>25 / 100</td>
+<td>200, 75 ve 25</td>
+<td>Uygun</td>
+<td>TRANSFER-01</td>
+</tr>
+<tr>
+<td>ACTIVE</td>
+<td>ACTIVE</td>
+<td>Hayır</td>
+<td>100 / 100</td>
+<td>200, 0 ve 100</td>
+<td>Uygun</td>
+<td>TRANSFER-02</td>
+</tr>
+<tr>
+<td>ACTIVE</td>
+<td>ACTIVE</td>
+<td>Hayır</td>
+<td>100,01 / 100</td>
+<td>422, bakiye korunur</td>
+<td>Uygun</td>
+<td>TRANSFER-03</td>
+</tr>
+<tr>
+<td>ACTIVE</td>
+<td>ACTIVE</td>
+<td>Hayır</td>
+<td>0 veya −0,01</td>
+<td>400</td>
+<td>Uygun</td>
+<td>TRANSFER-04/05</td>
+</tr>
+<tr>
+<td>FROZEN</td>
+<td>ACTIVE</td>
+<td>Hayır</td>
+<td>1 / 100</td>
+<td>409</td>
+<td>Uygun</td>
+<td>TRANSFER-06</td>
+</tr>
+<tr>
+<td>ACTIVE</td>
+<td>FROZEN</td>
+<td>Hayır</td>
+<td>1 / 100</td>
+<td>409</td>
+<td>200, 99 ve 1</td>
+<td>TRANSFER-07</td>
+</tr>
+<tr>
+<td>CLOSED</td>
+<td>ACTIVE</td>
+<td>Hayır</td>
+<td>1 / 0</td>
+<td>409</td>
+<td>Uygun</td>
+<td>TRANSFER-08</td>
+</tr>
+<tr>
+<td>ACTIVE</td>
+<td>CLOSED</td>
+<td>Hayır</td>
+<td>1 / 100</td>
+<td>409</td>
+<td>200, 99 ve 1</td>
+<td>TRANSFER-09</td>
+</tr>
+<tr>
+<td>ACTIVE</td>
+<td>ACTIVE</td>
+<td>Evet</td>
+<td>10 / 100</td>
+<td>400</td>
+<td>200</td>
+<td>TRANSFER-SELF</td>
 </tr>
 </tbody>
 </table>
-<p>Tam beklenen/gerçekleşen değerler ve HTTP gövdeleri: <a href="canli/sonuclar.json">sonuclar.json</a>. Java karşılıkları <a href="../canli-java/src/test/java/tr/edu/sakarya/bil002/integration/LiveAccountAcceptanceTest.java">LiveAccountAcceptanceTest</a> içinde; keşif vakalarının tamamı <a href="../canli/live_acceptance.py">live_acceptance.py</a> dosyasındadır. Bu 89 vaka canlı HTTP kara kutu kabul testleridir. Yerel 45 servis testi ve MockMvc testleri ayrıca çalıştırılmıştır.</p>
-<h3>Yerel kara kutu Test ID / metot eşleşmesi</h3>
-<table>
+<p><strong>Yatırma ve günlük çekim limitleri.</strong> Her satır yeni bir hesapla çalıştırıldı.</p>
+<table class="t5">
 <thead>
 <tr>
-  <th>Test ID</th>
-  <th>Kural</th>
-  <th>Teknik</th>
-  <th>Metot</th>
-  <th>Sonuç</th>
+<th style="width:24%">Test ID</th>
+<th style="width:14%">Tür</th>
+<th style="width:14%">İşlem</th>
+<th style="width:12%">Tutar (TL)</th>
+<th style="width:12%">Beklenen HTTP</th>
+<th style="width:12%">Gelen HTTP</th>
+<th style="width:12%">Limit kararı</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>EP-01</td>
-  <td>R-2.5</td>
-  <td>EP</td>
-  <td><code>AccountServiceBlackBoxTest.deposit_gecerliMiktar_basarili</code></td>
-  <td>Geçti</td>
+<td>DEPOSIT-STANDARD-04</td>
+<td>STANDARD</td>
+<td>Yatırma</td>
+<td>9.999,99</td>
+<td>200</td>
+<td>200</td>
+<td class="ok">Geçti</td>
 </tr>
 <tr>
-  <td>EP-02</td>
-  <td>R-2.2</td>
-  <td>EP</td>
-  <td><code>AccountServiceBlackBoxTest.deposit_sifirMiktar_reddedilmeli</code></td>
-  <td>Kırmızı: H-02</td>
+<td>DEPOSIT-STANDARD-05</td>
+<td>STANDARD</td>
+<td>Yatırma</td>
+<td>10.000</td>
+<td>200</td>
+<td>200</td>
+<td class="ok">Geçti</td>
 </tr>
 <tr>
-  <td>EP-03</td>
-  <td>R-2.2, G-4</td>
-  <td>EP</td>
-  <td><code>AccountServiceBlackBoxTest.deposit_negatifMiktar_reddedilmeli</code></td>
-  <td>Geçti</td>
+<td>DEPOSIT-STANDARD-06</td>
+<td>STANDARD</td>
+<td>Yatırma</td>
+<td>10.000,01</td>
+<td>422</td>
+<td>422</td>
+<td class="ok">Geçti</td>
 </tr>
 <tr>
-  <td>EP-04</td>
-  <td>R-2.3</td>
-  <td>EP</td>
-  <td><code>AccountServiceBlackBoxTest.deposit_dondurulmusHesap_reddedilmeli</code></td>
-  <td>Geçti</td>
+<td>DEPOSIT-PREMIUM-04</td>
+<td>PREMIUM</td>
+<td>Yatırma</td>
+<td>49.999,99</td>
+<td>200</td>
+<td>200</td>
+<td class="ok">Geçti</td>
 </tr>
 <tr>
-  <td>EP-05</td>
-  <td>R-2.3</td>
-  <td>EP</td>
-  <td><code>AccountServiceBlackBoxTest.deposit_kapaliHesap_reddedilmeli</code></td>
-  <td>Geçti</td>
+<td>DEPOSIT-PREMIUM-05</td>
+<td>PREMIUM</td>
+<td>Yatırma</td>
+<td>50.000</td>
+<td>200</td>
+<td>200</td>
+<td class="ok">Geçti</td>
 </tr>
 <tr>
-  <td>BVA-01</td>
-  <td>R-2.2</td>
-  <td>BVA</td>
-  <td><code>AccountServiceBlackBoxTest.deposit_sifirTL_sinirDegeri</code></td>
-  <td>Kırmızı: H-02</td>
+<td>DEPOSIT-PREMIUM-06</td>
+<td>PREMIUM</td>
+<td>Yatırma</td>
+<td>50.000,01</td>
+<td>422</td>
+<td>422</td>
+<td class="ok">Geçti</td>
 </tr>
 <tr>
-  <td>BVA-02</td>
-  <td>R-2.2, R-2.5</td>
-  <td>BVA</td>
-  <td><code>AccountServiceBlackBoxTest.deposit_birKurus_minimumGecerli</code></td>
-  <td>Geçti</td>
+<td>DAILY-STANDARD-01</td>
+<td>STANDARD</td>
+<td>Günlük çekim</td>
+<td>4.999,99</td>
+<td>200</td>
+<td>200</td>
+<td class="ok">Geçti</td>
 </tr>
 <tr>
-  <td>BVA-03</td>
-  <td>R-2.4, §3</td>
-  <td>BVA</td>
-  <td><code>AccountServiceBlackBoxTest.deposit_standartMaksimum_10000TL</code></td>
-  <td>Geçti</td>
+<td>DAILY-STANDARD-02</td>
+<td>STANDARD</td>
+<td>Günlük çekim</td>
+<td>5.000</td>
+<td>200</td>
+<td>200</td>
+<td class="ok">Geçti</td>
 </tr>
 <tr>
-  <td>BVA-04</td>
-  <td>R-2.4, §3</td>
-  <td>BVA</td>
-  <td><code>AccountServiceBlackBoxTest.deposit_standartMaksimumuAsan_10001TL</code></td>
-  <td>Geçti</td>
+<td>DAILY-STANDARD-03</td>
+<td>STANDARD</td>
+<td>Günlük çekim</td>
+<td>5.000,01</td>
+<td>422</td>
+<td>422</td>
+<td class="ok">Geçti</td>
 </tr>
 <tr>
-  <td>BVA-05</td>
-  <td>R-3.4</td>
-  <td>BVA</td>
-  <td><code>AccountServiceBlackBoxTest.withdraw_tamBakiye_cekilebilmeli</code></td>
-  <td>Kırmızı: H-04</td>
+<td>DAILY-PREMIUM-01</td>
+<td>PREMIUM</td>
+<td>Günlük çekim</td>
+<td>19.999,99</td>
+<td>200</td>
+<td>200</td>
+<td class="ok">Geçti</td>
 </tr>
 <tr>
-  <td>BVA-06</td>
-  <td>R-3.4, G-4</td>
-  <td>BVA</td>
-  <td><code>AccountServiceBlackBoxTest.withdraw_bakiyedenFazla_reddedilmeli</code></td>
-  <td>Geçti</td>
+<td>DAILY-PREMIUM-02</td>
+<td>PREMIUM</td>
+<td>Günlük çekim</td>
+<td>20.000</td>
+<td>200</td>
+<td>422</td>
+<td class="fail">Kaldı</td>
 </tr>
 <tr>
-  <td>ST-01</td>
-  <td>§4.2, R-5.2</td>
-  <td>Durum gecisi</td>
-  <td><code>AccountServiceBlackBoxTest.hesap_aktiftenDonduruldu</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>ST-06</td>
-  <td>§4.2, R-6.2</td>
-  <td>Durum gecisi</td>
-  <td><code>AccountServiceBlackBoxTest.hesap_donduruldutanAktife</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>ST-03</td>
-  <td>§4.2, R-7.3</td>
-  <td>Durum gecisi</td>
-  <td><code>AccountServiceBlackBoxTest.hesap_aktiftenKapali</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>ST-10</td>
-  <td>§4.2, R-7.4</td>
-  <td>Durum gecisi</td>
-  <td><code>AccountServiceBlackBoxTest.hesap_kapaliHesapYenidenAcilamaz</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>ST-07</td>
-  <td>§4.2</td>
-  <td>Durum gecisi</td>
-  <td><code>AccountServiceBlackBoxTest.hesap_dondurulmusHesapKapatma_bakiyeSifirsa</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>DT-01</td>
-  <td>R-4.6, G-5</td>
-  <td>Karar tablosu</td>
-  <td><code>AccountServiceBlackBoxTest.transfer_ikisiDeAktif_basarili</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>DT-02</td>
-  <td>R-4.3, G-4</td>
-  <td>Karar tablosu</td>
-  <td><code>AccountServiceBlackBoxTest.transfer_kaynakDondurulmus_reddedilmeli</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>DT-03</td>
-  <td>R-4.3</td>
-  <td>Karar tablosu</td>
-  <td><code>AccountServiceBlackBoxTest.transfer_hedefDondurulmus_reddedilmeli</code></td>
-  <td>Kırmızı: H-09</td>
-</tr>
-<tr>
-  <td>DT-04</td>
-  <td>R-4.4</td>
-  <td>Karar tablosu</td>
-  <td><code>AccountServiceBlackBoxTest.transfer_ayniHesap_reddedilmeli</code></td>
-  <td>Kırmızı: H-10</td>
-</tr>
-<tr>
-  <td>CREATE-NAME-1</td>
-  <td>R-1.1</td>
-  <td>EP</td>
-  <td><code>AccountServiceBlackBoxTest.create_invalidOwner1</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>CREATE-NAME-2</td>
-  <td>R-1.1</td>
-  <td>EP</td>
-  <td><code>AccountServiceBlackBoxTest.create_invalidOwner2</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>CREATE-NAME-3</td>
-  <td>R-1.1</td>
-  <td>EP</td>
-  <td><code>AccountServiceBlackBoxTest.create_invalidOwner3</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>CREATE-TYPE-1</td>
-  <td>R-1.2</td>
-  <td>EP</td>
-  <td><code>AccountServiceBlackBoxTest.create_invalidType1</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>CREATE-TYPE-2</td>
-  <td>R-1.2</td>
-  <td>EP</td>
-  <td><code>AccountServiceBlackBoxTest.create_invalidType2</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>CREATE-TYPE-3</td>
-  <td>R-1.2</td>
-  <td>EP</td>
-  <td><code>AccountServiceBlackBoxTest.create_invalidType3</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>CREATE-NULL</td>
-  <td>R-1.3, R-1.6, R-1.7</td>
-  <td>EP</td>
-  <td><code>AccountServiceBlackBoxTest.create_nullBalance</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>CREATE-NEG</td>
-  <td>R-1.4</td>
-  <td>BVA</td>
-  <td><code>AccountServiceBlackBoxTest.create_negativeBalanceRejected</code></td>
-  <td>Kırmızı: H-01</td>
-</tr>
-<tr>
-  <td>CREATE-UNIQUE</td>
-  <td>R-1.5</td>
-  <td>EP</td>
-  <td><code>AccountServiceBlackBoxTest.create_uniqueNumber</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>BVA-PREMIUM-MAX</td>
-  <td>R-2.4, §3</td>
-  <td>BVA</td>
-  <td><code>AccountServiceBlackBoxTest.deposit_premiumMaximum</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>BVA-PREMIUM-OVER</td>
-  <td>R-2.4, §3</td>
-  <td>BVA</td>
-  <td><code>AccountServiceBlackBoxTest.deposit_premiumOverMaximum</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>BVA-WITHDRAW-ZERO</td>
-  <td>R-3.2</td>
-  <td>BVA</td>
-  <td><code>AccountServiceBlackBoxTest.withdraw_zero</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>BVA-WITHDRAW-CENT</td>
-  <td>R-3.6</td>
-  <td>BVA</td>
-  <td><code>AccountServiceBlackBoxTest.withdraw_oneCent</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>ST-02</td>
-  <td>§4.2</td>
-  <td>Durum gecisi</td>
-  <td><code>AccountServiceBlackBoxTest.state_activeCannotUnfreeze</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>ST-04</td>
-  <td>§4.2, R-7.2</td>
-  <td>Durum gecisi</td>
-  <td><code>AccountServiceBlackBoxTest.state_fundedActiveCannotClose</code></td>
-  <td>Kırmızı: H-06</td>
-</tr>
-<tr>
-  <td>ST-05</td>
-  <td>§4.2, R-5.1</td>
-  <td>Durum gecisi</td>
-  <td><code>AccountServiceBlackBoxTest.state_frozenCannotFreezeAgain</code></td>
-  <td>Kırmızı: H-07</td>
-</tr>
-<tr>
-  <td>ST-08</td>
-  <td>§4.2, R-7.2</td>
-  <td>Durum gecisi</td>
-  <td><code>AccountServiceBlackBoxTest.state_fundedFrozenCannotClose</code></td>
-  <td>Kırmızı: H-06</td>
-</tr>
-<tr>
-  <td>ST-09</td>
-  <td>§4.2</td>
-  <td>Durum gecisi</td>
-  <td><code>AccountServiceBlackBoxTest.state_closedCannotFreeze</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>ST-11</td>
-  <td>§4.2</td>
-  <td>Durum gecisi</td>
-  <td><code>AccountServiceBlackBoxTest.state_closedCannotClose</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>DT-05</td>
-  <td>R-4.5</td>
-  <td>BVA</td>
-  <td><code>AccountServiceBlackBoxTest.transfer_exactBalance</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>DT-06</td>
-  <td>R-4.5, G-4</td>
-  <td>Karar tablosu</td>
-  <td><code>AccountServiceBlackBoxTest.transfer_insufficientBalance</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>DT-07</td>
-  <td>R-4.3</td>
-  <td>Karar tablosu</td>
-  <td><code>AccountServiceBlackBoxTest.transfer_closedTarget</code></td>
-  <td>Kırmızı: H-09</td>
-</tr>
-<tr>
-  <td>DT-08</td>
-  <td>R-4.8</td>
-  <td>Karar tablosu</td>
-  <td><code>AccountServiceBlackBoxTest.transfer_separateFromWithdrawalLimit</code></td>
-  <td>Geçti</td>
-</tr>
-<tr>
-  <td>EP-FAILED</td>
-  <td>R-2.7, §6</td>
-  <td>EP</td>
-  <td><code>AccountServiceBlackBoxTest.history_failedDeposit</code></td>
-  <td>Kırmızı: H-03</td>
-</tr>
-<tr>
-  <td>EP-FROZEN-WITHDRAW</td>
-  <td>R-3.3, G-4</td>
-  <td>EP</td>
-  <td><code>AccountServiceBlackBoxTest.withdraw_frozenRejected</code></td>
-  <td>Kırmızı: H-08</td>
+<td>DAILY-PREMIUM-03</td>
+<td>PREMIUM</td>
+<td>Günlük çekim</td>
+<td>20.000,01</td>
+<td>422</td>
+<td>422</td>
+<td class="ok">Geçti</td>
 </tr>
 </tbody>
 </table>
-<h2>3. Beyaz kutu test sonuçları</h2>
-<p>JaCoCo 0.8.12, normal ve hata gruplarının gerçek yürütme verisi birleştirilip <code>mvn jacoco:report</code> ile üretildi. Service paketinde <strong>dal kapsamı %100</strong>, satır kapsamı <strong>%100</strong>, instruction kapsamı <strong>%100</strong>. Ödevdeki ≥%80 dal hedefi karşılandı. JaCoCo doğrudan statement sayacı sunmadığından satır ve instruction ölçümleri ayrı verildi.</p>
-<table>
+<p>Her limitin bir kuruş altı, tam sınırı ve bir kuruş üstü sınandı. Limit üzerindeki iki yatırmada ret kararı doğruydu. FAILED kaydı eksik kaldığı için bu iki senaryo genel sonuçta başarısızdır (H-03).</p>
+<h3>2.4 Durum geçişleri</h3>
+<p>Gereksinimlerin 4.2 bölümündeki 11 geçişin sekizi kurala uygun sonuç verdi. ST-04 ve ST-08 bakiyeli hesabın kapatıldığını, ST-05 aynı hesabın ikinci kez dondurulabildiğini gösterdi.</p>
+<table class="t6">
 <thead>
 <tr>
-  <th>Sınıf</th>
-  <th style="text-align:right">Dal kapsama</th>
-  <th style="text-align:right">Satır kapsama</th>
-  <th style="text-align:right">Instruction kapsama</th>
+<th style="width:11%">Test ID</th>
+<th style="width:19%">İlk durum</th>
+<th style="width:13%">Olay</th>
+<th style="width:22%">Beklenen</th>
+<th style="width:23%">Gerçekleşen</th>
+<th style="width:12%">Sonuç</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>TransactionService</td>
-  <td style="text-align:right">8/8 (%100)</td>
-  <td style="text-align:right">22/22 (%100)</td>
-  <td style="text-align:right">120/120 (%100)</td>
+<td>ST-01</td>
+<td>ACTIVE, 0 TL</td>
+<td>freeze</td>
+<td>200, FROZEN</td>
+<td>200, FROZEN</td>
+<td class="ok">Geçti</td>
 </tr>
 <tr>
-  <td>AccountService</td>
-  <td style="text-align:right">48/48 (%100)</td>
-  <td style="text-align:right">107/107 (%100)</td>
-  <td style="text-align:right">556/556 (%100)</td>
+<td>ST-02</td>
+<td>ACTIVE, 0 TL</td>
+<td>unfreeze</td>
+<td>409, ACTIVE</td>
+<td>409, ACTIVE</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>ST-03</td>
+<td>ACTIVE, 0 TL</td>
+<td>close</td>
+<td>200, CLOSED</td>
+<td>200, CLOSED</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>ST-04</td>
+<td>ACTIVE, 1 TL</td>
+<td>close</td>
+<td>409, ACTIVE</td>
+<td>200, CLOSED</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>ST-05</td>
+<td>FROZEN, 0 TL</td>
+<td>freeze</td>
+<td>409, FROZEN</td>
+<td>200, FROZEN</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>ST-06</td>
+<td>FROZEN, 0 TL</td>
+<td>unfreeze</td>
+<td>200, ACTIVE</td>
+<td>200, ACTIVE</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>ST-07</td>
+<td>FROZEN, 0 TL</td>
+<td>close</td>
+<td>200, CLOSED</td>
+<td>200, CLOSED</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>ST-08</td>
+<td>FROZEN, 1 TL</td>
+<td>close</td>
+<td>409, FROZEN</td>
+<td>200, CLOSED</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>ST-09</td>
+<td>CLOSED, 0 TL</td>
+<td>freeze</td>
+<td>409, CLOSED</td>
+<td>409, CLOSED</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>ST-10</td>
+<td>CLOSED, 0 TL</td>
+<td>unfreeze</td>
+<td>409, CLOSED</td>
+<td>409, CLOSED</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>ST-11</td>
+<td>CLOSED, 0 TL</td>
+<td>close</td>
+<td>409, CLOSED</td>
+<td>409, CLOSED</td>
+<td class="ok">Geçti</td>
 </tr>
 </tbody>
 </table>
-<p>AccountService için 48, TransactionService için 8 dalın tamamı kapsandı. Null ve geçersiz girdiler, hesap türü koşulları, durumlar, bakiye/limit karşılaştırmaları ve TDD özeti filtreleri test edildi. TransactionService'in FAILED/TRANSFER ayrımları veri fixture'larıyla; geçmiş sıralaması aynı timestamp'te ID sırası ile kontrol edildi. Günlük limitin önceki günü dışlamaması H-14 olarak raporlandı. Kapsanmayan servis dalı yoktur. %100 kapsam mantıksal doğruluğu garanti etmez; mevcut hataları yakalayan kırmızı testler korunmuştur.</p>
-<p>| Kaynak / satır | Koşul | Kapsanan dal | İlgili test grubu |
-|---|---|---:|---|
-| AccountService.java:46 | <code>if (ownerName == null || ownerName.isBlank()) {</code> | 4/4 | AccountServiceBlackBoxTest + AccountServiceWhiteBoxTest |
-| AccountService.java:49 | <code>if (!STANDARD.equals(accountType) &amp;&amp; !PREMIUM.equals(accountType)) {</code> | 4/4 | AccountServiceBlackBoxTest + AccountServiceWhiteBoxTest |
-| AccountService.java:52 | <code>double balance = initialBalance != null ? initialBalance : 0.0;</code> | 2/2 | AccountServiceBlackBoxTest + AccountServiceWhiteBoxTest |
-| AccountService.java:79 | <code>if (amount == null || amount &lt; 0) {</code> | 4/4 | AccountServiceBlackBoxTest + AccountServiceWhiteBoxTest |
-| AccountService.java:95 | <code>if (amount == null || amount &lt;= 0) {</code> | 4/4 | AccountServiceBlackBoxTest + AccountServiceWhiteBoxTest |
-| AccountService.java:110 | <code>if (amount == null || amount &lt;= 0) {</code> | 4/4 | AccountServiceBlackBoxTest + AccountServiceWhiteBoxTest |
-| AccountService.java:117 | <code>if (source.getBalance() &lt; amount) {</code> | 2/2 | AccountServiceBlackBoxTest + AccountServiceWhiteBoxTest |
-| AccountService.java:135 | <code>if (account.getStatus() == AccountStatus.CLOSED) {</code> | 2/2 | AccountServiceBlackBoxTest + AccountServiceWhiteBoxTest |
-| AccountService.java:146 | <code>if (account.getStatus() != AccountStatus.FROZEN) {</code> | 2/2 | AccountServiceBlackBoxTest + AccountServiceWhiteBoxTest |
-| AccountService.java:157 | <code>if (account.getStatus() == AccountStatus.CLOSED) {</code> | 2/2 | AccountServiceBlackBoxTest + AccountServiceWhiteBoxTest |
-| AccountService.java:170 | <code>int annualRate = PREMIUM.equals(account.getAccountType()) ? 5 : 3;</code> | 2/2 | AccountServiceBlackBoxTest + AccountServiceWhiteBoxTest |
-| AccountService.java:187 | <code>if (account.getStatus() != AccountStatus.ACTIVE) {</code> | 2/2 | AccountServiceBlackBoxTest + AccountServiceWhiteBoxTest |
-| AccountService.java:194 | <code>if (source.getStatus() != AccountStatus.ACTIVE) {</code> | 2/2 | AccountServiceBlackBoxTest + AccountServiceWhiteBoxTest |
-| AccountService.java:200 | <code>if (amount &gt;= account.getBalance()) {</code> | 2/2 | AccountServiceBlackBoxTest + AccountServiceWhiteBoxTest |
-| AccountService.java:206 | <code>double limit = PREMIUM.equals(account.getAccountType()) ? PREMIUM_MAX_DEPOSIT : STANDARD_MAX_DEPOSIT;</code> | 2/2 | AccountServiceBlackBoxTest + AccountServiceWhiteBoxTest |
-| AccountService.java:207 | <code>if (amount &gt; limit) {</code> | 2/2 | AccountServiceBlackBoxTest + AccountServiceWhiteBoxTest |
-| AccountService.java:215 | <code>if (PREMIUM.equals(account.getAccountType())) {</code> | 2/2 | AccountServiceBlackBoxTest + AccountServiceWhiteBoxTest |
-| AccountService.java:216 | <code>if (total &gt;= PREMIUM_DAILY_WITHDRAWAL_LIMIT) {</code> | 2/2 | AccountServiceBlackBoxTest + AccountServiceWhiteBoxTest |
-| AccountService.java:220 | <code>} else if (total &gt; STANDARD_DAILY_WITHDRAWAL_LIMIT) {</code> | 2/2 | AccountServiceBlackBoxTest + AccountServiceWhiteBoxTest |
-| TransactionService.java:47 | <code>.filter(t -&gt; t.getStatus() == TransactionStatus.SUCCESS &amp;&amp; t.getType() == TransactionType.DEPOSIT)</code> | 4/4 | AccountSummaryTddTest (SUCCESS, FAILED, DEPOSIT/WITHDRAWAL/TRANSFER) |
-| TransactionService.java:50 | <code>.filter(t -&gt; t.getStatus() == TransactionStatus.SUCCESS &amp;&amp; t.getType() == TransactionType.WITHDRAWAL)</code> | 4/4 | AccountSummaryTddTest (SUCCESS, FAILED, DEPOSIT/WITHDRAWAL/TRANSFER) |</p>
-<p><a href="kapsama/jacoco.csv">CSV</a>, <a href="kapsama/jacoco.xml">XML</a>, <a href="kapsama/html/index.html">tam HTML</a>.</p>
-<p><img src="img/jacoco-service.png" alt="JaCoCo service kapsamı" /></p>
-<h2>4. TDD uygulaması</h2>
-<p>Yeni özellik: <code>GET /api/accounts/{no}/summary</code>. Sözleşme: <code>accountNumber</code>, yalnızca SUCCESS DEPOSIT/WITHDRAWAL tutarlarından <code>totalDeposited</code>/<code>totalWithdrawn</code> ve SUCCESS+FAILED dahil <code>transactionCount</code>. İlk bakiye, transfer ve faiz toplam yatırılan/çekilene katılmaz. Olmayan hesap 404 alır. Bu yeni sözleşme eski gereksinimleri değiştirmez.</p>
-<table>
+<p>ST-05’te hesap FROZEN kaldı ancak ikinci dondurma isteği yanlışlıkla kabul edildi.</p>
+<h2 class="new" id="bolum3">3. Beyaz kutu test sonuçları</h2>
+<p>JaCoCo 0.8.12 her iki test grubunun yürütme verilerini birleştirdi. Servis paketinde <strong>56 dalın ve 129 satırın tamamı çalıştı</strong>. Kapsanmayan dal kalmadı. JaCoCo ayrı bir ifade (statement) sayacı sunmadığından tabloda satır ile derlenmiş komut (instruction) sayıları ayrı gösterildi.</p>
+<table class="t7">
 <thead>
 <tr>
-  <th>Aşama</th>
-  <th>Commit</th>
-  <th>Gerçek sonuç</th>
+<th style="width:28%">Sınıf</th>
+<th style="width:22%">Dal kapsama</th>
+<th style="width:23%">Satır kapsama</th>
+<th style="width:27%">Instruction kapsama</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>Red</td>
-  <td><code>050846f5923349ec2e9c3db392e4acfa6a145042</code></td>
-  <td>3 test; 2 başarısız: mevcut olmayan endpoint 200 yerine 404 döndü</td>
+<td>TransactionService</td>
+<td style="text-align:right">8/8 (%100)</td>
+<td style="text-align:right">22/22 (%100)</td>
+<td style="text-align:right">120/120 (%100)</td>
 </tr>
 <tr>
-  <td>Green</td>
-  <td><code>2eb03145ad2c17de34510bd70e00709db4720551</code></td>
-  <td>Yeni DTO ve controller ile 3/3 başarılı</td>
-</tr>
-<tr>
-  <td>Refactor</td>
-  <td><code>02362e6faa6636aaf4e8e31097c87fff4f48f953</code></td>
-  <td>Hesaplama TransactionService.getSummary içine taşındı; FAILED fixture testi eklenerek 4/4 başarılı</td>
+<td>AccountService</td>
+<td style="text-align:right">48/48 (%100)</td>
+<td style="text-align:right">107/107 (%100)</td>
+<td style="text-align:right">556/556 (%100)</td>
 </tr>
 </tbody>
 </table>
-<p>Red çıktısı:</p>
+<p class="figure"><img alt="JaCoCo servis paketi" src="img/jacoco-service.png"/></p>
+<p><a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/kapsama/jacoco.csv">CSV</a> · <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/kapsama/jacoco.xml">XML</a> · <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/kapsama/html/index.html">HTML rapor kaynağı</a></p>
+<p>Aşağıdaki satırlar her koşul için bir örnek test gösterir. Dal sayıları bütün testlerin ortak sonucudur. İlk 19 satır <code>AccountService</code>, son iki satır <code>TransactionService</code> sınıfına aittir.</p>
+<table class="t8">
+<thead>
+<tr>
+<th style="width:24%">Metot ve satır</th>
+<th style="width:24%">Koşul</th>
+<th style="width:45%">Örnek test metodu</th>
+<th style="width:7%">Dal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>createAccount</code> · 46</td>
+<td>Ad null veya boş</td>
+<td><code>create_invalidOwner1</code></td>
+<td>4/4</td>
+</tr>
+<tr>
+<td><code>createAccount</code> · 49</td>
+<td>Tür STANDARD veya PREMIUM dışında</td>
+<td><code>create_invalidType3</code></td>
+<td>4/4</td>
+</tr>
+<tr>
+<td><code>createAccount</code> · 52</td>
+<td>Başlangıç bakiyesi verilmemiş</td>
+<td><code>create_nullBalance</code></td>
+<td>2/2</td>
+</tr>
+<tr>
+<td><code>deposit</code> · 79</td>
+<td>Tutar null veya negatif</td>
+<td><code>deposit_negatifMiktar_reddedilmeli</code></td>
+<td>4/4</td>
+</tr>
+<tr>
+<td><code>withdraw</code> · 95</td>
+<td>Tutar null veya pozitif değil</td>
+<td><code>withdraw_zero</code></td>
+<td>4/4</td>
+</tr>
+<tr>
+<td><code>transfer</code> · 110</td>
+<td>Tutar null veya pozitif değil</td>
+<td><code>nullAndNegativeAmountsRejectBeforeMutation</code></td>
+<td>4/4</td>
+</tr>
+<tr>
+<td><code>transfer</code> · 117</td>
+<td>Kaynak bakiye tutardan az</td>
+<td><code>transfer_insufficientBalance</code></td>
+<td>2/2</td>
+</tr>
+<tr>
+<td><code>freezeAccount</code> · 135</td>
+<td>Hesap kapalı</td>
+<td><code>state_closedCannotFreeze</code></td>
+<td>2/2</td>
+</tr>
+<tr>
+<td><code>unfreezeAccount</code> · 146</td>
+<td>Hesap dondurulmamış</td>
+<td><code>state_activeCannotUnfreeze</code></td>
+<td>2/2</td>
+</tr>
+<tr>
+<td><code>closeAccount</code> · 157</td>
+<td>Hesap zaten kapalı</td>
+<td><code>state_closedCannotClose</code></td>
+<td>2/2</td>
+</tr>
+<tr>
+<td><code>calculateInterest</code> · 170</td>
+<td>Hesap türüne göre oran</td>
+<td><code>calculateInterest_premiumHesap_dogruFaiz</code></td>
+<td>2/2</td>
+</tr>
+<tr>
+<td><code>requireActive</code> · 187</td>
+<td>İşlem için aktif hesap koşulu</td>
+<td><code>frozenAndClosedInterestReject</code></td>
+<td>2/2</td>
+</tr>
+<tr>
+<td><code>validateTransferParties</code> · 194</td>
+<td>Kaynak aktif olmalı</td>
+<td><code>transfer_kaynakDondurulmus_reddedilmeli</code></td>
+<td>2/2</td>
+</tr>
+<tr>
+<td><code>ensureSufficientBalance</code> · 200</td>
+<td>Çekim bakiyeye eşit veya büyük</td>
+<td><code>withdraw_tamBakiye_cekilebilmeli</code></td>
+<td>2/2</td>
+</tr>
+<tr>
+<td><code>checkDepositLimit</code> · 206</td>
+<td>Hesap türüne göre limit</td>
+<td><code>deposit_premiumMaximum</code></td>
+<td>2/2</td>
+</tr>
+<tr>
+<td><code>checkDepositLimit</code> · 207</td>
+<td>Tutar limiti aşıyor</td>
+<td><code>deposit_premiumOverMaximum</code></td>
+<td>2/2</td>
+</tr>
+<tr>
+<td><code>checkDailyWithdrawalLimit</code> · 215</td>
+<td>PREMIUM hesabın seçimi</td>
+<td><code>premiumBelowAndOverLimitBranches</code></td>
+<td>2/2</td>
+</tr>
+<tr>
+<td><code>checkDailyWithdrawalLimit</code> · 216</td>
+<td>PREMIUM toplamı limite eşit veya büyük</td>
+<td><code>withdraw_gunlukLimitKontrol_premium</code></td>
+<td>2/2</td>
+</tr>
+<tr>
+<td><code>checkDailyWithdrawalLimit</code> · 220</td>
+<td>STANDARD toplamı limiti aşıyor</td>
+<td><code>withdraw_gunlukLimitKontrol_standart</code></td>
+<td>2/2</td>
+</tr>
+<tr>
+<td><code>getSummary</code> · 47</td>
+<td>Başarılı yatırmaların tutarı</td>
+<td><code>summary_failedAmountsExcludedButRecordCountIncluded</code></td>
+<td>4/4</td>
+</tr>
+<tr>
+<td><code>getSummary</code> · 50</td>
+<td>Başarılı çekimlerin tutarı</td>
+<td><code>summary_totalsExcludeInitialBalanceAndTransfers</code></td>
+<td>4/4</td>
+</tr>
+</tbody>
+</table>
+<p>Eksik bir kontrol, kaynak kodda bir dal oluşturmadığı için kapsam ölçümü bunu tek başına göstermez. Örneğin günlük toplamda tarihe bakılmadığı ancak önceki günün kaydıyla test edildiğinde anlaşıldı (H-14).</p>
+<h2 class="new" id="bolum4">4. TDD ile hesap özeti</h2>
+<p><code>GET /api/accounts/{no}/summary</code> bir hesap numarası, toplam yatırılan, toplam çekilen ve işlem sayısı döndürür. Tutarlar yalnızca başarılı yatırma ve çekmelerden hesaplanır. İlk bakiye, faiz ve transferler tutarlara katılmaz. İşlem sayısı başarısız kayıtları da içerir. Olmayan hesap için 404 beklenir. Bu ayrıntılar yeni özellik için seçilen sözleşmedir.</p>
+<table class="t9">
+<thead>
+<tr>
+<th style="width:18%">Aşama</th>
+<th style="width:40%">Git commit</th>
+<th style="width:42%">Gözlem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kırmızı</td>
+<td><a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/commit/050846f5923349ec2e9c3db392e4acfa6a145042">050846f5923349ec2e9c3db392e4acfa6a145042</a></td>
+<td>Mevcut hesapları sorgulayan iki test 200 beklerken 404 aldı. Olmayan hesap testi geçti.</td>
+</tr>
+<tr>
+<td>Yeşil</td>
+<td><a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/commit/2eb03145ad2c17de34510bd70e00709db4720551">2eb03145ad2c17de34510bd70e00709db4720551</a></td>
+<td>Yanıt modeli ve denetleyici eklendiğinde üç test geçti.</td>
+</tr>
+<tr>
+<td>Yeniden düzenleme</td>
+<td><a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/commit/02362e6faa6636aaf4e8e31097c87fff4f48f953">02362e6faa6636aaf4e8e31097c87fff4f48f953</a></td>
+<td>Hesaplama TransactionService.getSummary içine taşındı. Başarısız işlem testiyle birlikte dört test geçti.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kırmızı aşamanın test çıktısı</strong></p>
 <pre><code class="language-text">AccountSummaryTddTest.summary_newAccountHasZeroTransactionTotals:
 Status expected:&lt;200&gt; but was:&lt;404&gt;
 AccountSummaryTddTest.summary_totalsExcludeInitialBalanceAndTransfers:
 Status expected:&lt;200&gt; but was:&lt;404&gt;
 Tests run: 3, Failures: 2, Errors: 0, Skipped: 0
 </code></pre>
-<p><a href="tdd/red.log">Red log</a>, <a href="tdd/green.log">green log</a>, <a href="tdd/refactor.log">refactor log</a>; karşılık gelen XML'ler aynı klasördedir. Eski AccountService ve mevcut TransactionService metotlarının gövdeleri değiştirilmedi; TransactionService'e yalnız yeni özet metodu ve DTO import'u eklendi. Mevcut kasıtlı hatalar düzeltilmedi.</p>
-<h2>5. BDD senaryoları</h2>
-<p><code>src/test/resources/features/</code> altında örnek dışında beş feature dosyası, 14 senaryo tanımı ve Examples sonrası 17 senaryo vardır. Yerelde Spring servislerini kullanan adım tanımları <code>tr.edu.sakarya.bil002.bdd.BankSteps</code> içindedir; internet veya canlı token gerektirmez. Şablonun iki örnek senaryosu ayrıca çalışır ve asgari beş dosyaya dahil edilmez.</p>
-<table>
+<p><a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/tdd/red.log">Kırmızı</a> · <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/tdd/green.log">Yeşil</a> · <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/tdd/refactor.log">Yeniden düzenleme</a> · <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/src/test/java/tr/edu/sakarya/bil002/integration/AccountSummaryTddTest.java">Sözleşme testleri</a></p>
+<h2 id="bolum5">5. BDD senaryoları</h2>
+<p>Beş <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/tree/main/src/test/resources/features">özellik dosyasında</a> 14 senaryo tanımı var. Examples tablosundaki her satır ayrı bir sınama oluşturduğu için 17 senaryo çalıştı. Şablonun iki örnek senaryosu bu sayıya dahil edilmedi.</p>
+<table class="t10">
 <thead>
 <tr>
-  <th>Feature</th>
-  <th style="text-align:right">Senaryo tanımı</th>
-  <th style="text-align:right">Examples sonrası</th>
-  <th style="text-align:right">Yeşil</th>
-  <th style="text-align:right">@hata ile kırmızı</th>
+<th style="width:23%">Dosya</th>
+<th style="width:9%">Tanım</th>
+<th style="width:10%">Çalışan</th>
+<th style="width:9%">Geçti</th>
+<th style="width:10%">@hata</th>
+<th style="width:39%">Sınanan davranış</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>para_yatirma.feature</td>
-  <td style="text-align:right">3</td>
-  <td style="text-align:right">4</td>
-  <td style="text-align:right">2</td>
-  <td style="text-align:right">2</td>
+<td>para_yatirma.feature</td>
+<td>3</td>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+<td>Geçerli yatırma, sıfır tutar ve reddedilen işlemin kaydı</td>
 </tr>
 <tr>
-  <td>para_cekme.feature</td>
-  <td style="text-align:right">2</td>
-  <td style="text-align:right">3</td>
-  <td style="text-align:right">2</td>
-  <td style="text-align:right">1</td>
+<td>para_cekme.feature</td>
+<td>2</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>Geçerli çekim ve bakiyenin tamamını çekme</td>
 </tr>
 <tr>
-  <td>transfer.feature</td>
-  <td style="text-align:right">3</td>
-  <td style="text-align:right">3</td>
-  <td style="text-align:right">1</td>
-  <td style="text-align:right">2</td>
+<td>transfer.feature</td>
+<td>3</td>
+<td>3</td>
+<td>1</td>
+<td>2</td>
+<td>Toplam paranın korunması, donuk hedef ve aynı hesap</td>
 </tr>
 <tr>
-  <td>hesap_durumu.feature</td>
-  <td style="text-align:right">4</td>
-  <td style="text-align:right">4</td>
-  <td style="text-align:right">2</td>
-  <td style="text-align:right">2</td>
+<td>hesap_durumu.feature</td>
+<td>4</td>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+<td>Dondurma, çözme, kapatma ve çekme</td>
 </tr>
 <tr>
-  <td>faiz.feature</td>
-  <td style="text-align:right">2</td>
-  <td style="text-align:right">3</td>
-  <td style="text-align:right">1</td>
-  <td style="text-align:right">2</td>
+<td>faiz.feature</td>
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td>2</td>
+<td>Kuruş yuvarlaması ve sıfır bakiye</td>
 </tr>
 <tr>
-  <td>Toplam (örnek hariç)</td>
-  <td style="text-align:right">14</td>
-  <td style="text-align:right">17</td>
-  <td style="text-align:right">8</td>
-  <td style="text-align:right">9</td>
+<td>Toplam</td>
+<td>14</td>
+<td>17</td>
+<td>8</td>
+<td>9</td>
+<td>Örnek dosya hariç</td>
 </tr>
 </tbody>
 </table>
-<p>Etiketler yalnızca ilgili senaryo/Outline üzerindedir. İş dili kullanılır; servis ve HTTP ayrıntıları adım sınıfında tutulur. Ortak adımlar tek kez tanımlanır. <a href="yerel/bdd-gecen.html">Yerel yeşil HTML</a>, <a href="yerel/bdd-hata.html">yerel hata HTML</a>. Ayrıca aynı senaryo tasarımının HTTP üzerinden canlı koşusu <code>canli-java</code> alt modülünde saklanmıştır; ana CI bu modülü kendiliğinden çalıştırmaz.</p>
-<h2>6. Entegrasyon ve API testleri</h2>
-<p>MockMvc, gerçek Spring servisleri ve H2 ile AccountControllerIntegrationTest içinde HTTP durum kodları, JSON tipi/alanları ve hata gövdeleri doğrulandı. 36 çalıştırılmış MockMvc vakası vardır: 29 normal vaka geçti, 7 hata etiketi mevcut kusurları yakaladı. TDD endpoint'i için dört ek sözleşme testi geçti. Listeleme endpoint'inde belgelenmiş hatalı girdi olmadığı için yapay bir hata beklentisi üretilmedi.</p>
-<table>
+<p><a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/src/test/java/tr/edu/sakarya/bil002/bdd/BankSteps.java">Adımlar</a> yerel Spring servislerini kullanır. Yalnızca kusur yakalayan senaryolar veya senaryo taslakları <code>@hata</code> ile etiketlendi. <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/yerel/bdd-gecen.html">Geçen senaryolar</a> ve <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/yerel/bdd-hata.html">hata senaryoları</a> ayrı kaydedildi.</p>
+<h2 class="new" id="bolum6">6. Entegrasyon ve API testleri</h2>
+<h3>6.1 Yerel HTTP kontrolleri</h3>
+<p>MockMvc ile gerçek Spring servisleri ve H2 üzerinde yanıt kodu, içerik türü, JSON alanları ve hata gövdeleri sınandı. 36 testin 29’u geçti, 7’si etiketli bir kusuru yakaladı. Hesap özeti için ek dört sözleşme testi geçti. Listeleme isteği parametre almadığından olumsuz örnekte <code>Accept: application/xml</code> başlığı kullanıldı. Buradaki 406, içerik türü kontrolüdür.</p>
+<table class="t11">
 <thead>
 <tr>
-  <th>Endpoint</th>
-  <th>Başarılı doğrulama</th>
-  <th>Hatalı doğrulama</th>
+<th style="width:36%">Endpoint</th>
+<th style="width:26%">Başarılı doğrulama</th>
+<th style="width:38%">Hatalı doğrulama</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>POST /api/accounts</td>
-  <td>201, hesap alanları</td>
-  <td>Boş ad/bozuk JSON 400; negatif bakiye H-01</td>
+<td>POST /api/accounts</td>
+<td>201, hesap alanları</td>
+<td>Boş ad/bozuk JSON 400, negatif bakiye H-01</td>
 </tr>
 <tr>
-  <td>GET /api/accounts</td>
-  <td>200, JSON dizi</td>
-  <td>Belgelenmiş hata girdisi yok</td>
+<td>GET /api/accounts</td>
+<td>200, JSON dizi</td>
+<td>Yalnızca XML kabul eden istemciye 406</td>
 </tr>
 <tr>
-  <td>GET /api/accounts/{no}</td>
-  <td>200, bakiye</td>
-  <td>Olmayan hesap 404 beklenir; H-12</td>
+<td>GET /api/accounts/{no}</td>
+<td>200, bakiye</td>
+<td>Olmayan hesap 404 beklenir, H-12</td>
 </tr>
 <tr>
-  <td>POST /api/accounts/{no}/deposit</td>
-  <td>200, artan bakiye</td>
-  <td>Eksik alan 400, limit 422, durum 409, olmayan hesap 404; sıfır tutar H-02</td>
+<td>POST /api/accounts/{no}/deposit</td>
+<td>200, artan bakiye</td>
+<td>Eksik alan 400, limit 422, durum 409, olmayan hesap 404, sıfır tutar H-02</td>
 </tr>
 <tr>
-  <td>POST /api/accounts/{no}/withdraw</td>
-  <td>200, azalan bakiye</td>
-  <td>Sıfır 400, fazla tutar 422, olmayan hesap 404; tam bakiye H-04</td>
+<td>POST /api/accounts/{no}/withdraw</td>
+<td>200, azalan bakiye</td>
+<td>Sıfır 400, fazla tutar 422, olmayan hesap 404, tam bakiye H-04</td>
 </tr>
 <tr>
-  <td>POST /api/accounts/{no}/freeze</td>
-  <td>200, FROZEN</td>
-  <td>Olmayan hesap 404; tekrar dondurma H-07</td>
+<td>POST /api/accounts/{no}/freeze</td>
+<td>200, FROZEN</td>
+<td>Olmayan hesap 404, tekrar dondurma H-07</td>
 </tr>
 <tr>
-  <td>POST /api/accounts/{no}/unfreeze</td>
-  <td>200, ACTIVE</td>
-  <td>ACTIVE hesapta 409, olmayan hesap 404</td>
+<td>POST /api/accounts/{no}/unfreeze</td>
+<td>200, ACTIVE</td>
+<td>ACTIVE hesapta 409, olmayan hesap 404</td>
 </tr>
 <tr>
-  <td>POST /api/accounts/{no}/close</td>
-  <td>200, CLOSED</td>
-  <td>Olmayan hesap 404; bakiyeli kapatma H-06</td>
+<td>POST /api/accounts/{no}/close</td>
+<td>200, CLOSED</td>
+<td>Olmayan hesap 404, bakiyeli kapatma H-06</td>
 </tr>
 <tr>
-  <td>POST /api/accounts/{no}/interest</td>
-  <td>200, 12000→12030</td>
-  <td>FROZEN 409, olmayan hesap 404</td>
+<td>POST /api/accounts/{no}/interest</td>
+<td>200, 12000→12030</td>
+<td>FROZEN 409, olmayan hesap 404</td>
 </tr>
 <tr>
-  <td>GET /api/accounts/{no}/transactions</td>
-  <td>200, SUCCESS DEPOSIT ve balanceAfter</td>
-  <td>Olmayan hesap 404</td>
+<td>GET /api/accounts/{no}/transactions</td>
+<td>200, SUCCESS DEPOSIT ve balanceAfter</td>
+<td>Olmayan hesap 404</td>
 </tr>
 <tr>
-  <td>POST /api/transactions/transfer</td>
-  <td>200, kaynak/hedef/tutar</td>
-  <td>Eksik alan 400, olmayan hedef 404; aynı hesap H-10</td>
+<td>POST /api/transactions/transfer</td>
+<td>200, kaynak/hedef/tutar</td>
+<td>Eksik alan 400, olmayan hedef 404, aynı hesap H-10</td>
 </tr>
 <tr>
-  <td>GET /api/transactions/{no}</td>
-  <td>200, işlem dizisi</td>
-  <td>Olmayan hesap 404</td>
+<td>GET /api/transactions/{no}</td>
+<td>200, işlem dizisi</td>
+<td>Olmayan hesap 404</td>
 </tr>
 <tr>
-  <td>GET /api/accounts/{no}/summary</td>
-  <td>200, üç özet alanı</td>
-  <td>Olmayan hesap 404</td>
+<td>GET /api/accounts/{no}/summary</td>
+<td>200, üç özet alanı</td>
+<td>Olmayan hesap 404</td>
 </tr>
 </tbody>
 </table>
-<p>Toplam yerel koşu: <strong>83 normal test geçti</strong>, <strong>33 hata testi gereksinim ihlalini yakaladı</strong>; Errors=0, Skipped=0. Sınıf bazında kayıtlar <a href="yerel/">yerel sonuçlarda</a> ve komut loglarında saklanır. <code>@hata</code> testlerinde beklenen davranış uygulamanın yanlış sonucuna uyarlanmadı.</p>
-<p>Canlı Java HTTP alt modülünde 42 JUnit ve 17 Cucumber senaryosu ayrıca çalıştırıldı: 33 normal test geçti, 26 hata testi kırmızı kaldı. Bu modül canlı API kabulü içindir; MockMvc sonuçlarından ayrı raporlandı. <a href="../canli-java/">Kaynak</a>, <a href="canli/mvn-gecen.log">yeşil log</a>, <a href="canli/mvn-hata.log">hata log</a>.</p>
-<p>Postman: 32 ana istek, kurulum/ek sorgular dahil 58 HTTP çağrısı. Newman ile 101 assertion'ın 87'si geçti, 14'ü uygulama uyumsuzluğunu gösterdi; taşıma hatası yoktur. Koleksiyon her bağımsız vakada yeni hesap açar ve hesap numarasını değişkenle taşır. <a href="postman/bankaccount.postman_collection.json">Koleksiyon</a>, <a href="canli/postman-sonuclar.json">gerçek sonuç</a>.</p>
-<h2>7. Performans testi sonuçları</h2>
-<p>Apache JMeter 5.6.3 / Java 17 ile öğrenciye ait canlı serviste çalıştırıldı. Önce 2 kullanıcı / 3 saniyelik doğrulama yapıldı: 7 başarılı yatırma, beklenen/gerçekleşen 7 TL. Sonra 50 kullanıcı / 60 saniyelik asıl koşu yapıldı; CSV'de aynı anda 50 aktif kullanıcı gözlendi. Başlangıç rampası 5 saniye, her sampler öncesi 100 ms bekleme vardır. Başlangıç hesabı ve son kontrol ölçümleri yük istatistiklerinden ayrıdır.</p>
-<table>
+<h3>6.2 Canlı servis kabulü</h3>
+<p>13 Aralık 2026 tarihinde sunucuya yalnızca API üzerinden erişildi. <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/canli/live_acceptance.py">Kabul testleri</a> 316 HTTP isteği gönderdi. 89 senaryoda 806 doğrulamadan 58’i başarısız oldu. Birden fazla kontrol aynı hataya işaret edebildiği için bulgular davranışa göre gruplandı. <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/canli/sonuclar.json">İstekler ve yanıtlar</a> özel adres gizlenerek saklandı.</p>
+<p>Ayrı <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/tree/main/canli-java">canlı Java modülünde</a> 42 JUnit ve 17 Cucumber örneği çalıştı. Bunların 33’ü geçti, 26’sı hata gösterdi. Bu sayılar yerel CI toplamına eklenmedi. <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/canli/junit-gecen.xml">JUnit geçen</a> · <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/canli/junit-hata.xml">JUnit hata</a> · <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/canli/bdd-gecen.xml">Cucumber geçen</a> · <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/canli/bdd-hata.xml">Cucumber hata</a></p>
+<h3 class="new">6.3 Postman ve Newman</h3>
+<p><a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/postman/bankaccount.postman_collection.json">Koleksiyon</a> her bağımsız vaka için yeni hesap açıp numarayı değişkene aktarır. <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/canli/postman-sonuclar.json">Newman sonuçlarına</a> göre ek hazırlıklarla birlikte 58 HTTP çağrısı tamamlandı. Ağ hatası oluşmadı. 101 doğrulamanın 87’si geçti.</p>
+<table class="t12">
 <thead>
 <tr>
-  <th>Yük senaryosu</th>
-  <th style="text-align:right">Kullanıcı</th>
-  <th style="text-align:right">Süre</th>
-  <th style="text-align:right">İstek</th>
-  <th style="text-align:right">Ort. ms</th>
-  <th style="text-align:right">p90 ms</th>
-  <th style="text-align:right">İstek/sn</th>
-  <th style="text-align:right">HTTP/örnekleme hata %</th>
+<th style="width:10%">Test ID</th>
+<th style="width:10%">Metot</th>
+<th style="width:30%">Endpoint</th>
+<th style="width:18%">Girdi</th>
+<th style="width:11%">Beklenen HTTP</th>
+<th style="width:11%">Gelen HTTP</th>
+<th style="width:10%">Sonuç</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>Yatırma + bakiye sorgu</td>
-  <td style="text-align:right">50</td>
-  <td style="text-align:right">60 sn</td>
-  <td style="text-align:right">12166</td>
-  <td style="text-align:right">128.933</td>
-  <td style="text-align:right">137</td>
-  <td style="text-align:right">202.605</td>
-  <td style="text-align:right">0</td>
+<td>API-01</td>
+<td>POST</td>
+<td>/api/accounts</td>
+<td>Geçerli hesap</td>
+<td>201</td>
+<td>201</td>
+<td class="ok">Geçti</td>
 </tr>
 <tr>
-  <td>Yatırma</td>
-  <td style="text-align:right">50</td>
-  <td style="text-align:right">60 sn içinde</td>
-  <td style="text-align:right">6094</td>
-  <td style="text-align:right">130.697</td>
-  <td style="text-align:right">138</td>
-  <td style="text-align:right">101.485</td>
-  <td style="text-align:right">0</td>
+<td>API-02</td>
+<td>POST</td>
+<td>/api/accounts</td>
+<td>Ad yalnızca boşluk</td>
+<td>400</td>
+<td>400</td>
+<td class="ok">Geçti</td>
 </tr>
 <tr>
-  <td>Bakiye sorgu</td>
-  <td style="text-align:right">50</td>
-  <td style="text-align:right">60 sn içinde</td>
-  <td style="text-align:right">6072</td>
-  <td style="text-align:right">127.162</td>
-  <td style="text-align:right">135</td>
-  <td style="text-align:right">101.833</td>
-  <td style="text-align:right">0</td>
+<td>API-03</td>
+<td>POST</td>
+<td>/api/accounts</td>
+<td>Tür <code>standard</code></td>
+<td>400</td>
+<td>400</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-04</td>
+<td>POST</td>
+<td>/api/accounts</td>
+<td>−0,01 TL bakiye</td>
+<td>400</td>
+<td>201</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>API-05</td>
+<td>GET</td>
+<td>/api/accounts</td>
+<td>Liste</td>
+<td>200</td>
+<td>200</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-06</td>
+<td>GET</td>
+<td>/api/accounts/{no}</td>
+<td>Mevcut hesap</td>
+<td>200</td>
+<td>200</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-07</td>
+<td>GET</td>
+<td>/api/accounts/{no}</td>
+<td>Olmayan hesap</td>
+<td>404</td>
+<td>200</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>API-08</td>
+<td>POST</td>
+<td>/api/accounts/{no}/deposit</td>
+<td>0,01 TL</td>
+<td>200</td>
+<td>200</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-09</td>
+<td>POST</td>
+<td>/api/accounts/{no}/deposit</td>
+<td>10.000 TL</td>
+<td>200</td>
+<td>200</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-10</td>
+<td>POST</td>
+<td>/api/accounts/{no}/deposit</td>
+<td>0 TL</td>
+<td>400</td>
+<td>200</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>API-11</td>
+<td>POST</td>
+<td>/api/accounts/{no}/deposit</td>
+<td>10.000,01 TL</td>
+<td>422</td>
+<td>422</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-12</td>
+<td>POST</td>
+<td>/api/accounts/{no}/withdraw</td>
+<td>1 TL</td>
+<td>200</td>
+<td>200</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-13</td>
+<td>POST</td>
+<td>/api/accounts/{no}/withdraw</td>
+<td>Tam bakiye</td>
+<td>200</td>
+<td>422</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>API-14</td>
+<td>POST</td>
+<td>/api/accounts/{no}/withdraw</td>
+<td>100,01 TL</td>
+<td>422</td>
+<td>422</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-15</td>
+<td>POST</td>
+<td>/api/accounts/{no}/withdraw</td>
+<td>0 TL</td>
+<td>400</td>
+<td>400</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-16</td>
+<td>POST</td>
+<td>/api/accounts/{no}/freeze</td>
+<td>Aktif hesap</td>
+<td>200</td>
+<td>200</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-17</td>
+<td>POST</td>
+<td>/api/accounts/{no}/freeze</td>
+<td>Olmayan hesap</td>
+<td>404</td>
+<td>404</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-18</td>
+<td>POST</td>
+<td>/api/accounts/{no}/unfreeze</td>
+<td>Dondurulmuş hesap</td>
+<td>200</td>
+<td>200</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-19</td>
+<td>POST</td>
+<td>/api/accounts/{no}/unfreeze</td>
+<td>Olmayan hesap</td>
+<td>404</td>
+<td>404</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-20</td>
+<td>POST</td>
+<td>/api/accounts/{no}/close</td>
+<td>Sıfır bakiye</td>
+<td>200</td>
+<td>200</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-21</td>
+<td>POST</td>
+<td>/api/accounts/{no}/close</td>
+<td>Olmayan hesap</td>
+<td>404</td>
+<td>404</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-22</td>
+<td>POST</td>
+<td>/api/accounts/{no}/interest</td>
+<td>100 TL bakiye</td>
+<td>200</td>
+<td>200</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>API-23</td>
+<td>POST</td>
+<td>/api/accounts/{no}/interest</td>
+<td>Olmayan hesap</td>
+<td>404</td>
+<td>404</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-24</td>
+<td>GET</td>
+<td>/api/accounts/{no}/transactions</td>
+<td>Boş geçmiş</td>
+<td>200</td>
+<td>200</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-25</td>
+<td>GET</td>
+<td>/api/accounts/{no}/transactions</td>
+<td>Olmayan hesap</td>
+<td>404</td>
+<td>404</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-26</td>
+<td>GET</td>
+<td>/api/transactions/{no}</td>
+<td>Boş geçmiş</td>
+<td>200</td>
+<td>200</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-27</td>
+<td>GET</td>
+<td>/api/transactions/{no}</td>
+<td>Olmayan hesap</td>
+<td>404</td>
+<td>404</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-28</td>
+<td>POST</td>
+<td>/api/transactions/transfer</td>
+<td>25 TL</td>
+<td>200</td>
+<td>200</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-29</td>
+<td>POST</td>
+<td>/api/transactions/transfer</td>
+<td>Aynı hesap</td>
+<td>400</td>
+<td>200</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>API-30</td>
+<td>POST</td>
+<td>/api/transactions/transfer</td>
+<td>Hedef yok</td>
+<td>404</td>
+<td>404</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-31</td>
+<td>POST</td>
+<td>/api/accounts/{no}/unfreeze</td>
+<td>Aktif hesap</td>
+<td>409</td>
+<td>409</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-32</td>
+<td>POST</td>
+<td>/api/accounts/{no}/close</td>
+<td>Bakiyeli hesap</td>
+<td>409</td>
+<td>200</td>
+<td class="fail">Kaldı</td>
 </tr>
 </tbody>
 </table>
-<p>Yükün son saniyesinde bazı thread'ler yatırmadan sonra durduğu için yatırma ve sorgu sayıları farklı olabilir. Beklenen bakiye, sorgu veya döngü sayısından değil, başarıyla dönen <strong>her yatırmanın atomik sayacından</strong> hesaplanır. p90, sıralı yanıt sürelerinde <code>ceil(0.90*N)</code> sırasındaki değer; throughput ilk örnek başlangıcı ile son örnek bitişi arasındaki süreyle hesaplanır. Bunlar ağ dahil istemci ölçümleridir. Sunucu CPU/metrikleri olmadığı için darboğazın yeri kesin olarak söylenemez; asıl sorun doğrulanan veri tutarsızlığıdır.</p>
-<p><strong>Kritik sonuç:</strong> 6094 adet 1 TL yatırma HTTP 200 döndü. Beklenen 6094 TL, son bakiye 4775 TL; fark <strong>-1319 TL</strong>. Bağımsız API sorgusunda işlem geçmişinde 6094 SUCCESS DEPOSIT ve toplam 6094 TL bulundu; bakiye yine 4775 TL idi. Bu tekil yük çalışmasında eşzamanlılık altında R-2.5 ihlali kanıtlandı. Bu ölçüm tek başına sunucu içindeki yarışın tam nedenini izole etmez.</p>
-<p>Yük isteklerinin HTTP hata oranı %0'dır. Son bakiye assertion'ı başarısızdır; kurulum ve son kontrol dahil 12168 örnekte bir doğrulama hatası vardır (<strong>%0.008218</strong>). Bu iki oran farklı şeyleri ölçer. JMeter işlem çıkış kodunun 0 olması iş doğruluğunu kanıtlamaz; CSV <code>success=false</code> ve son assertion mesajı esas alındı.</p>
-<p><img src="img/performans-grafik.png" alt="Saniyelik performans ölçümleri" /></p>
-<p><img src="img/bakiye-tutarsizligi.png" alt="Beklenen ve gerçek bakiye" /></p>
-<ul>
-<li><a href="../performans/bankaccount-yuk-testi.jmx">JMeter planı</a></li>
-<li><a href="../performans/sonuclar/canli-50-kullanici/results.csv">CSV</a>, <a href="../performans/sonuclar/canli-50-kullanici/html/index.html">HTML dashboard</a></li>
-<li><a href="../performans/sonuclar/canli-50-kullanici/summary.json">Ölçüm özeti</a>, <a href="../performans/sonuclar/canli-50-kullanici/independent-confirmation.json">işlem geçmişiyle doğrulama</a></li>
-</ul>
-<h2>8. CI/CD pipeline</h2>
-<p>Hocanın <code>.github/workflows/ci.yml</code> dosyasında Git değişikliği yoktur; adım silinmedi veya kapatılmadı. Yerelde Checkstyle, derleme, <code>mvn test -DexcludedGroups=hata</code>, <code>mvn test -Dgroups=hata</code> ve JaCoCo rapor adımları çalıştırıldı. Normal grup 83/83 başarılı; hata grubu 33/33 kırmızıdır. Hata grubunun çıkış kodu 1 olması PDF'teki yönteme uygundur.</p>
-<p>Selenium reposunda ayrı headless Chrome iş akışı vardır. GitHub'a yayım henüz yapılmadığından uzaktaki Actions çalışması, durum rozeti ve Summary ekran görüntüsü henüz yoktur. <a href="yerel/mvn-gecen.log">Yerel log</a> bir GitHub Actions sonucu olarak sunulmaz. Yayım sonrası iki son commit'in CI sonuçları kontrol edilip ekran görüntüleri eklenecek.</p>
-<h2>9. Bulunan hatalar</h2>
-<table>
+<p>Postman koleksiyonundaki 32 ana isteği çalıştırma sırasına göre numaralandırdım. 25 istek tüm kontrollerden geçti. 7 istekte toplam 14 doğrulama başarısız oldu. API-22’de HTTP kodu 200 olmasına rağmen faiz sonrası bakiye 100,25 TL yerine 100 TL kaldı.</p>
+<h2 class="new" id="bolum7">7. Performans testi sonuçları</h2>
+<p>13 Aralık'ta öğrenciye ayrılmış canlı örnekte JMeter 5.6.3 ile önce iki kullanıcı ve üç saniyelik deneme yapıldı. Yedi yatırma sonrası beklenen ve gözlenen bakiye 7 TL idi. Asıl ölçümde 50 kullanıcı, 60 saniye boyunca aynı hesaba 1 TL yatırdı ve bakiyeyi sorguladı. Kullanıcılar ilk beş saniyede devreye girdi. İstek öncesi bekleme 100 ms idi.</p>
+<table class="t13">
 <thead>
 <tr>
-  <th>Hata</th>
-  <th>Açıklama</th>
-  <th>Gereksinim</th>
-  <th>Etki</th>
+<th style="width:18%">Yük senaryosu</th>
+<th style="width:11%">Kullanıcı</th>
+<th style="width:11%">Süre</th>
+<th style="width:11%">İstek</th>
+<th style="width:12%">Ort. ms</th>
+<th style="width:10%">p90 ms</th>
+<th style="width:12%">İstek/sn</th>
+<th style="width:15%">HTTP/örnekleme hata %</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>H-01</td>
-  <td>Negatif başlangıç bakiyesi kabul ediliyor</td>
-  <td>R-1.4</td>
-  <td>Yüksek</td>
+<td>Yatırma + bakiye sorgu</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">60 sn</td>
+<td style="text-align:right">12.166</td>
+<td style="text-align:right">128,933</td>
+<td style="text-align:right">137</td>
+<td style="text-align:right">202,605</td>
+<td style="text-align:right">0</td>
 </tr>
 <tr>
-  <td>H-02</td>
-  <td>Sıfır TL yatırma kabul ediliyor</td>
-  <td>R-2.2</td>
-  <td>Orta</td>
+<td>Yatırma</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">60 sn içinde</td>
+<td style="text-align:right">6.094</td>
+<td style="text-align:right">130,697</td>
+<td style="text-align:right">138</td>
+<td style="text-align:right">101,485</td>
+<td style="text-align:right">0</td>
 </tr>
 <tr>
-  <td>H-03</td>
-  <td>Reddedilen yatırma/çekme için FAILED kayıt oluşmuyor</td>
-  <td>R-2.7, R-3.8, §6</td>
-  <td>Düşük</td>
-</tr>
-<tr>
-  <td>H-04</td>
-  <td>Bakiyenin tamamı çekilemiyor</td>
-  <td>R-3.4</td>
-  <td>Orta</td>
-</tr>
-<tr>
-  <td>H-05</td>
-  <td>PREMIUM tam günlük limit reddediliyor</td>
-  <td>R-3.5, §3</td>
-  <td>Orta</td>
-</tr>
-<tr>
-  <td>H-06</td>
-  <td>Bakiyesi olan hesap kapatılabiliyor</td>
-  <td>R-7.2, §4.2</td>
-  <td>Yüksek</td>
-</tr>
-<tr>
-  <td>H-07</td>
-  <td>FROZEN hesabı tekrar dondurma başarılı dönüyor</td>
-  <td>R-5.1, §4.2</td>
-  <td>Orta</td>
-</tr>
-<tr>
-  <td>H-08</td>
-  <td>Para çekmede hesap durumu kuralı uygulanmıyor</td>
-  <td>R-3.3, G-4, §7</td>
-  <td>Yüksek</td>
-</tr>
-<tr>
-  <td>H-09</td>
-  <td>FROZEN/CLOSED hedefe transfer yapılabiliyor</td>
-  <td>R-4.3, G-4</td>
-  <td>Yüksek</td>
-</tr>
-<tr>
-  <td>H-10</td>
-  <td>Aynı hesaba transfer kabul ediliyor</td>
-  <td>R-4.4</td>
-  <td>Orta</td>
-</tr>
-<tr>
-  <td>H-11</td>
-  <td>Faizde kuruş kısmı kayboluyor</td>
-  <td>R-8.2, R-8.3, R-8.4</td>
-  <td>Kritik</td>
-</tr>
-<tr>
-  <td>H-12</td>
-  <td>Olmayan hesap sorgusu 200 ve boş gövde dönüyor</td>
-  <td>R-10.2, G-3, §7</td>
-  <td>Orta</td>
-</tr>
-<tr>
-  <td>H-13</td>
-  <td>Eşzamanlı başarılı yatırmalarda bakiye eksiliyor</td>
-  <td>R-2.5</td>
-  <td>Kritik</td>
-</tr>
-<tr>
-  <td>H-14</td>
-  <td>Önceki günler günlük çekim limitine katılıyor</td>
-  <td>R-3.5, G-6</td>
-  <td>Yüksek</td>
+<td>Bakiye sorgu</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">60 sn içinde</td>
+<td style="text-align:right">6.072</td>
+<td style="text-align:right">127,162</td>
+<td style="text-align:right">135</td>
+<td style="text-align:right">101,833</td>
+<td style="text-align:right">0</td>
 </tr>
 </tbody>
 </table>
-<h3>H-01 — Negatif başlangıç bakiyesi kabul ediliyor</h3>
-<ul>
-<li><strong>Gereksinim:</strong> R-1.4</li>
-<li><strong>Etki:</strong> Yüksek</li>
-<li><strong>Yeniden üretme:</strong> ownerName ve accountType geçerli, initialBalance=-0.01 olan hesap aç.</li>
-<li><strong>Beklenen:</strong> 400 ve hesabın oluşmaması</li>
-<li><strong>Gerçekleşen:</strong> 201; ACTIVE hesap, bakiye -0.01</li>
-<li><strong>Yakalayan test:</strong> <code>LiveAccountAcceptanceTest.h01_negativeInitialBalanceRejected</code></li>
-<li><strong>Teknik ve kanıt:</strong> EP; kabul testi <code>CREATE-INVALID-07</code>, <a href="canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
-</ul>
-<h3>H-02 — Sıfır TL yatırma kabul ediliyor</h3>
-<ul>
-<li><strong>Gereksinim:</strong> R-2.2</li>
-<li><strong>Etki:</strong> Orta</li>
-<li><strong>Yeniden üretme:</strong> 100 TL bakiyeli aktif hesap aç; 0 TL yatır.</li>
-<li><strong>Beklenen:</strong> 400; işlem reddedilir</li>
-<li><strong>Gerçekleşen:</strong> 200; SUCCESS DEPOSIT kaydı</li>
-<li><strong>Yakalayan test:</strong> <code>LiveAccountAcceptanceTest.h02_zeroDepositRejected</code></li>
-<li><strong>Teknik ve kanıt:</strong> BVA; kabul testi <code>DEPOSIT-STANDARD-02</code>, <a href="canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
-</ul>
-<h3>H-03 — Reddedilen yatırma/çekme için FAILED kayıt oluşmuyor</h3>
-<ul>
-<li><strong>Gereksinim:</strong> R-2.7, R-3.8, §6</li>
-<li><strong>Etki:</strong> Düşük</li>
-<li><strong>Yeniden üretme:</strong> 100 TL hesap aç; -0.01 TL yatırmayı dene; işlem geçmişini sorgula. Çekme ve limit ihlallerinde de gözlendi.</li>
-<li><strong>Beklenen:</strong> 400 ve DEPOSIT/FAILED kaydı, balanceAfter=100</li>
-<li><strong>Gerçekleşen:</strong> 400 fakat geçmiş []</li>
-<li><strong>Yakalayan test:</strong> <code>LiveAccountAcceptanceTest.h03_rejectedDepositRecordedAsFailed, h03_failedWithdrawalRecorded</code></li>
-<li><strong>Teknik ve kanıt:</strong> BVA; kabul testi <code>DEPOSIT-STANDARD-01</code>, <a href="canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
-</ul>
-<h3>H-04 — Bakiyenin tamamı çekilemiyor</h3>
-<ul>
-<li><strong>Gereksinim:</strong> R-3.4</li>
-<li><strong>Etki:</strong> Orta</li>
-<li><strong>Yeniden üretme:</strong> 100 TL bakiyeli aktif hesap aç; 100 TL çek.</li>
-<li><strong>Beklenen:</strong> 200; bakiye 0</li>
-<li><strong>Gerçekleşen:</strong> 422; bakiye 100</li>
-<li><strong>Yakalayan test:</strong> <code>LiveAccountAcceptanceTest.h04_exactBalanceCanBeWithdrawn</code></li>
-<li><strong>Teknik ve kanıt:</strong> BVA; kabul testi <code>WITHDRAW-AMOUNT-05</code>, <a href="canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
-</ul>
-<h3>H-05 — PREMIUM tam günlük limit reddediliyor</h3>
-<ul>
-<li><strong>Gereksinim:</strong> R-3.5, §3</li>
-<li><strong>Etki:</strong> Orta</li>
-<li><strong>Yeniden üretme:</strong> 100000 TL bakiyeli PREMIUM hesap aç; aynı gün ilk işlem olarak 20000 TL çek.</li>
-<li><strong>Beklenen:</strong> 200; bakiye 80000</li>
-<li><strong>Gerçekleşen:</strong> 422; bakiye 100000</li>
-<li><strong>Yakalayan test:</strong> <code>LiveAccountAcceptanceTest.h05_premiumDailyLimitInclusive</code></li>
-<li><strong>Teknik ve kanıt:</strong> BVA; kabul testi <code>DAILY-PREMIUM-02</code>, <a href="canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
-</ul>
-<h3>H-06 — Bakiyesi olan hesap kapatılabiliyor</h3>
-<ul>
-<li><strong>Gereksinim:</strong> R-7.2, §4.2</li>
-<li><strong>Etki:</strong> Yüksek</li>
-<li><strong>Yeniden üretme:</strong> 1 TL bakiyeli ACTIVE hesap aç; close isteği gönder. FROZEN hesap için de tekrarlandı.</li>
-<li><strong>Beklenen:</strong> 409; hesap durumu korunur</li>
-<li><strong>Gerçekleşen:</strong> 200; hesap CLOSED, bakiye 1</li>
-<li><strong>Yakalayan test:</strong> <code>LiveAccountAcceptanceTest.h06_fundedAccountCannotClose</code></li>
-<li><strong>Teknik ve kanıt:</strong> Durum gecisi; kabul testi <code>ST-04</code>, <a href="canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
-</ul>
-<h3>H-07 — FROZEN hesabı tekrar dondurma başarılı dönüyor</h3>
-<ul>
-<li><strong>Gereksinim:</strong> R-5.1, §4.2</li>
-<li><strong>Etki:</strong> Orta</li>
-<li><strong>Yeniden üretme:</strong> Sıfır bakiyeli aktif hesap aç; freeze gönder; tekrar freeze gönder.</li>
-<li><strong>Beklenen:</strong> İkinci işlem 409</li>
-<li><strong>Gerçekleşen:</strong> İkinci işlem 200</li>
-<li><strong>Yakalayan test:</strong> <code>LiveAccountAcceptanceTest.h07_alreadyFrozenCannotFreezeAgain</code></li>
-<li><strong>Teknik ve kanıt:</strong> Durum gecisi; kabul testi <code>ST-05</code>, <a href="canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
-</ul>
-<h3>H-08 — Para çekmede hesap durumu kuralı uygulanmıyor</h3>
-<ul>
-<li><strong>Gereksinim:</strong> R-3.3, G-4, §7</li>
-<li><strong>Etki:</strong> Yüksek</li>
-<li><strong>Yeniden üretme:</strong> 100 TL hesap aç; dondur; 1 TL çek. Ayrıca sıfır bakiyeli CLOSED hesapta 1 TL çekmeyi dene.</li>
-<li><strong>Beklenen:</strong> 409; FROZEN bakiye 100 kalır; CLOSED işlem de 409</li>
-<li><strong>Gerçekleşen:</strong> FROZEN işlem 200 ve bakiye 99; CLOSED işlem 409 yerine 422</li>
-<li><strong>Yakalayan test:</strong> <code>LiveAccountAcceptanceTest.h08_frozenWithdrawalRejected, h08_closedWithdrawalReturnsConflict</code></li>
-<li><strong>Teknik ve kanıt:</strong> Karar tablosu; kabul testi <code>STATE-FROZEN-withdraw</code>, <a href="canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
-</ul>
-<h3>H-09 — FROZEN/CLOSED hedefe transfer yapılabiliyor</h3>
-<ul>
-<li><strong>Gereksinim:</strong> R-4.3, G-4</li>
-<li><strong>Etki:</strong> Yüksek</li>
-<li><strong>Yeniden üretme:</strong> Kaynak ACTIVE 100 TL, hedef FROZEN 0 TL oluştur; 1 TL transfer et. CLOSED hedefle de gözlendi.</li>
-<li><strong>Beklenen:</strong> 409; bakiyeler 100 ve 0</li>
-<li><strong>Gerçekleşen:</strong> 200; bakiyeler 99 ve 1</li>
-<li><strong>Yakalayan test:</strong> <code>LiveAccountAcceptanceTest.h09_frozenTargetRejected, h09_closedTargetRejected</code></li>
-<li><strong>Teknik ve kanıt:</strong> Karar tablosu; kabul testi <code>TRANSFER-07</code>, <a href="canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
-</ul>
-<h3>H-10 — Aynı hesaba transfer kabul ediliyor</h3>
-<ul>
-<li><strong>Gereksinim:</strong> R-4.4</li>
-<li><strong>Etki:</strong> Orta</li>
-<li><strong>Yeniden üretme:</strong> 100 TL hesap aç; fromAccount ve toAccount aynı olacak biçimde 10 TL transfer et.</li>
-<li><strong>Beklenen:</strong> 400; transfer reddedilir</li>
-<li><strong>Gerçekleşen:</strong> 200; Transfer başarılı mesajı</li>
-<li><strong>Yakalayan test:</strong> <code>LiveAccountAcceptanceTest.h10_selfTransferRejected</code></li>
-<li><strong>Teknik ve kanıt:</strong> Karar tablosu; kabul testi <code>TRANSFER-SELF</code>, <a href="canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
-</ul>
-<h3>H-11 — Faizde kuruş kısmı kayboluyor</h3>
-<ul>
-<li><strong>Gereksinim:</strong> R-8.2, R-8.3, R-8.4</li>
-<li><strong>Etki:</strong> Kritik</li>
-<li><strong>Yeniden üretme:</strong> 1000 TL STANDARD hesapta faiz uygula; PREMIUM 1000 TL ve STANDARD 2 TL ile de dene.</li>
-<li><strong>Beklenen:</strong> STANDARD yeni bakiye 1002.50; PREMIUM 1004.17; yarım kuruş 2.01</li>
-<li><strong>Gerçekleşen:</strong> Sırasıyla 1002.00, 1004.00 ve 2.00</li>
-<li><strong>Yakalayan test:</strong> <code>LiveAccountAcceptanceTest.h11_standardInterestIncludesCents, h11_premiumInterestRoundedHalfUp, h11_halfCentRoundsUp</code></li>
-<li><strong>Teknik ve kanıt:</strong> BVA; kabul testi <code>INTEREST-01</code>, <a href="canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
-</ul>
-<h3>H-12 — Olmayan hesap sorgusu 200 ve boş gövde dönüyor</h3>
-<ul>
-<li><strong>Gereksinim:</strong> R-10.2, G-3, §7</li>
-<li><strong>Etki:</strong> Orta</li>
-<li><strong>Yeniden üretme:</strong> GET /api/accounts/0000000000 gönder. Bu numara geçerli hesap formatında değildir ve mevcut değildir.</li>
-<li><strong>Beklenen:</strong> 404 ve JSON hata gövdesi</li>
-<li><strong>Gerçekleşen:</strong> 200; boş gövde, JSON içerik tipi yok</li>
-<li><strong>Yakalayan test:</strong> <code>LiveAccountAcceptanceTest.h12_missingAccountReturns404</code></li>
-<li><strong>Teknik ve kanıt:</strong> API; kabul testi <code>MISSING-01</code>, <a href="canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
-</ul>
-<h3>H-13 — Eşzamanlı başarılı yatırmalarda bakiye eksiliyor</h3>
-<ul>
-<li><strong>Gereksinim:</strong> R-2.5</li>
-<li><strong>Etki:</strong> Kritik</li>
-<li><strong>Yeniden üretme:</strong> Yeni sıfır bakiyeli ortak hesap aç; JMeter planını 50 kullanıcı/60 sn çalıştır; başarılı yatırmaları ve son bakiyeyi karşılaştır.</li>
-<li><strong>Beklenen:</strong> 6094 başarılı × 1 TL = 6094 TL</li>
-<li><strong>Gerçekleşen:</strong> 4775 TL; 1319 TL eksik; geçmişte 6094 SUCCESS DEPOSIT kaydı</li>
-<li><strong>Yakalayan test:</strong> <code>JMeter: Beklenen ve gercek bakiye assertion</code></li>
-<li><strong>Teknik ve kanıt:</strong> JMeter performans/eşzamanlılık; <a href="../performans/sonuclar/canli-50-kullanici/results.csv">CSV</a>, <a href="../performans/sonuclar/canli-50-kullanici/summary.json">ölçüm özeti</a>, <a href="../performans/sonuclar/canli-50-kullanici/independent-confirmation.json">bağımsız geçmiş doğrulaması</a>.</li>
-</ul>
-<h3>H-14 — Günlük çekim limiti önceki günleri de topluyor</h3>
-<ul>
-<li><strong>Gereksinim:</strong> R-3.5, G-6, §3.</li>
-<li><strong>Etki:</strong> Yüksek; yeni günün çekimi haksız yere engellenir.</li>
-<li><strong>Yeniden üretme:</strong> Yeni STANDARD 10000 TL hesap oluştur. TransactionRepository ile bu hesaba dünün tarihini taşıyan SUCCESS/WITHDRAWAL 5000 TL kaydı ekle. Günlük toplamı sorgula veya bugün 1 TL çek.</li>
-<li><strong>Beklenen:</strong> Bugünkü toplam 0; bugünkü 1 TL çekim başarılı ve bakiye 9999 TL.</li>
-<li><strong>Gerçekleşen:</strong> Toplam 5000; bugünkü çekim LimitExceededException üretir.</li>
-<li><strong>Yakalayan test:</strong> AccountServiceWhiteBoxTest.previousDayWithdrawalsDoNotUseTodaysLimit ve previousDayDoesNotBlockNewWithdrawal.</li>
-<li><strong>Teknik:</strong> Beyaz kutu, zaman kontrollü veri fixture'ı. Canlı API geçmişe tarihli kayıt oluşturmadığı için bu bulgu yerelde kanıtlandı.</li>
-<li><strong>Kanıt:</strong> <a href="yerel/hata/TEST-tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest.xml">Hata grubunun XML'i</a>.</li>
-</ul>
-<h2>10. Sonuç ve değerlendirme</h2>
-<p>Denklik sınıfları negatif başlangıç bakiyesini; sınır değerler sıfır yatırma, tam bakiye çekimi, PREMIUM limit ve kuruş faizini; durum geçişleri bakiyeli kapatma/tekrar dondurmayı; karar tablosu hedef hesap durumunu; API kontrolleri olmayan hesaptaki 200/boş gövdeyi buldu. Geçmiş sorguları eksik FAILED kaydını gösterdi. H-13 yalnız bu çalışmadaki eşzamanlı yükte görüldü; H-14 geçmiş tarihli fixture ile beyaz kutuda kanıtlandı. Kaynak incelemesi, tarih süzgeci eksikliğini ve faiz tamsayı hesabını açıklamaya yardımcı oldu.</p>
-<p>%100 servis kapsamı hatasız yazılım demek değildir: 33 test kasıtlı kusurları yakalayarak kırmızı kalmıştır. HTTP 200 ve düşük gecikme de para doğruluğunu garanti etmez; 6094 TL başarılı kayda rağmen son bakiye 4775 TL'dir. Tek yük koşusundan her yükte aynı miktarın kaybolacağı sonucu çıkarılamaz; kaybın varlığı kanıtlıdır.</p>
-<p>Yeniden başlansa gereksinim/test eşleşmeleri ilk günden tutulur, her testte yeni hesap açılır, saat sınırları fixture ile kontrol edilir ve yük sonunda muhasebe eşitliği doğrulanır. Kod ve metinler Codex yardımıyla hazırlandı; commit yazarı açıkça Codex'tir. Öğrencinin sunumdan önce senaryoları, TDD commit'lerini ve hata yorumlarını öğrenmesi gerekir. Kalan dış adımlar: iki public repo, Issues/Actions kontrolü ve BYS rapor teslimidir.</p>
-<h1>Kısım 2 — Selenium + Cucumber raporu</h1>
-<h2>K2.1 Seçilen uygulama</h2>
-<p>Uygulama https://www.saucedemo.com adresindeki Swag Labs demo mağazasıdır. PDF'in önerdiği siteler arasındadır. Demo kullanıcılarla, gerçek ödeme yapmadan giriş, katalog, sepet ve ödeme akışlarını test etmeye uygundur. Bu çalışmada yalnızca yayımlanmış <code>standard_user</code>, <code>locked_out_user</code> demo kullanıcıları ve demo parola kullanıldı. Geçersiz parola ve boş alanlar negatif test girdileridir. Senaryolar sıralı çalışır; siteye yük testi uygulanmaz.</p>
-<h2>K2.2 Senaryo tablosu</h2>
-<table>
+<p>İsteklerin en az %90’ı 137 ms içinde yanıtlandı. Ortalama süre 128,93 ms, iş hacmi yaklaşık 203 istek/sn oldu. İstemci ölçümleri ağı da kapsıyor. Sunucu işlemci ve kilit verileri olmadan darboğazın kaynağı belirlenemiyor. 60 saniye dolduğunda bazı kullanıcılar yatırma sonrasındaki sorguya geçemediği için işlem sayıları farklı.</p>
+<p class="figure"><img alt="Saniyelik performans ölçümleri" src="img/performans-grafik.png"/></p>
+<h3 class="new">7.1 Eşzamanlı işlemlerde bakiye farkı</h3>
+<p><strong>Bakiye kontrolünde 1.319 TL fark bulundu.</strong> Başlangıç bakiyesi sıfırdı. Atomik sayaç 6.094 başarılı yatırma saydı. İkinci bir sorgu, işlem geçmişinde toplam 6.094 TL değerinde 6.094 başarılı yatırma olduğunu doğruladı. Son bakiye 4.775 TL idi. R-2.5 ile çelişen bu fark yalnızca eşzamanlı yük sırasında gözlendi. Tek koşu, sorunun kesin nedenini veya her çalışmada aynı farkın oluşacağını göstermez.</p>
+<p class="figure"><img alt="Beklenen ve gerçek bakiye" src="img/bakiye-tutarsizligi.png"/></p>
+<p>12.166 yük isteğindeki HTTP hata oranı %0. Kurulum ve son kontrol dahil 12.168 örnekte bir başarısız doğrulama var (%0,0082). Son bakiye kontrolünün başarısızlığı CSV dosyasındaki <code>success=false</code> satırında görülebilir.</p>
+<p class="figure"><img alt="JMeter yük testi gösterge paneli" src="img/jmeter-dashboard.png"/></p>
+<p><a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/performans/bankaccount-yuk-testi.jmx">JMeter planı</a> · <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/performans/sonuclar/canli-50-kullanici/results.csv">CSV</a> · <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/img/jmeter-dashboard.png">Gösterge paneli</a> · <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/performans/sonuclar/canli-50-kullanici/summary.json">Ölçüm özeti</a> · <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/performans/sonuclar/canli-50-kullanici/independent-confirmation.json">Bağımsız doğrulama</a></p>
+<h2 class="new" id="bolum8">8. CI/CD ve GitHub Actions</h2>
+<p><a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/actions/runs/50312101606">BankAccount çalışması 2</a> 18 Aralık 2026 tarihinde <code>d97e92e</code> commit’i üzerinde başarıyla tamamlandı. <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/.github/workflows/ci.yml">Dersin iş akışı</a> ve gereksinim belgesi korundu. Checkstyle ihlal sayısı sıfır. Standart test grubunun tamamı geçti.</p>
+<p class="figure run"><img alt="BankAccount Actions çalışması" src="img/actions-bankaccount.png"/></p>
+<p><strong>Summary · Bulunan hata testleri (<code>@hata</code>)</strong></p>
+<table class="t14">
 <thead>
 <tr>
-  <th>Feature</th>
-  <th style="text-align:right">Senaryo tanımı</th>
-  <th style="text-align:right">Çalışan test</th>
-  <th>Pozitif / negatif</th>
-  <th>Scenario Outline</th>
-  <th>Açıklama</th>
+<th style="width:24%">Toplam</th>
+<th style="width:48%">Hatayı yakalayan (kırmızı)</th>
+<th style="width:28%">Geçen</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>giris.feature</td>
-  <td style="text-align:right">3</td>
-  <td style="text-align:right">6</td>
-  <td>2 pozitif, 4 negatif</td>
-  <td>Evet, 4 Examples satırı</td>
-  <td>Başarılı giriş, kilitli kullanıcı, yanlış parola, boş kullanıcı/parola, çıkış</td>
+<td>33</td>
+<td>33</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/ci/bankaccount-50312101606.txt">Günlükteki sonuç satırları</a> ile doğrulanan bu sayılar test sayısıdır. Ekrandaki <code>exit code 1</code> kaydı, bilinen hataları yakalayan gruptan gelir. Şablon, yalnızca bu grupta başarısızlığı kabul eder. Etiketlenmeyen grupta başarısız test yoktur.</p>
+<table class="t15">
+<thead>
+<tr>
+<th style="width:42%">Test grubu</th>
+<th style="width:25%">Normal test geçti</th>
+<th style="width:33%">Etiketli test hata yakaladı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kara kutu</td>
+<td>33</td>
+<td>12</td>
 </tr>
 <tr>
-  <td>sepet.feature</td>
-  <td style="text-align:right">3</td>
-  <td style="text-align:right">3</td>
-  <td>3 pozitif</td>
-  <td>Hayır</td>
-  <td>Fleece ürününü ekleme, Onesie çıkarma, tüm fiyatları sıralama</td>
+<td>Beyaz kutu</td>
+<td>7</td>
+<td>5</td>
 </tr>
 <tr>
-  <td>odeme.feature</td>
-  <td style="text-align:right">3</td>
-  <td style="text-align:right">5</td>
-  <td>2 pozitif, 3 negatif</td>
-  <td>Evet, 3 Examples satırı</td>
-  <td>İki ürünün 39.98 USD ara toplamı, vergi-toplam tutarlılığı, sipariş onayı, zorunlu alanlar ve iptal</td>
+<td>MockMvc</td>
+<td>29</td>
+<td>7</td>
 </tr>
 <tr>
-  <td>Toplam</td>
-  <td style="text-align:right">9</td>
-  <td style="text-align:right">14</td>
-  <td>7 pozitif, 7 negatif</td>
-  <td>2 Outline</td>
-  <td>Tüm testler geçti</td>
+<td>Hesap özeti</td>
+<td>4</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Cucumber, iki örnek dahil</td>
+<td>10</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Toplam</td>
+<td>83</td>
+<td>33</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/tree/main/docs/yerel">Yerel raporlar</a> · <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/yerel/mvn-gecen.log">Normal test günlüğü</a> · <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/yerel/mvn-hata.log">Etiketli test günlüğü</a> · <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/actions">Son GitHub çalışmaları</a></p>
+<h2 class="new" id="bolum9">9. Bulunan hatalar</h2>
+<p>Her bulgu için gereksinim, etki, tekrar adımları ve test kanıtı aşağıda yer alır. H-01 ile H-12 arasındaki canlı kabul testleri <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/canli-java/src/test/java/tr/edu/sakarya/bil002/integration/LiveAccountAcceptanceTest.java">LiveAccountAcceptanceTest</a> içinde de çalıştırıldı.</p>
+<table class="t16">
+<thead>
+<tr>
+<th style="width:8%">Hata</th>
+<th style="width:39%">Açıklama</th>
+<th style="width:20%">Gereksinim</th>
+<th style="width:19%">Teknik</th>
+<th style="width:14%">Etki</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H-01</td>
+<td>Negatif başlangıç bakiyesi kabul ediliyor</td>
+<td>R-1.4</td>
+<td>Denklik sınıfı</td>
+<td>Yüksek</td>
+</tr>
+<tr>
+<td>H-02</td>
+<td>Sıfır TL yatırma kabul ediliyor</td>
+<td>R-2.2</td>
+<td>Sınır değeri</td>
+<td>Orta</td>
+</tr>
+<tr>
+<td>H-03</td>
+<td>Reddedilen yatırma ve çekme denemeleri kaydedilmiyor</td>
+<td>R-2.7, R-3.8, §6</td>
+<td>BVA ve geçmiş</td>
+<td class="ok">Düşük</td>
+</tr>
+<tr>
+<td>H-04</td>
+<td>Bakiyenin tamamı çekilemiyor</td>
+<td>R-3.4</td>
+<td>Sınır değeri</td>
+<td>Orta</td>
+</tr>
+<tr>
+<td>H-05</td>
+<td>PREMIUM tam günlük limit reddediliyor</td>
+<td>R-3.5, §3</td>
+<td>Sınır değeri</td>
+<td>Orta</td>
+</tr>
+<tr>
+<td>H-06</td>
+<td>Bakiyesi olan hesap kapatılabiliyor</td>
+<td>R-7.2, §4.2</td>
+<td>Durum geçişi</td>
+<td>Yüksek</td>
+</tr>
+<tr>
+<td>H-07</td>
+<td>FROZEN hesabı tekrar dondurma başarılı dönüyor</td>
+<td>R-5.1, §4.2</td>
+<td>Durum geçişi</td>
+<td>Orta</td>
+</tr>
+<tr>
+<td>H-08</td>
+<td>Para çekmede hesap durumu kuralı uygulanmıyor</td>
+<td>R-3.3, G-4, §7</td>
+<td>Karar tablosu</td>
+<td>Yüksek</td>
+</tr>
+<tr>
+<td>H-09</td>
+<td>FROZEN/CLOSED hedefe transfer yapılabiliyor</td>
+<td>R-4.3, G-4</td>
+<td>Karar tablosu</td>
+<td>Yüksek</td>
+</tr>
+<tr>
+<td>H-10</td>
+<td>Aynı hesaba transfer kabul ediliyor</td>
+<td>R-4.4</td>
+<td>Karar tablosu</td>
+<td>Orta</td>
+</tr>
+<tr>
+<td>H-11</td>
+<td>Faizde kuruş kısmı kayboluyor</td>
+<td>R-8.3</td>
+<td>Sınır değeri</td>
+<td class="fail">Kritik</td>
+</tr>
+<tr>
+<td>H-12</td>
+<td>Olmayan hesap sorgusu 200 ve boş gövde dönüyor</td>
+<td>R-10.2, G-3, §7</td>
+<td>HTTP / JSON</td>
+<td>Orta</td>
+</tr>
+<tr>
+<td>H-13</td>
+<td>Eşzamanlı başarılı yatırmalarda bakiye eksiliyor</td>
+<td>R-2.5</td>
+<td>Eşzamanlı yük</td>
+<td class="fail">Kritik</td>
+</tr>
+<tr>
+<td>H-14</td>
+<td>Önceki günler günlük çekim limitine katılıyor</td>
+<td>R-3.5, G-6</td>
+<td>Beyaz kutu</td>
+<td>Yüksek</td>
+</tr>
+</tbody>
+</table>
+<section class="bug"><h3>H-01 — Negatif başlangıç bakiyesi kabul ediliyor</h3><ul>
+<li><strong>Gereksinim</strong> · R-1.4</li>
+<li><strong>Etki</strong> · Yüksek</li>
+<li><strong>Yeniden üretme</strong> · ownerName ve accountType geçerli, initialBalance=-0.01 olan hesap aç.</li>
+<li><strong>Beklenen</strong> · 400 ve hesabın oluşmaması</li>
+<li><strong>Gerçekleşen</strong> · 201. ACTIVE hesap, bakiye -0.01</li>
+<li><strong>Yakalayan test</strong> · <code>LiveAccountAcceptanceTest.h01_negativeInitialBalanceRejected</code></li>
+<li><strong>Teknik ve kanıt</strong> · EP. Kabul testi <code>CREATE-INVALID-07</code>, <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
+</ul></section>
+
+<section class="bug"><h3>H-02 — Sıfır TL yatırma kabul ediliyor</h3><ul>
+<li><strong>Gereksinim</strong> · R-2.2</li>
+<li><strong>Etki</strong> · Orta</li>
+<li><strong>Yeniden üretme</strong> · 100 TL bakiyeli aktif hesap aç. 0 TL yatır.</li>
+<li><strong>Beklenen</strong> · 400. İşlem reddedilir</li>
+<li><strong>Gerçekleşen</strong> · 200. SUCCESS DEPOSIT kaydı</li>
+<li><strong>Yakalayan test</strong> · <code>LiveAccountAcceptanceTest.h02_zeroDepositRejected</code></li>
+<li><strong>Teknik ve kanıt</strong> · BVA. Kabul testi <code>DEPOSIT-STANDARD-02</code>, <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
+</ul></section>
+
+<section class="bug"><h3>H-03 — Reddedilen yatırma ve çekme denemeleri kaydedilmiyor</h3><ul>
+<li><strong>Gereksinim</strong> · R-2.7, R-3.8, §6</li>
+<li><strong>Etki</strong> · Düşük</li>
+<li><strong>Yeniden üretme</strong> · 100 TL bakiyeli hesaba −0,01 TL yatırmayı dene ve geçmişi sorgula. Çekme ve limit ihlallerinde de gözlendi.</li>
+<li><strong>Beklenen</strong> · 400 ve DEPOSIT/FAILED kaydı, balanceAfter=100</li>
+<li><strong>Gerçekleşen</strong> · 400 fakat geçmiş []</li>
+<li><strong>Yakalayan test</strong> · <code>LiveAccountAcceptanceTest.h03_rejectedDepositRecordedAsFailed, h03_failedWithdrawalRecorded</code></li>
+<li><strong>Teknik ve kanıt</strong> · BVA. Kabul testi <code>DEPOSIT-STANDARD-01</code>, <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
+</ul></section>
+
+<section class="bug"><h3>H-04 — Bakiyenin tamamı çekilemiyor</h3><ul>
+<li><strong>Gereksinim</strong> · R-3.4</li>
+<li><strong>Etki</strong> · Orta</li>
+<li><strong>Yeniden üretme</strong> · 100 TL bakiyeli aktif hesap aç. 100 TL çek.</li>
+<li><strong>Beklenen</strong> · 200. Bakiye 0</li>
+<li><strong>Gerçekleşen</strong> · 422. Bakiye 100</li>
+<li><strong>Yakalayan test</strong> · <code>LiveAccountAcceptanceTest.h04_exactBalanceCanBeWithdrawn</code></li>
+<li><strong>Teknik ve kanıt</strong> · BVA. Kabul testi <code>WITHDRAW-AMOUNT-05</code>, <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
+</ul></section>
+
+<section class="bug"><h3>H-05 — PREMIUM tam günlük limit reddediliyor</h3><ul>
+<li><strong>Gereksinim</strong> · R-3.5, §3</li>
+<li><strong>Etki</strong> · Orta</li>
+<li><strong>Yeniden üretme</strong> · 100000 TL bakiyeli PREMIUM hesap aç. Aynı gün ilk işlem olarak 20000 TL çek.</li>
+<li><strong>Beklenen</strong> · 200. Bakiye 80000</li>
+<li><strong>Gerçekleşen</strong> · 422. Bakiye 100000</li>
+<li><strong>Yakalayan test</strong> · <code>LiveAccountAcceptanceTest.h05_premiumDailyLimitInclusive</code></li>
+<li><strong>Teknik ve kanıt</strong> · BVA. Kabul testi <code>DAILY-PREMIUM-02</code>, <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
+</ul></section>
+
+<section class="bug"><h3>H-06 — Bakiyesi olan hesap kapatılabiliyor</h3><ul>
+<li><strong>Gereksinim</strong> · R-7.2, §4.2</li>
+<li><strong>Etki</strong> · Yüksek</li>
+<li><strong>Yeniden üretme</strong> · 1 TL bakiyeli ACTIVE hesap aç ve kapatma isteği gönder. FROZEN hesap için de tekrarlandı.</li>
+<li><strong>Beklenen</strong> · 409. Hesap durumu korunur</li>
+<li><strong>Gerçekleşen</strong> · 200. Hesap CLOSED, bakiye 1</li>
+<li><strong>Yakalayan test</strong> · <code>LiveAccountAcceptanceTest.h06_fundedAccountCannotClose</code></li>
+<li><strong>Teknik ve kanıt</strong> · Durum geçişi. Kabul testi <code>ST-04</code>, <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
+</ul></section>
+
+<section class="bug"><h3>H-07 — FROZEN hesabı tekrar dondurma başarılı dönüyor</h3><ul>
+<li><strong>Gereksinim</strong> · R-5.1, §4.2</li>
+<li><strong>Etki</strong> · Orta</li>
+<li><strong>Yeniden üretme</strong> · Sıfır bakiyeli aktif hesabı art arda iki kez dondurmayı dene.</li>
+<li><strong>Beklenen</strong> · İkinci işlem 409</li>
+<li><strong>Gerçekleşen</strong> · İkinci işlem 200</li>
+<li><strong>Yakalayan test</strong> · <code>LiveAccountAcceptanceTest.h07_alreadyFrozenCannotFreezeAgain</code></li>
+<li><strong>Teknik ve kanıt</strong> · Durum geçişi. Kabul testi <code>ST-05</code>, <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
+</ul></section>
+
+<section class="bug"><h3>H-08 — Para çekmede hesap durumu kuralı uygulanmıyor</h3><ul>
+<li><strong>Gereksinim</strong> · R-3.3, G-4, §7</li>
+<li><strong>Etki</strong> · Yüksek</li>
+<li><strong>Yeniden üretme</strong> · 100 TL hesap aç. Dondur. 1 TL çek. Ayrıca sıfır bakiyeli CLOSED hesapta 1 TL çekmeyi dene.</li>
+<li><strong>Beklenen</strong> · 409. FROZEN bakiye 100 kalır. CLOSED işlem de 409</li>
+<li><strong>Gerçekleşen</strong> · FROZEN işlem 200 ve bakiye 99. CLOSED işlem 409 yerine 422</li>
+<li><strong>Yakalayan test</strong> · <code>LiveAccountAcceptanceTest.h08_frozenWithdrawalRejected, h08_closedWithdrawalReturnsConflict</code></li>
+<li><strong>Teknik ve kanıt</strong> · Karar tablosu. Kabul testi <code>STATE-FROZEN-withdraw</code>, <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
+</ul></section>
+
+<section class="bug"><h3>H-09 — FROZEN/CLOSED hedefe transfer yapılabiliyor</h3><ul>
+<li><strong>Gereksinim</strong> · R-4.3, G-4</li>
+<li><strong>Etki</strong> · Yüksek</li>
+<li><strong>Yeniden üretme</strong> · Kaynak ACTIVE 100 TL, hedef FROZEN 0 TL oluştur. 1 TL transfer et. CLOSED hedefle de gözlendi.</li>
+<li><strong>Beklenen</strong> · 409. Bakiyeler 100 ve 0</li>
+<li><strong>Gerçekleşen</strong> · 200. Bakiyeler 99 ve 1</li>
+<li><strong>Yakalayan test</strong> · <code>LiveAccountAcceptanceTest.h09_frozenTargetRejected, h09_closedTargetRejected</code></li>
+<li><strong>Teknik ve kanıt</strong> · Karar tablosu. Kabul testi <code>TRANSFER-07</code>, <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
+</ul></section>
+
+<section class="bug"><h3>H-10 — Aynı hesaba transfer kabul ediliyor</h3><ul>
+<li><strong>Gereksinim</strong> · R-4.4</li>
+<li><strong>Etki</strong> · Orta</li>
+<li><strong>Yeniden üretme</strong> · 100 TL bakiyeli bir hesapta gönderici ve alıcı numarasını aynı seçip 10 TL transfer et.</li>
+<li><strong>Beklenen</strong> · 400. Transfer reddedilir</li>
+<li><strong>Gerçekleşen</strong> · 200. Transfer başarılı mesajı</li>
+<li><strong>Yakalayan test</strong> · <code>LiveAccountAcceptanceTest.h10_selfTransferRejected</code></li>
+<li><strong>Teknik ve kanıt</strong> · Karar tablosu. Kabul testi <code>TRANSFER-SELF</code>, <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
+</ul></section>
+
+<section class="bug"><h3>H-11 — Faizde kuruş kısmı kayboluyor</h3><ul>
+<li><strong>Gereksinim</strong> · R-8.3 (yuvarlama). Yanlış tutar bakiyeyi de etkiliyor.</li>
+<li><strong>Etki</strong> · Kritik</li>
+<li><strong>Yeniden üretme</strong> · 1000 TL STANDARD hesapta faiz uygula. PREMIUM 1000 TL ve STANDARD 2 TL ile de dene.</li>
+<li><strong>Beklenen</strong> · Sırasıyla 1.002,50 TL, 1.004,17 TL ve 2,01 TL</li>
+<li><strong>Gerçekleşen</strong> · Sırasıyla 1.002,00 TL, 1.004,00 TL ve 2,00 TL</li>
+<li><strong>Yakalayan test</strong> · <code>LiveAccountAcceptanceTest.h11_standardInterestIncludesCents, h11_premiumInterestRoundedHalfUp, h11_halfCentRoundsUp</code></li>
+<li><strong>Teknik ve kanıt</strong> · BVA. Kabul testi <code>INTEREST-01</code>, <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
+</ul></section>
+
+<section class="bug"><h3>H-12 — Olmayan hesap sorgusu 200 ve boş gövde dönüyor</h3><ul>
+<li><strong>Gereksinim</strong> · R-10.2, G-3, §7</li>
+<li><strong>Etki</strong> · Orta</li>
+<li><strong>Yeniden üretme</strong> · GET /api/accounts/0000000000 gönder. Bu numara test veritabanında yoktu.</li>
+<li><strong>Beklenen</strong> · 404 ve JSON hata gövdesi</li>
+<li><strong>Gerçekleşen</strong> · 200. Boş gövde, JSON içerik tipi yok</li>
+<li><strong>Yakalayan test</strong> · <code>LiveAccountAcceptanceTest.h12_missingAccountReturns404</code></li>
+<li><strong>Teknik ve kanıt</strong> · API. Kabul testi <code>MISSING-01</code>, <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/canli/sonuclar.json">ham istek/yanıtlar</a>.</li>
+</ul></section>
+
+<section class="bug"><h3>H-13 — Eşzamanlı başarılı yatırmalarda bakiye eksiliyor</h3><ul>
+<li><strong>Gereksinim</strong> · R-2.5</li>
+<li><strong>Etki</strong> · Kritik</li>
+<li><strong>Yeniden üretme</strong> · Yeni sıfır bakiyeli ortak hesap aç. JMeter planını 50 kullanıcı/60 sn çalıştır. Başarılı yatırmaları ve son bakiyeyi karşılaştır.</li>
+<li><strong>Beklenen</strong> · 6.094 başarılı yatırma × 1 TL = 6.094 TL</li>
+<li><strong>Gerçekleşen</strong> · Bakiye 4.775 TL, fark 1.319 TL. Geçmişte 6.094 SUCCESS DEPOSIT kaydı var.</li>
+<li><strong>Yakalayan test</strong> · <code>JMeter · Beklenen ve gercek bakiye</code></li>
+<li><strong>Teknik ve kanıt</strong> · JMeter performans/eşzamanlılık. <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/performans/sonuclar/canli-50-kullanici/results.csv">CSV</a>, <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/performans/sonuclar/canli-50-kullanici/summary.json">ölçüm özeti</a>, <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/performans/sonuclar/canli-50-kullanici/independent-confirmation.json">bağımsız geçmiş doğrulaması</a>.</li>
+</ul></section>
+
+<section class="bug"><h3>H-14 — Günlük çekim limiti önceki günleri de topluyor</h3><ul>
+<li><strong>Gereksinim</strong> · R-3.5, G-6, §3.</li>
+<li><strong>Etki</strong> · Yüksek. Yeni günün çekimi haksız yere engellenir.</li>
+<li><strong>Yeniden üretme</strong> · Yeni STANDARD 10000 TL hesap oluştur. TransactionRepository ile bu hesaba dünün tarihini taşıyan SUCCESS/WITHDRAWAL 5000 TL kaydı ekle. Günlük toplamı sorgula veya bugün 1 TL çek.</li>
+<li><strong>Beklenen</strong> · Bugünkü toplam 0 TL. 1 TL çekilebilmeli ve bakiye 9.999 TL olmalı.</li>
+<li><strong>Gerçekleşen</strong> · Toplam 5.000 TL. Bugünkü çekim LimitExceededException hatası verdi.</li>
+<li><strong>Yakalayan test</strong> · AccountServiceWhiteBoxTest.previousDayWithdrawalsDoNotUseTodaysLimit ve previousDayDoesNotBlockNewWithdrawal.</li>
+<li><strong>Teknik</strong> · Beyaz kutu testi için geçmiş tarihli bir çekim kaydı oluşturuldu. Canlı API geçmişe tarihli kayıt oluşturmadığı için bu bulgu yerelde kanıtlandı.</li>
+<li><strong>Kanıt</strong> · <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/yerel/hata/TEST-tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest.xml">Hata grubunun XML'i</a>.</li>
+</ul></section>
+
+<h2 id="bolum10">10. Sonuç ve değerlendirme</h2>
+<p>Sınır değerleri, tam bakiyeyi çekememe ve tam günlük limitte ret gibi hataları ortaya çıkardı. Karar tablosunda alıcı hesabın durumunu değiştirmek ise aynı transferin dondurulmuş bir hesaba da yapılabildiğini gösterdi. İşlem geçmişine bakılmasa doğru ret kodunun arkasındaki eksik FAILED kaydı fark edilmeyecekti.</p>
+<p>İki bulgu özel bir yöntem gerektirdi. H-13 için birçok kullanıcı aynı hesapta eşzamanlı işlem yaptı. H-14 için yerel test veritabanına önceki günün tarihiyle kayıt eklendi. Servis dallarının tümü çalışmasına rağmen bu kurallar ihlal edildi.</p>
+<p>Çalışmayı tekrarlarken ilk aşamada her kuralı bir test kimliğiyle eşleştirir, günlük limit için gece yarısının iki tarafına ait örnekler eklerdim. Yük deneyini farklı kullanıcı sayılarıyla tekrarlayarak bakiye farkının hangi yüklerde ortaya çıktığını ölçerdim.</p>
+<p>Kod ve rapor Codex yardımıyla hazırlandı. Yerel çalışmayı oluşturan commit’lerin yazarı Codex olarak kayıtlıdır.</p>
+<h1 class="new" id="bolum11">Kısım 2 — Selenium + Cucumber raporu</h1>
+<h2 id="bolum12">K2.1 Seçilen uygulama</h2>
+<p><a href="https://www.saucedemo.com">SauceDemo</a> bir deneme mağazasıdır. Demo kullanıcılarla, gerçek ödeme yapmadan giriş, katalog, sepet ve ödeme akışlarını test etmeye uygundur. Bu çalışmada yalnızca yayımlanmış <code>standard_user</code>, <code>locked_out_user</code> demo kullanıcıları ve demo parola kullanıldı. Geçersiz parola ve boş alanlar negatif test girdileridir. Senaryolar sıralı çalışır. Siteye yük testi uygulanmaz.</p>
+<h2 id="bolum13">K2.2 Senaryo tablosu</h2>
+<table class="t17">
+<thead>
+<tr>
+<th style="width:15%">Feature</th>
+<th style="width:12%">Senaryo tanımı</th>
+<th style="width:10%">Çalışan test</th>
+<th style="width:15%">Pozitif / negatif</th>
+<th style="width:16%">Scenario Outline</th>
+<th style="width:32%">Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>giris.feature</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">6</td>
+<td>2 pozitif, 4 negatif</td>
+<td>Evet, 4 Examples satırı</td>
+<td>Başarılı giriş, kilitli kullanıcı, yanlış parola, boş kullanıcı/parola, çıkış</td>
+</tr>
+<tr>
+<td>sepet.feature</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td>3 pozitif</td>
+<td>Hayır</td>
+<td>Fleece ürününü ekleme, Onesie çıkarma, tüm fiyatları sıralama</td>
+</tr>
+<tr>
+<td>odeme.feature</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">5</td>
+<td>2 pozitif, 3 negatif</td>
+<td>Evet, 3 Examples satırı</td>
+<td>İki ürünün 39.98 USD ara toplamı, vergi-toplam tutarlılığı, sipariş onayı, zorunlu alanlar ve iptal</td>
+</tr>
+<tr>
+<td>Toplam</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">14</td>
+<td>7 pozitif, 7 negatif</td>
+<td>2 Outline</td>
+<td>Tüm testler geçti</td>
 </tr>
 </tbody>
 </table>
 <p>Her senaryoda en az bir assertion vardır. Sıralama testi bütün fiyat listesini sıralanmış kopyasıyla karşılaştırır. Sepet testleri tam ürün adını ve ürün sayısını doğrular. Ödeme testi iki ürünün ara toplamını, vergi ile toplamın tutarlılığını ve tamamlanma mesajını doğrular. Negatif testler beklenen hata mesajını denetler.</p>
-<h2>K2.3 Page Object Model</h2>
-<table>
+<h2 id="bolum14">K2.3 Page Object Model</h2>
+<table class="t18">
 <thead>
 <tr>
-  <th>Sınıf</th>
-  <th>Sorumluluk</th>
+<th style="width:23%">Sınıf</th>
+<th style="width:77%">Sorumluluk</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>BasePage</td>
-  <td>WebDriverWait, tıklama ve form doldurma</td>
+<td>BasePage</td>
+<td>WebDriverWait, tıklama ve form doldurma</td>
 </tr>
 <tr>
-  <td>LoginPage</td>
-  <td>Giriş, hata metni ve giriş sayfası görünürlüğü</td>
+<td>LoginPage</td>
+<td>Giriş, hata metni ve giriş sayfası görünürlüğü</td>
 </tr>
 <tr>
-  <td>InventoryPage</td>
-  <td>Ürünler, rozet, fiyat sıralama, sepet geçişi ve çıkış</td>
+<td>InventoryPage</td>
+<td>Ürünler, rozet, fiyat sıralama, sepet geçişi ve çıkış</td>
 </tr>
 <tr>
-  <td>CartPage</td>
-  <td>Sepet ürünleri, ürün kaldırma, ödeme başlangıcı</td>
+<td>CartPage</td>
+<td>Sepet ürünleri, ürün kaldırma, ödeme başlangıcı</td>
 </tr>
 <tr>
-  <td>CheckoutPage</td>
-  <td>Teslimat bilgileri, eksik alan hataları, tutarlar, iptal, onay</td>
+<td>CheckoutPage</td>
+<td>Teslimat bilgileri, eksik alan hataları, tutarlar, iptal, onay</td>
 </tr>
 </tbody>
 </table>
-<p><code>ShoppingSteps</code> sadece page metotlarını çağırır; çıplak locator içermez. <code>BrowserSession</code> Cucumber <code>@Before/@After</code> kancalarıyla her senaryo için yeni bir tarayıcı oluşturur, ekran görüntüsünü ekler ve tarayıcıyı <code>finally</code> içinde kapatır. Senaryolar ortak sepet veya kullanıcı oturumu paylaşmaz.</p>
-<h2>K2.4 Bekleme stratejisi</h2>
+<p><code>ShoppingSteps</code> sadece page metotlarını çağırır. Çıplak locator içermez. <code>BrowserSession</code> Cucumber <code>@Before/@After</code> kancalarıyla her senaryo için yeni bir tarayıcı oluşturur, ekran görüntüsünü ekler ve tarayıcıyı <code>finally</code> içinde kapatır. Senaryolar ortak sepet veya kullanıcı oturumu paylaşmaz.</p>
+<h2 id="bolum15">K2.4 Bekleme stratejisi</h2>
 <p>15 saniyeye kadar <code>WebDriverWait</code> kullanılır. Alanlarda görünürlük, butonlarda tıklanabilirlik, sepet geçişinde URL ve <code>Your Cart</code> metni, ürün çıkarılmasında ilgili öğe sayısının sıfır olması beklenir. Sayfa yükleme için 40 saniye üst sınır vardır. Sabit <code>Thread.sleep</code> yoktur. Headless mod <code>-Dheadless=false</code> ile kapatılabilir.</p>
-<h2>K2.5 Sorunlar ve çözümleri</h2>
-<p>İlk tam çalışmada 14 testten biri <code>StaleElementReferenceException</code> verdi. <code>CartPage.products()</code> sayfa geçişi bitmeden eski katalog öğelerini okuyabiliyordu. <code>InventoryPage.cart()</code> içinde hem URL hem sepet başlığı, <code>CartPage.products()</code> ve ödeme iptalinde de sepet başlığı beklenecek biçimde düzeltildi. İkinci tam çalışmada 14 testin tamamı geçti. İlk ve son loglar kanıt klasöründedir; ilk başarısızlık ürün hatası olarak raporlanmaz.</p>
-<p>Cucumber 7.34.9, yönergede istenen <code>@SelectClasspathResource(&quot;features&quot;)</code> seçimi için paket seçimini öneren bir uyarı üretir. Koşucu, PDF'in açık isteğiyle uyumlu bırakıldı. Uyarı test başarısını etkilemez.</p>
-<h2>K2.6 Çalıştırma sonucu</h2>
-<p>Tarih: 13 Aralık 2026, Europe/Istanbul. Yerel ortam: Windows 11, Java 17.0.21.1, Maven 3.9.11, Chrome 158.0.8127.108, Selenium 4.54.0, Cucumber 7.34.9, JUnit 5.14.1.</p>
+<h2 id="bolum16">K2.5 Sorunlar ve çözümleri</h2>
+<p>İlk tam çalışmada 14 testten biri <code>StaleElementReferenceException</code> verdi. <code>CartPage.products()</code> sayfa geçişi bitmeden eski katalog öğelerini okuyabiliyordu. <code>InventoryPage.cart()</code> içinde hem URL hem sepet başlığı, <code>CartPage.products()</code> ve ödeme iptalinde de sepet başlığı beklenecek biçimde düzeltildi. İkinci tam çalışmada 14 testin tamamı geçti. İlk ve son loglar kanıt klasöründedir. İlk başarısızlık ürün hatası olarak raporlanmaz.</p>
+<h2 id="bolum17">K2.6 Çalıştırma sonucu</h2>
+<p>13 Aralık 2026’daki ilk başarılı çalışma Windows 11 üzerinde Java 17, Maven 3.9.11, Chrome 158, Selenium 4.54.0, Cucumber 7.34.9 ve JUnit 5.14.1 ile gerçekleştirildi.</p>
 <pre><code class="language-text">Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
 BUILD SUCCESS
 Total time: 52.880 s
 </code></pre>
 <ul>
-<li><a href="C:/projeler/bil002/selenium-ui/docs/sonuclar/cucumber.html">Cucumber HTML raporu</a></li>
-<li><a href="C:/projeler/bil002/selenium-ui/docs/sonuclar/cucumber.xml">JUnit XML</a></li>
-<li><a href="C:/projeler/bil002/selenium-ui/docs/sonuclar/mvn-test-basarili.log">Başarılı çalışma günlüğü</a></li>
-<li><a href="C:/projeler/bil002/selenium-ui/docs/sonuclar/mvn-test-ilk-deneme.log">İlk çalışma günlüğü</a></li>
-<li><a href="C:/projeler/bil002/selenium-ui/docs/img/cucumber-rapor.png">Rapor ekran görüntüsü</a></li>
+<li><a href="https://github.com/Erkan54/bil002-selenium-24010903052/blob/main/docs/sonuclar/cucumber.html">Cucumber HTML raporu</a></li>
+<li><a href="https://github.com/Erkan54/bil002-selenium-24010903052/blob/main/docs/sonuclar/cucumber.xml">JUnit XML</a></li>
+<li><a href="https://github.com/Erkan54/bil002-selenium-24010903052/blob/main/docs/sonuclar/mvn-test-basarili.log">Başarılı çalışma günlüğü</a></li>
+<li><a href="https://github.com/Erkan54/bil002-selenium-24010903052/blob/main/docs/sonuclar/mvn-test-ilk-deneme.log">İlk çalışma günlüğü</a></li>
+<li><a href="https://github.com/Erkan54/bil002-selenium-24010903052/blob/main/docs/img/cucumber-rapor.png">Rapor ekran görüntüsü</a></li>
 </ul>
-<p>CI yapılandırıldı; GitHub reposu henüz oluşturulmadığı için uzaktaki pipeline sonucu yoktur. Bu rapor yerel çalışmayı kanıtlar. Repo URL'si ve öğrenci bilgileri ana rapora kullanıcıdan alınarak eklenecek.</p>
-<p><img src="img/selenium-cucumber.png" alt="Selenium — gerçek 14/14 sonucu" /></p>
+<p class="figure"><img alt="Selenium Cucumber raporu" src="img/selenium-cucumber.png"/></p>
+<p>18 Aralık’ta temiz bir proje kopyası ile Chrome 159 üzerinde yapılan yerel tekrarda 14 senaryonun tamamı geçti. Aynı gün <a href="https://github.com/Erkan54/bil002-selenium-24010903052/actions/runs/50312423305">GitHub Actions çalışması 2</a> Linux üzerinde <code>4499c38</code> commit’ini sınadı. <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/ci/selenium-50312423305.txt">Çalışma günlüğü</a> 14 testin tamamının geçtiğini doğruluyor.</p>
+<p class="figure run"><img alt="Selenium GitHub Actions sonucu" src="img/actions-selenium.png"/></p>
+<h1 class="new" id="bolum18">Ek A — Yerel kara kutu testleri</h1>
+<p>Aşağıdaki 45 metodun tümü <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/src/test/java/tr/edu/sakarya/bil002/blackbox/AccountServiceBlackBoxTest.java">AccountServiceBlackBoxTest</a> sınıfındadır. 33 metot geçti, 12 metot mevcut kusurları gösterdi.</p>
+<table class="t19">
+<thead>
+<tr>
+<th style="width:20%">Test ID</th>
+<th style="width:15%">Kural</th>
+<th style="width:13%">Teknik</th>
+<th style="width:39%">Metot</th>
+<th style="width:13%">Sonuç</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EP-01</td>
+<td>R-2.5</td>
+<td>EP</td>
+<td><code>deposit_gecerliMiktar_basarili</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>EP-02</td>
+<td>R-2.2</td>
+<td>EP</td>
+<td><code>deposit_sifirMiktar_reddedilmeli</code></td>
+<td class="fail">Kaldı · H-02</td>
+</tr>
+<tr>
+<td>EP-03</td>
+<td>R-2.2, G-4</td>
+<td>EP</td>
+<td><code>deposit_negatifMiktar_reddedilmeli</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>EP-04</td>
+<td>R-2.3</td>
+<td>EP</td>
+<td><code>deposit_dondurulmusHesap_reddedilmeli</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>EP-05</td>
+<td>R-2.3</td>
+<td>EP</td>
+<td><code>deposit_kapaliHesap_reddedilmeli</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>BVA-01</td>
+<td>R-2.2</td>
+<td>BVA</td>
+<td><code>deposit_sifirTL_sinirDegeri</code></td>
+<td class="fail">Kaldı · H-02</td>
+</tr>
+<tr>
+<td>BVA-02</td>
+<td>R-2.2, R-2.5</td>
+<td>BVA</td>
+<td><code>deposit_birKurus_minimumGecerli</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>BVA-03</td>
+<td>R-2.4, §3</td>
+<td>BVA</td>
+<td><code>deposit_standartMaksimum_10000TL</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>BVA-04</td>
+<td>R-2.4, §3</td>
+<td>BVA</td>
+<td><code>deposit_standartMaksimumuAsan_10001TL</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>BVA-05</td>
+<td>R-3.4</td>
+<td>BVA</td>
+<td><code>withdraw_tamBakiye_cekilebilmeli</code></td>
+<td class="fail">Kaldı · H-04</td>
+</tr>
+<tr>
+<td>BVA-06</td>
+<td>R-3.4, G-4</td>
+<td>BVA</td>
+<td><code>withdraw_bakiyedenFazla_reddedilmeli</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>ST-01</td>
+<td>§4.2, R-5.2</td>
+<td>Durum geçişi</td>
+<td><code>hesap_aktiftenDonduruldu</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>ST-06</td>
+<td>§4.2, R-6.2</td>
+<td>Durum geçişi</td>
+<td><code>hesap_donduruldutanAktife</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>ST-03</td>
+<td>§4.2, R-7.3</td>
+<td>Durum geçişi</td>
+<td><code>hesap_aktiftenKapali</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>ST-10</td>
+<td>§4.2, R-7.4</td>
+<td>Durum geçişi</td>
+<td><code>hesap_kapaliHesapYenidenAcilamaz</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>ST-07</td>
+<td>§4.2</td>
+<td>Durum geçişi</td>
+<td><code>hesap_dondurulmusHesapKapatma_bakiyeSifirsa</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>DT-01</td>
+<td>R-4.6, G-5</td>
+<td>Karar tablosu</td>
+<td><code>transfer_ikisiDeAktif_basarili</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>DT-02</td>
+<td>R-4.3, G-4</td>
+<td>Karar tablosu</td>
+<td><code>transfer_kaynakDondurulmus_reddedilmeli</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>DT-03</td>
+<td>R-4.3</td>
+<td>Karar tablosu</td>
+<td><code>transfer_hedefDondurulmus_reddedilmeli</code></td>
+<td class="fail">Kaldı · H-09</td>
+</tr>
+<tr>
+<td>DT-04</td>
+<td>R-4.4</td>
+<td>Karar tablosu</td>
+<td><code>transfer_ayniHesap_reddedilmeli</code></td>
+<td class="fail">Kaldı · H-10</td>
+</tr>
+<tr>
+<td>CREATE-NAME-1</td>
+<td>R-1.1</td>
+<td>EP</td>
+<td><code>create_invalidOwner1</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-NAME-2</td>
+<td>R-1.1</td>
+<td>EP</td>
+<td><code>create_invalidOwner2</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-NAME-3</td>
+<td>R-1.1</td>
+<td>EP</td>
+<td><code>create_invalidOwner3</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-TYPE-1</td>
+<td>R-1.2</td>
+<td>EP</td>
+<td><code>create_invalidType1</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-TYPE-2</td>
+<td>R-1.2</td>
+<td>EP</td>
+<td><code>create_invalidType2</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-TYPE-3</td>
+<td>R-1.2</td>
+<td>EP</td>
+<td><code>create_invalidType3</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-NULL</td>
+<td>R-1.3, R-1.6, R-1.7</td>
+<td>EP</td>
+<td><code>create_nullBalance</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-NEG</td>
+<td>R-1.4</td>
+<td>BVA</td>
+<td><code>create_negativeBalanceRejected</code></td>
+<td class="fail">Kaldı · H-01</td>
+</tr>
+<tr>
+<td>CREATE-UNIQUE</td>
+<td>R-1.5</td>
+<td>EP</td>
+<td><code>create_uniqueNumber</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>BVA-PREMIUM-MAX</td>
+<td>R-2.4, §3</td>
+<td>BVA</td>
+<td><code>deposit_premiumMaximum</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>BVA-PREMIUM-OVER</td>
+<td>R-2.4, §3</td>
+<td>BVA</td>
+<td><code>deposit_premiumOverMaximum</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>BVA-WITHDRAW-ZERO</td>
+<td>R-3.2</td>
+<td>BVA</td>
+<td><code>withdraw_zero</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>BVA-WITHDRAW-CENT</td>
+<td>R-3.6</td>
+<td>BVA</td>
+<td><code>withdraw_oneCent</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>ST-02</td>
+<td>§4.2</td>
+<td>Durum geçişi</td>
+<td><code>state_activeCannotUnfreeze</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>ST-04</td>
+<td>§4.2, R-7.2</td>
+<td>Durum geçişi</td>
+<td><code>state_fundedActiveCannotClose</code></td>
+<td class="fail">Kaldı · H-06</td>
+</tr>
+<tr>
+<td>ST-05</td>
+<td>§4.2, R-5.1</td>
+<td>Durum geçişi</td>
+<td><code>state_frozenCannotFreezeAgain</code></td>
+<td class="fail">Kaldı · H-07</td>
+</tr>
+<tr>
+<td>ST-08</td>
+<td>§4.2, R-7.2</td>
+<td>Durum geçişi</td>
+<td><code>state_fundedFrozenCannotClose</code></td>
+<td class="fail">Kaldı · H-06</td>
+</tr>
+<tr>
+<td>ST-09</td>
+<td>§4.2</td>
+<td>Durum geçişi</td>
+<td><code>state_closedCannotFreeze</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>ST-11</td>
+<td>§4.2</td>
+<td>Durum geçişi</td>
+<td><code>state_closedCannotClose</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>DT-05</td>
+<td>R-4.5</td>
+<td>BVA</td>
+<td><code>transfer_exactBalance</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>DT-06</td>
+<td>R-4.5, G-4</td>
+<td>Karar tablosu</td>
+<td><code>transfer_insufficientBalance</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>DT-07</td>
+<td>R-4.3</td>
+<td>Karar tablosu</td>
+<td><code>transfer_closedTarget</code></td>
+<td class="fail">Kaldı · H-09</td>
+</tr>
+<tr>
+<td>DT-08</td>
+<td>R-4.8</td>
+<td>Karar tablosu</td>
+<td><code>transfer_separateFromWithdrawalLimit</code></td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>EP-FAILED</td>
+<td>R-2.7, §6</td>
+<td>EP</td>
+<td><code>history_failedDeposit</code></td>
+<td class="fail">Kaldı · H-03</td>
+</tr>
+<tr>
+<td>EP-FROZEN-WITHDRAW</td>
+<td>R-3.3, G-4</td>
+<td>EP</td>
+<td><code>withdraw_frozenRejected</code></td>
+<td class="fail">Kaldı · H-08</td>
+</tr>
+</tbody>
+</table>
+<h1 class="new" id="bolum19">Ek B — Canlı kabul senaryoları</h1>
+<p>Canlı test kimlikleri <a href="https://github.com/Erkan54/bil002-bankaccount-24010903052/blob/main/docs/canli/sonuclar.json">ham istek ve yanıtlar</a> ile eşleşir. Durum geçişinde ST kodları yerel ve canlı testlerde ortak kullanılmıştır. Sonuç, o senaryodaki bütün kontrolleri kapsar. Örneğin işlem doğru reddedilse bile geçmiş kaydı yoksa senaryo başarısızdır.</p>
+<table class="t20">
+<thead>
+<tr>
+<th style="width:22%">Test ID</th>
+<th style="width:25%">Gereksinim</th>
+<th style="width:13%">Teknik</th>
+<th style="width:31%">Senaryo</th>
+<th style="width:9%">Sonuç</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CREATE-INVALID-01</td>
+<td>R-1.1</td>
+<td>EP</td>
+<td>Hesap açma · ownerName=null</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-INVALID-02</td>
+<td>R-1.1</td>
+<td>EP</td>
+<td>Hesap açma · ownerName=''</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-INVALID-03</td>
+<td>R-1.1</td>
+<td>EP</td>
+<td>Hesap açma · ownerName='   '</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-INVALID-04</td>
+<td>R-1.2</td>
+<td>EP</td>
+<td>Hesap açma · accountType=null</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-INVALID-05</td>
+<td>R-1.2</td>
+<td>EP</td>
+<td>Hesap açma · accountType='standard'</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-INVALID-06</td>
+<td>R-1.2</td>
+<td>EP</td>
+<td>Hesap açma · accountType='GOLD'</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-INVALID-07</td>
+<td>R-1.4</td>
+<td>EP</td>
+<td>Hesap açma · initialBalance=-0.01</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>CREATE-VALID-01</td>
+<td>R-1.3, R-1.4, R-1.5, R-1.6, R-1.7</td>
+<td>BVA</td>
+<td>Hesap açma, ilk bakiye null</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-VALID-02</td>
+<td>R-1.3, R-1.4, R-1.5, R-1.6, R-1.7</td>
+<td>BVA</td>
+<td>Hesap açma, ilk bakiye alan yok</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-VALID-03</td>
+<td>R-1.3, R-1.4, R-1.5, R-1.6, R-1.7</td>
+<td>BVA</td>
+<td>Hesap açma, ilk bakiye 0 TL</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-VALID-04</td>
+<td>R-1.3, R-1.4, R-1.5, R-1.6, R-1.7</td>
+<td>BVA</td>
+<td>Hesap açma, ilk bakiye 0,01 TL</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-VALID-05</td>
+<td>R-1.3, R-1.4, R-1.5, R-1.6, R-1.7</td>
+<td>BVA</td>
+<td>Hesap açma, ilk bakiye 15.000 TL</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>CREATE-UNIQUE</td>
+<td>R-1.5</td>
+<td>EP</td>
+<td>Ardışık hesap numaraları benzersiz</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>DEPOSIT-STANDARD-01</td>
+<td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
+<td>BVA</td>
+<td>STANDARD yatırma -0.01</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>DEPOSIT-STANDARD-02</td>
+<td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
+<td>BVA</td>
+<td>STANDARD yatırma 0</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>DEPOSIT-STANDARD-03</td>
+<td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
+<td>BVA</td>
+<td>STANDARD yatırma 0.01</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>DEPOSIT-STANDARD-04</td>
+<td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
+<td>BVA</td>
+<td>STANDARD yatırma 9999.99</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>DEPOSIT-STANDARD-05</td>
+<td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
+<td>BVA</td>
+<td>STANDARD yatırma 10000</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>DEPOSIT-STANDARD-06</td>
+<td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
+<td>BVA</td>
+<td>STANDARD yatırma 10000.01</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>DEPOSIT-PREMIUM-01</td>
+<td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
+<td>BVA</td>
+<td>PREMIUM yatırma -0.01</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>DEPOSIT-PREMIUM-02</td>
+<td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
+<td>BVA</td>
+<td>PREMIUM yatırma 0</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>DEPOSIT-PREMIUM-03</td>
+<td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
+<td>BVA</td>
+<td>PREMIUM yatırma 0.01</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>DEPOSIT-PREMIUM-04</td>
+<td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
+<td>BVA</td>
+<td>PREMIUM yatırma 49999.99</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>DEPOSIT-PREMIUM-05</td>
+<td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
+<td>BVA</td>
+<td>PREMIUM yatırma 50000</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>DEPOSIT-PREMIUM-06</td>
+<td>R-2.2, R-2.4, R-2.5, R-2.6, R-2.7, G-4</td>
+<td>BVA</td>
+<td>PREMIUM yatırma 50000.01</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>WITHDRAW-AMOUNT-01</td>
+<td>R-3.2, R-3.4, R-3.6, R-3.7, R-3.8, G-4</td>
+<td>BVA</td>
+<td>100 TL bakiyeden -0.01 çekim</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>WITHDRAW-AMOUNT-02</td>
+<td>R-3.2, R-3.4, R-3.6, R-3.7, R-3.8, G-4</td>
+<td>BVA</td>
+<td>100 TL bakiyeden 0 çekim</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>WITHDRAW-AMOUNT-03</td>
+<td>R-3.2, R-3.4, R-3.6, R-3.7, R-3.8, G-4</td>
+<td>BVA</td>
+<td>100 TL bakiyeden 0.01 çekim</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>WITHDRAW-AMOUNT-04</td>
+<td>R-3.2, R-3.4, R-3.6, R-3.7, R-3.8, G-4</td>
+<td>BVA</td>
+<td>100 TL bakiyeden 99.99 çekim</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>WITHDRAW-AMOUNT-05</td>
+<td>R-3.2, R-3.4, R-3.6, R-3.7, R-3.8, G-4</td>
+<td>BVA</td>
+<td>100 TL bakiyeden 100 çekim</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>WITHDRAW-AMOUNT-06</td>
+<td>R-3.2, R-3.4, R-3.6, R-3.7, R-3.8, G-4</td>
+<td>BVA</td>
+<td>100 TL bakiyeden 100.01 çekim</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>DAILY-STANDARD-01</td>
+<td>R-3.5, §3</td>
+<td>BVA</td>
+<td>STANDARD günlük limit tek çekim · 4999.99</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>DAILY-STANDARD-02</td>
+<td>R-3.5, §3</td>
+<td>BVA</td>
+<td>STANDARD günlük limit tek çekim · 5000</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>DAILY-STANDARD-03</td>
+<td>R-3.5, §3</td>
+<td>BVA</td>
+<td>STANDARD günlük limit tek çekim · 5000.01</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>DAILY-STANDARD-ACCUMULATED</td>
+<td>R-3.5, §3</td>
+<td>BVA</td>
+<td>STANDARD günlük limit çok işlemde toplamla denetlenir</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>DAILY-PREMIUM-01</td>
+<td>R-3.5, §3</td>
+<td>BVA</td>
+<td>PREMIUM günlük limit tek çekim · 19999.99</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>DAILY-PREMIUM-02</td>
+<td>R-3.5, §3</td>
+<td>BVA</td>
+<td>PREMIUM günlük limit tek çekim · 20000</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>DAILY-PREMIUM-03</td>
+<td>R-3.5, §3</td>
+<td>BVA</td>
+<td>PREMIUM günlük limit tek çekim · 20000.01</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>DAILY-PREMIUM-ACCUMULATED</td>
+<td>R-3.5, §3</td>
+<td>BVA</td>
+<td>PREMIUM günlük limit çok işlemde toplamla denetlenir</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>ST-01</td>
+<td>§4.2, R-5.1, R-6.1, R-7.1, R-7.2, R-7.4</td>
+<td>Durum geçişi</td>
+<td>ACTIVE + freeze, bakiye 0</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>ST-02</td>
+<td>§4.2, R-5.1, R-6.1, R-7.1, R-7.2, R-7.4</td>
+<td>Durum geçişi</td>
+<td>ACTIVE + unfreeze, bakiye 0</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>ST-03</td>
+<td>§4.2, R-5.1, R-6.1, R-7.1, R-7.2, R-7.4</td>
+<td>Durum geçişi</td>
+<td>ACTIVE + close, bakiye 0</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>ST-04</td>
+<td>§4.2, R-5.1, R-6.1, R-7.1, R-7.2, R-7.4</td>
+<td>Durum geçişi</td>
+<td>ACTIVE + close, bakiye 1</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>ST-05</td>
+<td>§4.2, R-5.1, R-6.1, R-7.1, R-7.2, R-7.4</td>
+<td>Durum geçişi</td>
+<td>FROZEN + freeze, bakiye 0</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>ST-06</td>
+<td>§4.2, R-5.1, R-6.1, R-7.1, R-7.2, R-7.4</td>
+<td>Durum geçişi</td>
+<td>FROZEN + unfreeze, bakiye 0</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>ST-07</td>
+<td>§4.2, R-5.1, R-6.1, R-7.1, R-7.2, R-7.4</td>
+<td>Durum geçişi</td>
+<td>FROZEN + close, bakiye 0</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>ST-08</td>
+<td>§4.2, R-5.1, R-6.1, R-7.1, R-7.2, R-7.4</td>
+<td>Durum geçişi</td>
+<td>FROZEN + close, bakiye 1</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>ST-09</td>
+<td>§4.2, R-5.1, R-6.1, R-7.1, R-7.2, R-7.4</td>
+<td>Durum geçişi</td>
+<td>CLOSED + freeze, bakiye 0</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>ST-10</td>
+<td>§4.2, R-5.1, R-6.1, R-7.1, R-7.2, R-7.4</td>
+<td>Durum geçişi</td>
+<td>CLOSED + unfreeze, bakiye 0</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>ST-11</td>
+<td>§4.2, R-5.1, R-6.1, R-7.1, R-7.2, R-7.4</td>
+<td>Durum geçişi</td>
+<td>CLOSED + close, bakiye 0</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>STATE-FROZEN-deposit</td>
+<td>R-2.3, §6, G-4</td>
+<td>Karar tablosu</td>
+<td>FROZEN hesapta deposit reddedilir</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>STATE-FROZEN-withdraw</td>
+<td>R-3.3, §6, G-4</td>
+<td>Karar tablosu</td>
+<td>FROZEN hesapta withdraw reddedilir</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>STATE-FROZEN-interest</td>
+<td>R-8.1, §6, G-4</td>
+<td>Karar tablosu</td>
+<td>FROZEN hesapta interest reddedilir</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>STATE-CLOSED-deposit</td>
+<td>R-2.3, §6, G-4</td>
+<td>Karar tablosu</td>
+<td>CLOSED hesapta deposit reddedilir</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>STATE-CLOSED-withdraw</td>
+<td>R-3.3, §6, G-4</td>
+<td>Karar tablosu</td>
+<td>CLOSED hesapta withdraw reddedilir</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>STATE-CLOSED-interest</td>
+<td>R-8.1, §6, G-4</td>
+<td>Karar tablosu</td>
+<td>CLOSED hesapta interest reddedilir</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>TRANSFER-01</td>
+<td>R-4.1, R-4.3, R-4.5, R-4.6, R-4.7, G-4, G-5</td>
+<td>Karar tablosu</td>
+<td>ACTIVE → ACTIVE, tutar 25, kaynak bakiye 100</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>TRANSFER-02</td>
+<td>R-4.1, R-4.3, R-4.5, R-4.6, R-4.7, G-4, G-5</td>
+<td>Karar tablosu</td>
+<td>ACTIVE → ACTIVE, tutar 100, kaynak bakiye 100</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>TRANSFER-03</td>
+<td>R-4.1, R-4.3, R-4.5, R-4.6, R-4.7, G-4, G-5</td>
+<td>Karar tablosu</td>
+<td>ACTIVE → ACTIVE, tutar 100.01, kaynak bakiye 100</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>TRANSFER-04</td>
+<td>R-4.1, R-4.3, R-4.5, R-4.6, R-4.7, G-4, G-5</td>
+<td>Karar tablosu</td>
+<td>ACTIVE → ACTIVE, tutar 0, kaynak bakiye 100</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>TRANSFER-05</td>
+<td>R-4.1, R-4.3, R-4.5, R-4.6, R-4.7, G-4, G-5</td>
+<td>Karar tablosu</td>
+<td>ACTIVE → ACTIVE, tutar -0.01, kaynak bakiye 100</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>TRANSFER-06</td>
+<td>R-4.1, R-4.3, R-4.5, R-4.6, R-4.7, G-4, G-5</td>
+<td>Karar tablosu</td>
+<td>FROZEN → ACTIVE, tutar 1, kaynak bakiye 100</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>TRANSFER-07</td>
+<td>R-4.1, R-4.3, R-4.5, R-4.6, R-4.7, G-4, G-5</td>
+<td>Karar tablosu</td>
+<td>ACTIVE → FROZEN, tutar 1, kaynak bakiye 100</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>TRANSFER-08</td>
+<td>R-4.1, R-4.3, R-4.5, R-4.6, R-4.7, G-4, G-5</td>
+<td>Karar tablosu</td>
+<td>CLOSED → ACTIVE, tutar 1, kaynak bakiye 0</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>TRANSFER-09</td>
+<td>R-4.1, R-4.3, R-4.5, R-4.6, R-4.7, G-4, G-5</td>
+<td>Karar tablosu</td>
+<td>ACTIVE → CLOSED, tutar 1, kaynak bakiye 100</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>TRANSFER-SELF</td>
+<td>R-4.4, G-4</td>
+<td>Karar tablosu</td>
+<td>Aynı hesaba transfer reddedilir</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>TRANSFER-LIMIT</td>
+<td>R-4.8, §3</td>
+<td>EP</td>
+<td>Transfer çekim limitine dahil edilmez</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>INTEREST-01</td>
+<td>R-8.2, R-8.3, R-8.4, R-8.5</td>
+<td>BVA</td>
+<td>STANDARD 1000 TL aylık faiz 2.5</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>INTEREST-02</td>
+<td>R-8.2, R-8.3, R-8.4, R-8.5</td>
+<td>BVA</td>
+<td>PREMIUM 1000 TL aylık faiz 4.17</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>INTEREST-03</td>
+<td>R-8.2, R-8.3, R-8.4, R-8.5</td>
+<td>BVA</td>
+<td>STANDARD 12000 TL aylık faiz 30</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>INTEREST-04</td>
+<td>R-8.2, R-8.3, R-8.4, R-8.5</td>
+<td>BVA</td>
+<td>PREMIUM 2500.5 TL aylık faiz 10.42</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>INTEREST-05</td>
+<td>R-8.2, R-8.3, R-8.4, R-8.5</td>
+<td>BVA</td>
+<td>STANDARD 0 TL aylık faiz 0</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>INTEREST-06</td>
+<td>R-8.2, R-8.3, R-8.4, R-8.5</td>
+<td>BVA</td>
+<td>STANDARD 2 TL aylık faiz 0.01</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>HISTORY-ORDER</td>
+<td>R-9.2, R-9.3</td>
+<td>EP</td>
+<td>Geçmişte tüm kayıtlar, en yeni önce</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>HISTORY-ACTIVE</td>
+<td>R-9.4</td>
+<td>EP</td>
+<td>ACTIVE hesapta boş geçmiş sorgulanır</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>HISTORY-FROZEN</td>
+<td>R-9.4</td>
+<td>EP</td>
+<td>FROZEN hesapta boş geçmiş sorgulanır</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>HISTORY-CLOSED</td>
+<td>R-9.4</td>
+<td>EP</td>
+<td>CLOSED hesapta boş geçmiş sorgulanır</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>MISSING-01</td>
+<td>R-2.1, R-3.1, R-9.1, R-10.2, §7</td>
+<td>API</td>
+<td>Olmayan hesap · /api/accounts/0000000000</td>
+<td class="fail">Kaldı</td>
+</tr>
+<tr>
+<td>MISSING-02</td>
+<td>R-2.1, R-3.1, R-9.1, R-10.2, §7</td>
+<td>API</td>
+<td>Olmayan hesap · /api/accounts/0000000000/transactions</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>MISSING-03</td>
+<td>R-2.1, R-3.1, R-9.1, R-10.2, §7</td>
+<td>API</td>
+<td>Olmayan hesap · /api/transactions/0000000000</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>MISSING-04</td>
+<td>R-2.1, R-3.1, R-9.1, R-10.2, §7</td>
+<td>API</td>
+<td>Olmayan hesap · /api/accounts/0000000000/deposit</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>MISSING-05</td>
+<td>R-2.1, R-3.1, R-9.1, R-10.2, §7</td>
+<td>API</td>
+<td>Olmayan hesap · /api/accounts/0000000000/withdraw</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>MISSING-06</td>
+<td>R-2.1, R-3.1, R-9.1, R-10.2, §7</td>
+<td>API</td>
+<td>Olmayan hesap · /api/accounts/0000000000/freeze</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>MISSING-07</td>
+<td>R-2.1, R-3.1, R-9.1, R-10.2, §7</td>
+<td>API</td>
+<td>Olmayan hesap · /api/accounts/0000000000/unfreeze</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>MISSING-08</td>
+<td>R-2.1, R-3.1, R-9.1, R-10.2, §7</td>
+<td>API</td>
+<td>Olmayan hesap · /api/accounts/0000000000/close</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>MISSING-09</td>
+<td>R-2.1, R-3.1, R-9.1, R-10.2, §7</td>
+<td>API</td>
+<td>Olmayan hesap · /api/accounts/0000000000/interest</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>MISSING-TRANSFER</td>
+<td>R-4.2, G-5</td>
+<td>API</td>
+<td>Olmayan transfer hedefi bakiyeyi değiştirmez</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-MALFORMED</td>
+<td>§7</td>
+<td>API</td>
+<td>Bozuk JSON reddedilir</td>
+<td class="ok">Geçti</td>
+</tr>
+<tr>
+<td>API-MISSING-AMOUNT</td>
+<td>§7, G-4</td>
+<td>API</td>
+<td>Eksik amount alanı</td>
+<td class="ok">Geçti</td>
+</tr>
+</tbody>
+</table>
 </body></html>

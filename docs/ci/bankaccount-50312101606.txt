@@ -1,0 +1,4 @@
+﻿test-and-report	Checkstyle kontrolü	2026-12-18T14:09:29.8959164Z [INFO] You have 0 Checkstyle violations.
+test-and-report	Testleri çalıştır	2026-12-18T14:09:52.6854834Z [INFO] Tests run: 83, Failures: 0, Errors: 0, Skipped: 0
+test-and-report	Bulunan hata testlerini çalıştır (@hata)	2026-12-18T14:10:08.5419120Z [ERROR] Tests run: 33, Failures: 33, Errors: 0, Skipped: 0
+test-and-report	Bulunan hata testlerinin özeti	2026-12-18T14:10:08.6203797Z @hata testleri: toplam=33, kirmizi=33

@@ -1,0 +1,2 @@
+﻿ui	Run headless UI scenarios	2026-12-18T14:12:00.1403976Z [INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+ui	Run headless UI scenarios	2026-12-18T14:12:00.1425804Z [INFO] BUILD SUCCESS
