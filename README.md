@@ -1,5 +1,7 @@
 # BankAccount API — BIL 002 Yazılım Doğrulama ve Sınama Dönem Projesi
 
+[![BIL002 CI](https://github.com/Erkan54/bil002-bankaccount-24010903052/actions/workflows/ci.yml/badge.svg)](https://github.com/Erkan54/bil002-bankaccount-24010903052/actions/workflows/ci.yml) | [Test raporu](docs/RAPOR.md) | [Selenium + Cucumber](https://github.com/Erkan54/bil002-selenium-24010903052)
+
 BankAccount API, hesap açma, para yatırma/çekme, hesaplar arası transfer, hesap dondurma/kapatma
 ve aylık faiz hesaplama işlemlerini sunan basit bir banka hesap yönetim REST servisidir. Uygulama
 Spring Boot 3 ve H2 bellek içi veritabanı ile geliştirilmiştir. **Uygulamada bilerek bırakılmış
@@ -9,8 +11,14 @@ hataları bulmak ve bulgularınızı raporlamaktır. Doğru davranışın tek re
 [docs/GEREKSINIMLER.md](docs/GEREKSINIMLER.md) belgesidir.
 
 > 📘 **Başlamadan önce [docs/ODEV_REHBERI.md](docs/ODEV_REHBERI.md) belgesini okuyun.** Ödev
-> isterleri, son teslim tarihi (**18 Aralık 2026 Cuma (kullanıcının PDF yönergesine göre)**), dosyaların nereye konacağı, teslim
+> isterleri, son teslim tarihi (**18 Aralık 2026 Cuma**), dosyaların nereye konacağı, teslim
 > kuralları ve hatayı yakalayan testlerin nasıl etiketleneceği orada anlatılıyor.
+>
+> ⚠️ **Bu ödev iki kısımdan oluşur.** Bu repo **Kısım 1**'dir (BankAccount API testleri, %75).
+> **Kısım 2** (Selenium + Cucumber, kendi seçtiğiniz web uygulaması, %25) ayrı bir repoda yapılır:
+> [docs/ODEV_KISIM2_SELENIUM_CUCUMBER.md](docs/ODEV_KISIM2_SELENIUM_CUCUMBER.md). **Rapor BYS'den
+> tek PDF olarak teslim edilir (kapakta iki repo linki); sunumlar teslimi takip eden hafta
+> randevulu yapılır (takvim duyurulacak).**
 
 ---
 
@@ -143,8 +151,8 @@ reponuzda `docs/RAPOR.md` olarak teslim edin. Teslim edilecek dosyaların tam li
 | 7 | Beyaz kutu | JaCoCo raporunu inceleyin, kapsanmayan dallar için test ekleyin. Hedef: `service` paketinde ≥ %80 dal kapsama. `jacoco.csv`'yi `docs/kapsama/` altına commit edin. Rapor Bölüm 3. |
 | 8 | TDD | **Yeni bir özelliği** kırmızı-yeşil-yeniden düzenleme döngüsüyle geliştirin (her adım ayrı commit). Rapor Bölüm 4. |
 | 9 | BDD | Örnek hariç **en az 5** feature dosyası yazın ve adımlarını tanımlayın. Rapor Bölüm 5. |
-| 10 | Entegrasyon / API | `AccountControllerIntegrationTest`'i tamamlayın; Postman koleksiyonunu `docs/postman/` altına ekleyin. Rapor Bölüm 6. |
-| 11 | Performans | JMeter ile yük testi (ör. 50 eşzamanlı kullanıcı para yatırma/transfer); `.jmx` ve sonuçları `performans/` altına ekleyin. Rapor Bölüm 7. |
+| 10 | Entegrasyon / API | `AccountControllerIntegrationTest`'i tamamlayın; Postman koleksiyonunu `docs/postman/` altına ekleyin. Testleri **canlı servise** de uygulayın ([docs/CANLI_SERVIS_REHBERI.md](docs/CANLI_SERVIS_REHBERI.md)). Rapor Bölüm 6. |
+| 11 | Performans / Eşzamanlılık | **Canlı servise** karşı JMeter yük testi (ör. 50 eşzamanlı kullanıcı; aynı hesaba yatırma/transfer + bakiye tutarlılığı); `.jmx` ve sonuçları `performans/` altına ekleyin. Rapor Bölüm 7. |
 | 12 | CI/CD | Son commit'te pipeline'ın yeşil olduğundan ve `@hata` özetinin göründüğünden emin olun. Rapor Bölüm 8. |
 | 13 | Rapor | Bulunan tüm hataları listeleyin, raporu tamamlayın ve teslim edin. Rapor Bölüm 9–10. |
 
@@ -171,5 +179,3 @@ Bu repo hocanın resmî şablonundan başlatıldı. Yerel doğrulama: 83 normal 
 - `canli/live_acceptance.py`, `canli/run_postman.cjs` ve `canli/run_performance.py` ayrıca canlı ölçüm üretir. Newman için `npm install --prefix ../tools/newman newman` kullanılabilir.
 - Öğrenciye özel canlı örnek kapanınca yeniden başlatılmalıdır. Her senaryo yeni hesap açar.
 - Kod/rapor Codex yardımıyla hazırlandı; commit yazarı Codex olarak açıkça tutuldu.
-
-Selenium bölümü ayrı yerel repodadır: `C:\projeler\bil002\selenium-ui`. GitHub'a yayım ve BYS teslimi ayrıca yapılacaktır.

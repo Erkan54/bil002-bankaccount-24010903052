@@ -5,8 +5,26 @@ Sevgili öğrenciler,
 Bu belgede dönem projesinde sizden **ne beklediğimi, hangi dosyaları nereye koymanız gerektiğini ve
 çalışmanızı nasıl değerlendireceğimi** anlattım. Lütfen başlamadan önce baştan sona okuyun.
 
-> **Son teslim tarihi: 20 Aralık 2026 Pazar**
-> Değerlendirmede reponuzun bu tarihteki **son commit'ini** esas alacağım.
+> **Son teslim tarihi: 18 Aralık 2026 Cuma**
+> **Rapor teslimi BYS üzerinden, tek bir PDF dosyası olarak yapılır**
+> (dosya adı: `OgrenciNo_AdSoyad_BIL002.pdf`). PDF'in kapak sayfasına **Kısım 1 ve Kısım 2 GitHub
+> repo linklerinizi** tam ve tıklanabilir olarak yazın. Kapakta repo linki olmayan rapor
+> değerlendirilemez. Değerlendirmede reponuzun teslim tarihindeki **son commit'ini** esas alacağım.
+> **Sunumlar:** Teslimi takip eden hafta, **randevulu** olarak yapılacaktır. Randevu takvimi ayrıca
+> duyurulacaktır.
+
+---
+
+## 0. Bu Ödev İki Kısımdan Oluşur
+
+| Kısım | Konu | Belge | Nerede yapılır |
+|------|------|-------|----------------|
+| **Kısım 1** | BankAccount API üzerinde test teknikleri (kara/beyaz kutu, TDD, BDD, entegrasyon, performans, canlı servis) | **Bu belge** | Size verdiğim şablon repo + canlı servis |
+| **Kısım 2** | **Selenium + Cucumber** ile, **kendi seçtiğiniz** bir web uygulaması üzerinde UI test otomasyonu | [ODEV_KISIM2_SELENIUM_CUCUMBER.md](ODEV_KISIM2_SELENIUM_CUCUMBER.md) | Kendi oluşturduğunuz ayrı bir repo |
+
+İki kısım da **aynı rapor içinde** veya her kısmın kendi bölümüyle raporlanır ve **tek teslim** olarak
+BYS'ye yüklenir. Puan ağırlıkları: **Kısım 1 = %75**, **Kısım 2 = %25** (ayrıntı: ilgili rubrikler).
+Aşağıdaki bölümler (1–8) **Kısım 1**'i anlatır.
 
 ---
 
@@ -32,8 +50,9 @@ kanıtlamanızı ve raporlamanızı** bekliyorum.
    - **Visibility:** **Public** *(zorunlu, reponuzu inceleyebilmem için herkese açık olmalı)*
 2. Oluşan reponuzda **Settings → General → Features → Issues** seçeneğinin **açık** olduğundan emin
    olun. Değerlendirme sonucunu reponuza **Issue** olarak göndereceğim.
-3. Repo URL'nizi **bana göndermeniz beklenmektedir.** Nasıl teslim edeceğinizi daha sonra
-   duyuracağım.
+3. **Teslim:** Raporunuzu **tek bir PDF** olarak **BYS üzerinden** yükleyeceksiniz (son tarih
+   yukarıda). Repo URL'lerinizi PDF'in kapak sayfasına yazın. Teslimi takip eden hafta ayrıca
+   **randevulu sunum** yapacaksınız; randevu takvimi duyurulacaktır.
 4. Repoyu bilgisayarınıza klonlayın ve çalıştırın (bkz. [README](../README.md)):
 
    ```bash
@@ -133,6 +152,7 @@ koyun; incelerken bu konumlara bakacağım.
 | 6 | Performans Testi | `performans/*.jmx` + `performans/sonuclar/` + Rapor Bölüm 7 |
 | 7 | CI/CD Pipeline | `.github/workflows/ci.yml`, son commit'te yeşil |
 | 8 | Rapor | `docs/RAPOR.md` |
+| 9 | Canlı Servis (API kabul + performans/eşzamanlılık) | Canlı servise karşı testler + Rapor; bağlanma: [CANLI_SERVIS_REHBERI.md](CANLI_SERVIS_REHBERI.md) |
 
 ### 5.1 Kara Kutu Test Teknikleri
 
@@ -202,9 +222,12 @@ Raporda ilgili commit'lerin hash'lerini ve kırmızı testin hata çıktısını
 - **Postman:** Koleksiyonu dışa aktarıp `docs/postman/bankaccount.postman_collection.json` olarak
   commit edin. İsteklerde `pm.test(...)` ile doğrulama bulunsun; hesap numarasını ortam değişkeniyle
   istekler arasında taşıyın.
+- **Canlı servis:** Entegrasyon/Postman testlerinizi sunucudaki **canlı servise** de uygulayın.
+  Bağlanma, Postman ortam değişkeni ve kurallar: [CANLI_SERVIS_REHBERI.md](CANLI_SERVIS_REHBERI.md).
 
 ### 5.6 Performans Testi
 
+- Yük testini **sunucudaki canlı servise** karşı yapın (JMeter yönlendirmesi: [CANLI_SERVIS_REHBERI.md](CANLI_SERVIS_REHBERI.md) §4). Servis sürekli açıktır; yoğun anlarda "kapasite dolu" görürseniz kısa süre sonra tekrar deneyin.
 - Apache JMeter ile en az bir yük testi senaryosu hazırlayın, örneğin:
   - 50 eşzamanlı kullanıcı, 60 saniye boyunca para yatırma + bakiye sorgulama
   - Aynı iki hesap arasında eşzamanlı transfer (bakiye tutarlılığını da kontrol edin)
@@ -252,6 +275,19 @@ Raporda ilgili commit'lerin hash'lerini ve kırmızı testin hata çıktısını
 
 ---
 
+### 5.9 Canlı Servis Kabul ve Keşif Testi
+
+Sunucuda çalışan canlı servise (`https://lab.mykucukkara.com`) **yalnızca API üzerinden** erişerek,
+uygulamanın `GEREKSINIMLER.md`'ye uyup uymadığını sistematik biçimde deneyin. Bağlanma adımları,
+Postman/JMeter yönlendirmesi ve kurallar: [CANLI_SERVIS_REHBERI.md](CANLI_SERVIS_REHBERI.md).
+
+- Her senaryoda **yeni bir hesap** açın (veritabanı bellek içidir, örnek yeniden başlayınca sıfırlanır).
+- Belgeden sapan her davranışı; ihlal edilen kural (`R-x.y`), yeniden üretme adımları ve
+  beklenen/gerçekleşen sonuçla **kanıtlı** bir hata kaydı olarak raporun Bölüm 9'una ekleyin.
+- Hangi bulguyu yalnızca canlı servis/eşzamanlılık altında bulabildiğinizi raporda belirtin.
+
+---
+
 ## 6. Önerilen Klasör Yapısı (Teslimde)
 
 ```
@@ -287,7 +323,9 @@ Raporda ilgili commit'lerin hash'lerini ve kırmızı testin hata çıktısını
 - [ ] `mvn checkstyle:check` ve `mvn test -DexcludedGroups=hata` yerelde başarılı
 - [ ] Son commit'te GitHub Actions **yeşil**
 - [ ] `src/main/` altında yalnızca TDD özelliği için ekleme yapıldı, kasıtlı hatalar düzeltilmedi
-- [ ] Son commit **20 Aralık 2026 Pazar** veya öncesinde
+- [ ] **Kısım 2 (Selenium + Cucumber)** tamamlandı — bkz. [ODEV_KISIM2_SELENIUM_CUCUMBER.md](ODEV_KISIM2_SELENIUM_CUCUMBER.md)
+- [ ] **Rapor tek PDF olarak BYS'ye yüklendi** (`OgrenciNo_AdSoyad_BIL002.pdf`), kapakta Kısım 1 ve Kısım 2 repo linkleri var
+- [ ] Son commit **18 Aralık 2026 Cuma** veya öncesinde
 
 ---
 
@@ -316,6 +354,18 @@ kez başarıyla tamamlanmış olmalıdır.
 **Pipeline yerelde geçiyor, GitHub'da kırmızı.**
 Actions sekmesinde kırmızı adıma tıklayıp loga bakın. En sık nedenler: Checkstyle ihlali, etiketsiz
 kırmızı test, `@Tag` import'unun unutulması.
+
+**Canlı servise nasıl bağlanırım?**
+`https://lab.mykucukkara.com` adresine gidin, öğrenci numaranız ve token'ınız ile örneğinizi başlatın.
+**Token'ınızı bilmiyorsanız**, aynı sitede **"Öğrenci numaranla token sorgula"** bağlantısından
+(`https://lab.mykucukkara.com/token`) öğrenci numaranızı girerek öğrenebilirsiniz. Ayrıntılar,
+Postman/JMeter yönlendirmesi ve kurallar için [CANLI_SERVIS_REHBERI.md](CANLI_SERVIS_REHBERI.md).
+Örnek ~180 dk sonra kapanır ve veriler sıfırlanır; her testte yeni hesap açın. Token'ınızı paylaşmayın.
+
+**Kısım 2 (Selenium + Cucumber) ne istiyor?**
+Kendi seçtiğiniz bir web uygulamasında, Gherkin senaryolarıyla sürülen Selenium UI test otomasyonu
+yazmanızı istiyorum. Ayrıntılar, kurallar ve rapor şablonu:
+[ODEV_KISIM2_SELENIUM_CUCUMBER.md](ODEV_KISIM2_SELENIUM_CUCUMBER.md).
 
 **Değerlendirmeyi nasıl yapacaksınız?**
 Son teslim tarihinden sonra reponuzu yukarıdaki başlıklara göre inceleyeceğim. Geri bildirimimi

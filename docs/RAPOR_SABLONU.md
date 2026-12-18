@@ -3,9 +3,17 @@
 **Öğrenci Adı:**
 **Öğrenci No:**
 **Tarih:**
-**Repo URL:**
+**Kısım 1 Repo URL (BankAccount):**
+**Kısım 2 Repo URL (Selenium + Cucumber):**
+
+> Bu rapor **tek bir PDF** olarak **BYS üzerinden** teslim edilir (son tarih: **18 Aralık 2026 Cuma**;
+> dosya adı `OgrenciNo_AdSoyad_BIL002.pdf`). Yukarıdaki kapak bilgileri, özellikle **iki repo linki**,
+> PDF'in ilk sayfasında bulunmalıdır. Rapor ayrıca reponuzda `docs/RAPOR.md` olarak da kalmalıdır. Aşağıdaki
+> **Bölüm 1–10 Kısım 1**'i, en sondaki **Kısım 2** başlığı ise Selenium/Cucumber çalışmasını kapsar.
 
 ---
+
+# KISIM 1 — BankAccount API Testleri
 
 ## 1. Statik Test Sonuçları
 (SonarQube / Checkstyle bulguları)
@@ -114,3 +122,35 @@
 ---
 
 ## 10. Sonuç ve Değerlendirme
+
+---
+
+# KISIM 2 — Selenium + Cucumber (Web Otomasyonu)
+
+> Ayrıntılı gereksinimler: [ODEV_KISIM2_SELENIUM_CUCUMBER.md](ODEV_KISIM2_SELENIUM_CUCUMBER.md)
+
+### K2.1 Seçilen Uygulama
+- **Site / uygulama:**
+- **Neden seçildi:**
+- **Test edilen akışlar (en az 2):**
+
+### K2.2 Senaryo Tablosu
+
+| Feature Dosyası | Senaryo Sayısı | Pozitif/Negatif | Scenario Outline? | Kısa Açıklama |
+|-----------------|:--------------:|:---------------:|:-----------------:|---------------|
+| | | | | |
+
+### K2.3 Page Object Model Yapısı
+
+| Page Sınıfı | Sorumluluğu (hangi sayfa/eleman) |
+|-------------|----------------------------------|
+| | |
+
+### K2.4 Bekleme (Wait) Stratejisi
+(Nerede `WebDriverWait` / `ExpectedConditions` kullanıldı?)
+
+### K2.5 Karşılaşılan Sorunlar ve Çözümler
+(Kırılgan locator, dinamik içerik, zamanlama vb.)
+
+### K2.6 Çalıştırma Sonucu
+(`mvn test` çıktısı veya Cucumber HTML raporu ekran görüntüsü)
