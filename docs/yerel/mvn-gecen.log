@@ -6,7 +6,7 @@
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
 [INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ bankaccount-api ---
-[INFO] argLine set to -javaagent:C:\\Users\\ahmet\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\projeler\\bil002\\bankaccount\\target\\jacoco.exec
+[INFO] argLine set to -javaagent:C:\\Users\\ahmet\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\projeler\\bil002\\private\\final-check-18\\bank-170505\\target\\jacoco.exec
 [INFO] 
 [INFO] --- resources:3.3.1:resources (default-resources) @ bankaccount-api ---
 [INFO] Copying 1 resource from src\main\resources to target\classes
@@ -19,8 +19,7 @@
 [INFO] Copying 6 resources from src\test\resources to target\test-classes
 [INFO] 
 [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ bankaccount-api ---
-[INFO] Recompiling the module because of changed source code.
-[INFO] Compiling 8 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] Nothing to compile - all classes are up to date.
 [INFO] 
 [INFO] --- surefire:3.2.5:test (default-test) @ bankaccount-api ---
 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
@@ -28,24 +27,15 @@
 [INFO] -------------------------------------------------------
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
-mvn.cmd : Ara 13, 2026 11:30:26 �� io.cucumber.junit.platform.engine.DiscoverySelectorResolver warnWhenCucumberFeatures
-PropertyIsUsed
-At line:2 char:106
-+ ... $env:Path"; & 'C:\Users\ahmet\Downloads\apache-maven-3.9.11-bin\apach ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (Ara 13, 2026 11...sPropertyIsUsed:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
+Ara 18, 2026 5:07:25 ÖS io.cucumber.junit.platform.engine.DiscoverySelectorResolver warnWhenCucumberFeaturesPropertyIsUsed
 WARNING: Discovering tests using the cucumber.features property. Other discovery selectors are ignored!
 
-This is a work around for the limited JUnit 5 support in Maven and Gradle. Please request/upvote/sponsor/ect better sup
-port for JUnit 5 discovery selectors. For details see: https://github.com/cucumber/cucumber-jvm/pull/2498
+This is a work around for the limited JUnit 5 support in Maven and Gradle. Please request/upvote/sponsor/ect better support for JUnit 5 discovery selectors. For details see: https://github.com/cucumber/cucumber-jvm/pull/2498
 
-If you are using the JUnit 5 Suite Engine, Platform Launcher API or Console Launcher you should not use this property. 
-Please consult the JUnit 5 documentation on test selection.
+If you are using the JUnit 5 Suite Engine, Platform Launcher API or Console Launcher you should not use this property. Please consult the JUnit 5 documentation on test selection.
 [INFO] Running tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest
-11:30:27.187 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest]: AccountServiceBlackBoxTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-11:30:27.351 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest
+17:07:26.084 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest]: AccountServiceBlackBoxTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17:07:26.245 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -56,95 +46,94 @@ Please consult the JUnit 5 documentation on test selection.
 
  :: Spring Boot ::                (v3.3.4)
 
-2026-12-13T11:30:27.772+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.b.b.AccountServiceBlackBoxTest     : Starting AccountServiceBlackBoxTest using Java 17.0.21.1 with PID 9328 (started by ahmet in C:\projeler\bil002\bankaccount)
-2026-12-13T11:30:27.778+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.b.b.AccountServiceBlackBoxTest     : No active profile set, falling back to 1 default profile: "default"
-2026-12-13T11:30:30.210+03:00  INFO 9328 --- [bankaccount-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-12-13T11:30:30.345+03:00  INFO 9328 --- [bankaccount-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 124 ms. Found 2 JPA repository interfaces.
-2026-12-13T11:30:32.550+03:00  INFO 9328 --- [bankaccount-api] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-12-13T11:30:32.722+03:00  INFO 9328 --- [bankaccount-api] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
-2026-12-13T11:30:32.869+03:00  INFO 9328 --- [bankaccount-api] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
-2026-12-13T11:30:33.847+03:00  INFO 9328 --- [bankaccount-api] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-12-13T11:30:33.998+03:00  INFO 9328 --- [bankaccount-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-13T11:30:34.521+03:00  INFO 9328 --- [bankaccount-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:bankdb user=SA
-2026-12-13T11:30:34.525+03:00  INFO 9328 --- [bankaccount-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-12-13T11:30:36.672+03:00  INFO 9328 --- [bankaccount-api] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-12-13T11:30:36.754+03:00  INFO 9328 --- [bankaccount-api] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-12-13T11:30:39.015+03:00  INFO 9328 --- [bankaccount-api] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:bankdb'
-2026-12-13T11:30:39.303+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.b.b.AccountServiceBlackBoxTest     : Started AccountServiceBlackBoxTest in 11.76 seconds (process running for 14.064)
-OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has bee
-n appended
-2026-12-13T11:30:40.750+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 3401393474 (STANDARD)
-2026-12-13T11:30:40.770+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 7719256142 (STANDARD)
-2026-12-13T11:30:41.021+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=3401393474, tip=WITHDRAWAL, tutar=4999.0
-2026-12-13T11:30:41.021+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para �ekildi: hesap=3401393474, tutar=4999.0
-2026-12-13T11:30:41.044+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=3401393474, tip=TRANSFER, tutar=6000.0
-2026-12-13T11:30:41.047+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=7719256142, tip=TRANSFER, tutar=6000.0
-2026-12-13T11:30:41.047+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Transfer tamamland�: 3401393474 -> 7719256142, tutar=6000.0
-2026-12-13T11:30:41.067+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=3401393474, tip=WITHDRAWAL, tutar=1.0
-2026-12-13T11:30:41.067+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para �ekildi: hesap=3401393474, tutar=1.0
-2026-12-13T11:30:41.110+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 5872919162 (STANDARD)
-2026-12-13T11:30:41.139+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 9569059157 (STANDARD)
-2026-12-13T11:30:41.143+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap kapat�ld�: 9569059157
-2026-12-13T11:30:41.161+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 5467032106 (STANDARD)
-2026-12-13T11:30:41.164+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 5467032106
-2026-12-13T11:30:41.171+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap kapat�ld�: 5467032106
-2026-12-13T11:30:41.184+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 9465523305 (STANDARD)
-2026-12-13T11:30:41.192+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 9465523305
-2026-12-13T11:30:41.207+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 4022739922 (STANDARD)
-2026-12-13T11:30:41.211+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 4022739922
-2026-12-13T11:30:41.216+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap aktifle�tirildi: 4022739922
-2026-12-13T11:30:41.230+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 4364605722 (STANDARD)
-2026-12-13T11:30:41.235+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=4364605722, tip=DEPOSIT, tutar=0.01
-2026-12-13T11:30:41.235+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yat�r�ld�: hesap=4364605722, tutar=0.01
-2026-12-13T11:30:41.248+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 3581892464 (STANDARD)
-2026-12-13T11:30:41.255+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=3581892464, tip=DEPOSIT, tutar=10000.0
-2026-12-13T11:30:41.256+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yat�r�ld�: hesap=3581892464, tutar=10000.0
-2026-12-13T11:30:41.270+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 9683707376 (STANDARD)
-2026-12-13T11:30:41.274+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap kapat�ld�: 9683707376
-2026-12-13T11:30:41.290+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 9995624855 (STANDARD)
-2026-12-13T11:30:41.295+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 9264157455 (STANDARD)
-2026-12-13T11:30:41.320+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 9799784232 (STANDARD)
-2026-12-13T11:30:41.344+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 2676436870 (STANDARD)
-2026-12-13T11:30:41.413+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 2875475631 (STANDARD)
-2026-12-13T11:30:41.421+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 4290491700 (STANDARD)
-2026-12-13T11:30:41.471+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 2971880796 (STANDARD)
-2026-12-13T11:30:41.475+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 2272783703 (STANDARD)
-2026-12-13T11:30:41.478+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 2971880796
-2026-12-13T11:30:41.546+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 2473632156 (STANDARD)
-2026-12-13T11:30:41.550+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap kapat�ld�: 2473632156
-2026-12-13T11:30:41.588+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 6543975858 (STANDARD)
-2026-12-13T11:30:41.596+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=6543975858, tip=WITHDRAWAL, tutar=0.01
-2026-12-13T11:30:41.597+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para �ekildi: hesap=6543975858, tutar=0.01
-2026-12-13T11:30:41.610+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 4175659859 (STANDARD)
-2026-12-13T11:30:41.611+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 3020940378 (STANDARD)
-2026-12-13T11:30:41.618+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=4175659859, tip=TRANSFER, tutar=100.0
-2026-12-13T11:30:41.619+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=3020940378, tip=TRANSFER, tutar=100.0
-2026-12-13T11:30:41.619+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Transfer tamamland�: 4175659859 -> 3020940378, tutar=100.0
-2026-12-13T11:30:41.634+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 2019027385 (STANDARD)
-2026-12-13T11:30:41.639+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap kapat�ld�: 2019027385
-2026-12-13T11:30:41.651+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 4487890462 (STANDARD)
-2026-12-13T11:30:41.652+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 1368750286 (STANDARD)
-2026-12-13T11:30:41.661+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=4487890462, tip=TRANSFER, tutar=25.0
-2026-12-13T11:30:41.662+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=1368750286, tip=TRANSFER, tutar=25.0
-2026-12-13T11:30:41.663+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Transfer tamamland�: 4487890462 -> 1368750286, tutar=25.0
-2026-12-13T11:30:41.678+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 1716600209 (STANDARD)
-2026-12-13T11:30:41.683+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=1716600209, tip=DEPOSIT, tutar=50.0
-2026-12-13T11:30:41.683+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yat�r�ld�: hesap=1716600209, tutar=50.0
-2026-12-13T11:30:41.692+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 3440088699 (STANDARD)
-2026-12-13T11:30:41.705+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 2299485366 (STANDARD)
-2026-12-13T11:30:41.708+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 2299485366
-2026-12-13T11:30:41.719+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 4191873351 (STANDARD)
-2026-12-13T11:30:41.731+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 9636466502 (PREMIUM)
-2026-12-13T11:30:41.740+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 1007809202 (PREMIUM)
-2026-12-13T11:30:41.745+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=1007809202, tip=DEPOSIT, tutar=50000.0
-2026-12-13T11:30:41.745+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yat�r�ld�: hesap=1007809202, tutar=50000.0
-2026-12-13T11:30:41.754+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 7014517664 (STANDARD)
-2026-12-13T11:30:41.763+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 6391592753 (STANDARD)
-2026-12-13T11:30:41.767+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap kapat�ld�: 6391592753
-[INFO] Tests run: 33, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.96 s -- in tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest
+2026-12-18T17:07:26.645+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.b.AccountServiceBlackBoxTest     : Starting AccountServiceBlackBoxTest using Java 17.0.21.1 with PID 19168 (started by ahmet in C:\projeler\bil002\private\final-check-18\bank-170505)
+2026-12-18T17:07:26.646+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.b.AccountServiceBlackBoxTest     : No active profile set, falling back to 1 default profile: "default"
+2026-12-18T17:07:27.675+03:00  INFO 19168 --- [bankaccount-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-18T17:07:27.815+03:00  INFO 19168 --- [bankaccount-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 116 ms. Found 2 JPA repository interfaces.
+2026-12-18T17:07:28.393+03:00  INFO 19168 --- [bankaccount-api] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-18T17:07:28.546+03:00  INFO 19168 --- [bankaccount-api] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-18T17:07:28.652+03:00  INFO 19168 --- [bankaccount-api] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-18T17:07:29.540+03:00  INFO 19168 --- [bankaccount-api] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-18T17:07:29.585+03:00  INFO 19168 --- [bankaccount-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-18T17:07:29.850+03:00  INFO 19168 --- [bankaccount-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:bankdb user=SA
+2026-12-18T17:07:29.852+03:00  INFO 19168 --- [bankaccount-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-18T17:07:30.710+03:00  INFO 19168 --- [bankaccount-api] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-18T17:07:30.746+03:00  INFO 19168 --- [bankaccount-api] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-18T17:07:32.077+03:00  INFO 19168 --- [bankaccount-api] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:bankdb'
+2026-12-18T17:07:32.172+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.b.AccountServiceBlackBoxTest     : Started AccountServiceBlackBoxTest in 5.76 seconds (process running for 7.929)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-18T17:07:32.746+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 4897556113 (STANDARD)
+2026-12-18T17:07:32.755+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 4801248979 (STANDARD)
+2026-12-18T17:07:32.865+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=4897556113, tip=WITHDRAWAL, tutar=4999.0
+2026-12-18T17:07:32.865+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para çekildi: hesap=4897556113, tutar=4999.0
+2026-12-18T17:07:32.875+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=4897556113, tip=TRANSFER, tutar=6000.0
+2026-12-18T17:07:32.876+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=4801248979, tip=TRANSFER, tutar=6000.0
+2026-12-18T17:07:32.876+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Transfer tamamlandı: 4897556113 -> 4801248979, tutar=6000.0
+2026-12-18T17:07:32.883+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=4897556113, tip=WITHDRAWAL, tutar=1.0
+2026-12-18T17:07:32.883+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para çekildi: hesap=4897556113, tutar=1.0
+2026-12-18T17:07:32.901+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 3910413745 (STANDARD)
+2026-12-18T17:07:32.911+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 1392292423 (STANDARD)
+2026-12-18T17:07:32.912+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap kapatıldı: 1392292423
+2026-12-18T17:07:32.922+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 6861659005 (STANDARD)
+2026-12-18T17:07:32.924+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 6861659005
+2026-12-18T17:07:32.927+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap kapatıldı: 6861659005
+2026-12-18T17:07:32.934+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 7386822231 (STANDARD)
+2026-12-18T17:07:32.936+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 7386822231
+2026-12-18T17:07:32.942+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 3592995189 (STANDARD)
+2026-12-18T17:07:32.945+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 3592995189
+2026-12-18T17:07:32.947+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap aktifleştirildi: 3592995189
+2026-12-18T17:07:32.953+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 7935781883 (STANDARD)
+2026-12-18T17:07:32.956+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=7935781883, tip=DEPOSIT, tutar=0.01
+2026-12-18T17:07:32.956+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yatırıldı: hesap=7935781883, tutar=0.01
+2026-12-18T17:07:32.960+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 3448675794 (STANDARD)
+2026-12-18T17:07:32.963+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=3448675794, tip=DEPOSIT, tutar=10000.0
+2026-12-18T17:07:32.963+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yatırıldı: hesap=3448675794, tutar=10000.0
+2026-12-18T17:07:32.969+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 5315485115 (STANDARD)
+2026-12-18T17:07:32.971+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap kapatıldı: 5315485115
+2026-12-18T17:07:32.977+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 5448536414 (STANDARD)
+2026-12-18T17:07:32.979+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 2539825177 (STANDARD)
+2026-12-18T17:07:32.983+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 1774314223 (STANDARD)
+2026-12-18T17:07:32.989+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 5553521822 (STANDARD)
+2026-12-18T17:07:33.011+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 1183711873 (STANDARD)
+2026-12-18T17:07:33.013+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 2937395584 (STANDARD)
+2026-12-18T17:07:33.024+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 7397123055 (STANDARD)
+2026-12-18T17:07:33.025+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 7388860908 (STANDARD)
+2026-12-18T17:07:33.027+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 7397123055
+2026-12-18T17:07:33.038+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 9421361998 (STANDARD)
+2026-12-18T17:07:33.040+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap kapatıldı: 9421361998
+2026-12-18T17:07:33.048+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 5174395126 (STANDARD)
+2026-12-18T17:07:33.052+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=5174395126, tip=WITHDRAWAL, tutar=0.01
+2026-12-18T17:07:33.052+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para çekildi: hesap=5174395126, tutar=0.01
+2026-12-18T17:07:33.058+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 1303714022 (STANDARD)
+2026-12-18T17:07:33.059+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 5554484507 (STANDARD)
+2026-12-18T17:07:33.062+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=1303714022, tip=TRANSFER, tutar=100.0
+2026-12-18T17:07:33.063+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=5554484507, tip=TRANSFER, tutar=100.0
+2026-12-18T17:07:33.063+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Transfer tamamlandı: 1303714022 -> 5554484507, tutar=100.0
+2026-12-18T17:07:33.072+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 2002913486 (STANDARD)
+2026-12-18T17:07:33.074+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap kapatıldı: 2002913486
+2026-12-18T17:07:33.081+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 8974284911 (STANDARD)
+2026-12-18T17:07:33.082+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 7733606947 (STANDARD)
+2026-12-18T17:07:33.086+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=8974284911, tip=TRANSFER, tutar=25.0
+2026-12-18T17:07:33.086+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=7733606947, tip=TRANSFER, tutar=25.0
+2026-12-18T17:07:33.087+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Transfer tamamlandı: 8974284911 -> 7733606947, tutar=25.0
+2026-12-18T17:07:33.093+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 1805125479 (STANDARD)
+2026-12-18T17:07:33.095+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=1805125479, tip=DEPOSIT, tutar=50.0
+2026-12-18T17:07:33.095+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yatırıldı: hesap=1805125479, tutar=50.0
+2026-12-18T17:07:33.100+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 2344530917 (STANDARD)
+2026-12-18T17:07:33.108+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 2493872709 (STANDARD)
+2026-12-18T17:07:33.110+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 2493872709
+2026-12-18T17:07:33.115+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 6744338798 (STANDARD)
+2026-12-18T17:07:33.122+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 7414145308 (PREMIUM)
+2026-12-18T17:07:33.127+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 9755778703 (PREMIUM)
+2026-12-18T17:07:33.129+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=9755778703, tip=DEPOSIT, tutar=50000.0
+2026-12-18T17:07:33.129+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yatırıldı: hesap=9755778703, tutar=50000.0
+2026-12-18T17:07:33.134+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 6536733823 (STANDARD)
+2026-12-18T17:07:33.141+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 8421051720 (STANDARD)
+2026-12-18T17:07:33.143+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap kapatıldı: 8421051720
+[INFO] Tests run: 33, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.471 s -- in tr.edu.sakarya.bil002.blackbox.AccountServiceBlackBoxTest
 [INFO] Running tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest
-2026-12-13T11:30:41.792+03:00  INFO 9328 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest]: AccountControllerIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-13T11:30:41.827+03:00  INFO 9328 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest
+2026-12-18T17:07:33.169+03:00  INFO 19168 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest]: AccountControllerIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-18T17:07:33.206+03:00  INFO 19168 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -155,226 +144,338 @@ n appended
 
  :: Spring Boot ::                (v3.3.4)
 
-2026-12-13T11:30:41.875+03:00  INFO 9328 --- [bankaccount-api] [           main] e.s.b.i.AccountControllerIntegrationTest : Starting AccountControllerIntegrationTest using Java 17.0.21.1 with PID 9328 (started by ahmet in C:\projeler\bil002\bankaccount)
-2026-12-13T11:30:41.875+03:00  INFO 9328 --- [bankaccount-api] [           main] e.s.b.i.AccountControllerIntegrationTest : No active profile set, falling back to 1 default profile: "default"
-2026-12-13T11:30:42.199+03:00  INFO 9328 --- [bankaccount-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-12-13T11:30:42.236+03:00  INFO 9328 --- [bankaccount-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 36 ms. Found 2 JPA repository interfaces.
-2026-12-13T11:30:42.442+03:00  INFO 9328 --- [bankaccount-api] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-12-13T11:30:42.458+03:00  INFO 9328 --- [bankaccount-api] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
-2026-12-13T11:30:42.497+03:00  INFO 9328 --- [bankaccount-api] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-12-13T11:30:42.511+03:00  INFO 9328 --- [bankaccount-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
-2026-12-13T11:30:42.513+03:00  INFO 9328 --- [bankaccount-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:bankdb user=SA
-2026-12-13T11:30:42.514+03:00  INFO 9328 --- [bankaccount-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
-2026-12-13T11:30:42.822+03:00  INFO 9328 --- [bankaccount-api] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-12-13T11:30:42.842+03:00  INFO 9328 --- [bankaccount-api] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-12-13T11:30:43.248+03:00  INFO 9328 --- [bankaccount-api] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:bankdb'
-2026-12-13T11:30:43.387+03:00  INFO 9328 --- [bankaccount-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-13T11:30:43.388+03:00  INFO 9328 --- [bankaccount-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-13T11:30:43.410+03:00  INFO 9328 --- [bankaccount-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-13T11:30:43.432+03:00  INFO 9328 --- [bankaccount-api] [           main] e.s.b.i.AccountControllerIntegrationTest : Started AccountControllerIntegrationTest in 1.6 seconds (process running for 18.192)
-2026-12-13T11:30:43.450+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 6831384721 (STANDARD)
-2026-12-13T11:30:43.454+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 9284098878 (STANDARD)
-2026-12-13T11:30:43.815+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=6831384721, tip=TRANSFER, tutar=25.0
-2026-12-13T11:30:43.817+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=9284098878, tip=TRANSFER, tutar=25.0
-2026-12-13T11:30:43.817+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Transfer tamamland�: 6831384721 -> 9284098878, tutar=25.0
-2026-12-13T11:30:44.011+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : �stek reddedildi [404] /api/accounts/0000000000/deposit -> Hesap bulunamad�: 0000000000
-2026-12-13T11:30:44.046+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : �stek reddedildi [404] /api/accounts/0000000000/withdraw -> Hesap bulunamad�: 0000000000
-2026-12-13T11:30:44.056+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : �stek reddedildi [404] /api/accounts/0000000000/freeze -> Hesap bulunamad�: 0000000000
-2026-12-13T11:30:44.066+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : �stek reddedildi [404] /api/accounts/0000000000/unfreeze -> Hesap bulunamad�: 0000000000
-2026-12-13T11:30:44.078+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : �stek reddedildi [404] /api/accounts/0000000000/close -> Hesap bulunamad�: 0000000000
-2026-12-13T11:30:44.087+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : �stek reddedildi [404] /api/accounts/0000000000/interest -> Hesap bulunamad�: 0000000000
-2026-12-13T11:30:44.096+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 5159791232 (STANDARD)
-2026-12-13T11:30:44.106+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : �stek reddedildi [400] /api/accounts/5159791232/deposit -> amount: Tutar (amount) zorunludur
-2026-12-13T11:30:44.117+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : �stek reddedildi [404] /api/accounts/0000000000/transactions -> Hesap bulunamad�: 0000000000
-2026-12-13T11:30:44.127+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : �stek reddedildi [404] /api/transactions/0000000000 -> Hesap bulunamad�: 0000000000
-2026-12-13T11:30:44.133+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 7769381185 (STANDARD)
-2026-12-13T11:30:44.137+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=7769381185, tip=DEPOSIT, tutar=1.0
-2026-12-13T11:30:44.137+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yat�r�ld�: hesap=7769381185, tutar=1.0
-2026-12-13T11:30:44.182+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 9807278876 (STANDARD)
-2026-12-13T11:30:44.192+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=9807278876, tip=WITHDRAWAL, tutar=1.0
-2026-12-13T11:30:44.192+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para �ekildi: hesap=9807278876, tutar=1.0
-2026-12-13T11:30:44.210+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 3788155724 (STANDARD)
-2026-12-13T11:30:44.223+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : �stek reddedildi [400] /api/accounts -> Hesap sahibi ad� bo� olamaz
-2026-12-13T11:30:44.230+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 6145201099 (STANDARD)
-2026-12-13T11:30:44.233+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 6145201099
-2026-12-13T11:30:44.241+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 5876575963 (STANDARD)
-2026-12-13T11:30:44.245+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 5876575963
-2026-12-13T11:30:44.249+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap aktifle�tirildi: 5876575963
-2026-12-13T11:30:44.255+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 2586684137 (STANDARD)
-2026-12-13T11:30:44.260+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : �stek reddedildi [422] /api/accounts/2586684137/deposit -> Tek seferlik para yat�rma limiti a��ld�: 10000.0 TL
-2026-12-13T11:30:44.265+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 9470121787 (STANDARD)
-2026-12-13T11:30:44.270+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=9470121787, tip=DEPOSIT, tutar=0.01
-2026-12-13T11:30:44.270+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yat�r�ld�: hesap=9470121787, tutar=0.01
-2026-12-13T11:30:44.278+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 6457569188 (STANDARD)
-2026-12-13T11:30:44.281+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 6457569188
-2026-12-13T11:30:44.287+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : �stek reddedildi [409] /api/accounts/6457569188/deposit -> Hesap aktif de�il: 6457569188 (FROZEN)
-2026-12-13T11:30:44.294+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 4490615281 (STANDARD)
-2026-12-13T11:30:44.325+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : �stek reddedildi [400] /api/accounts -> �stek g�vdesi okunamad� veya ge�ersiz JSON
-2026-12-13T11:30:44.333+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 2464077687 (STANDARD)
-2026-12-13T11:30:44.339+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : �stek reddedildi [422] /api/accounts/2464077687/withdraw -> Yetersiz bakiye
-2026-12-13T11:30:44.344+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 6436092363 (STANDARD)
-2026-12-13T11:30:44.348+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap kapat�ld�: 6436092363
-2026-12-13T11:30:44.367+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 7320642369 (STANDARD)
-2026-12-13T11:30:44.373+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : �stek reddedildi [404] /api/transactions/transfer -> Hesap bulunamad�: 0000000000
-2026-12-13T11:30:44.378+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 4868672641 (STANDARD)
-2026-12-13T11:30:44.382+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : �stek reddedildi [400] /api/accounts/4868672641/withdraw -> �ekilecek tutar s�f�rdan b�y�k olmal�d�r
-2026-12-13T11:30:44.389+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : �stek reddedildi [400] /api/transactions/transfer -> toAccount: Al�c� hesap numaras� (toAccount) zorunludur, fromAccount: G�nderen hesap numaras� (fromAccount) zorunludur, amount: Tutar (amount) zorunludur
-2026-12-13T11:30:44.394+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 7748364801 (STANDARD)
-2026-12-13T11:30:44.398+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : �stek reddedildi [409] /api/accounts/7748364801/unfreeze -> Sadece dondurulmu� hesaplar aktifle�tirilebilir
-2026-12-13T11:30:44.405+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 4558660870 (STANDARD)
-2026-12-13T11:30:44.408+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 4558660870
-2026-12-13T11:30:44.412+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : �stek reddedildi [409] /api/accounts/4558660870/interest -> Hesap aktif de�il: 4558660870 (FROZEN)
-2026-12-13T11:30:44.418+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 4399303985 (STANDARD)
-2026-12-13T11:30:44.423+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=4399303985, tip=INTEREST, tutar=30.0
-2026-12-13T11:30:44.423+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Faiz uyguland�: hesap=4399303985, faiz=30.0
-[INFO] Tests run: 29, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.642 s -- in tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest
+2026-12-18T17:07:33.230+03:00  INFO 19168 --- [bankaccount-api] [           main] e.s.b.i.AccountControllerIntegrationTest : Starting AccountControllerIntegrationTest using Java 17.0.21.1 with PID 19168 (started by ahmet in C:\projeler\bil002\private\final-check-18\bank-170505)
+2026-12-18T17:07:33.230+03:00  INFO 19168 --- [bankaccount-api] [           main] e.s.b.i.AccountControllerIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-18T17:07:33.355+03:00  INFO 19168 --- [bankaccount-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-18T17:07:33.364+03:00  INFO 19168 --- [bankaccount-api] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 9 ms. Found 2 JPA repository interfaces.
+2026-12-18T17:07:33.429+03:00  INFO 19168 --- [bankaccount-api] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-18T17:07:33.431+03:00  INFO 19168 --- [bankaccount-api] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-18T17:07:33.447+03:00  INFO 19168 --- [bankaccount-api] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-18T17:07:33.448+03:00  INFO 19168 --- [bankaccount-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-18T17:07:33.451+03:00  INFO 19168 --- [bankaccount-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:bankdb user=SA
+2026-12-18T17:07:33.451+03:00  INFO 19168 --- [bankaccount-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-18T17:07:33.510+03:00  INFO 19168 --- [bankaccount-api] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-18T17:07:33.516+03:00  INFO 19168 --- [bankaccount-api] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-18T17:07:33.626+03:00  INFO 19168 --- [bankaccount-api] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:bankdb'
+2026-12-18T17:07:33.688+03:00  INFO 19168 --- [bankaccount-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-18T17:07:33.688+03:00  INFO 19168 --- [bankaccount-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-18T17:07:33.691+03:00  INFO 19168 --- [bankaccount-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-18T17:07:33.696+03:00  INFO 19168 --- [bankaccount-api] [           main] e.s.b.i.AccountControllerIntegrationTest : Started AccountControllerIntegrationTest in 0.486 seconds (process running for 9.454)
+2026-12-18T17:07:33.703+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 9999294366 (STANDARD)
+2026-12-18T17:07:33.704+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 1314113968 (STANDARD)
+2026-12-18T17:07:33.852+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=9999294366, tip=TRANSFER, tutar=25.0
+2026-12-18T17:07:33.853+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=1314113968, tip=TRANSFER, tutar=25.0
+2026-12-18T17:07:33.853+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Transfer tamamlandı: 9999294366 -> 1314113968, tutar=25.0
+2026-12-18T17:07:33.930+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : İstek reddedildi [404] /api/accounts/0000000000/deposit -> Hesap bulunamadı: 0000000000
+2026-12-18T17:07:33.949+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : İstek reddedildi [404] /api/accounts/0000000000/withdraw -> Hesap bulunamadı: 0000000000
+2026-12-18T17:07:33.954+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : İstek reddedildi [404] /api/accounts/0000000000/freeze -> Hesap bulunamadı: 0000000000
+2026-12-18T17:07:33.958+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : İstek reddedildi [404] /api/accounts/0000000000/unfreeze -> Hesap bulunamadı: 0000000000
+2026-12-18T17:07:33.962+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : İstek reddedildi [404] /api/accounts/0000000000/close -> Hesap bulunamadı: 0000000000
+2026-12-18T17:07:33.969+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : İstek reddedildi [404] /api/accounts/0000000000/interest -> Hesap bulunamadı: 0000000000
+2026-12-18T17:07:33.974+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 9191606644 (STANDARD)
+2026-12-18T17:07:33.979+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : İstek reddedildi [400] /api/accounts/9191606644/deposit -> amount: Tutar (amount) zorunludur
+2026-12-18T17:07:33.985+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : İstek reddedildi [404] /api/accounts/0000000000/transactions -> Hesap bulunamadı: 0000000000
+2026-12-18T17:07:33.990+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : İstek reddedildi [404] /api/transactions/0000000000 -> Hesap bulunamadı: 0000000000
+2026-12-18T17:07:33.993+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 8597329255 (STANDARD)
+2026-12-18T17:07:33.996+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=8597329255, tip=DEPOSIT, tutar=1.0
+2026-12-18T17:07:33.996+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yatırıldı: hesap=8597329255, tutar=1.0
+2026-12-18T17:07:34.015+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 4268422525 (STANDARD)
+2026-12-18T17:07:34.020+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=4268422525, tip=WITHDRAWAL, tutar=1.0
+2026-12-18T17:07:34.020+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para çekildi: hesap=4268422525, tutar=1.0
+2026-12-18T17:07:34.027+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 7606635332 (STANDARD)
+2026-12-18T17:07:34.033+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : İstek reddedildi [400] /api/accounts -> Hesap sahibi adı boş olamaz
+2026-12-18T17:07:34.036+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 2784997792 (STANDARD)
+2026-12-18T17:07:34.039+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 2784997792
+2026-12-18T17:07:34.043+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 7908790578 (STANDARD)
+2026-12-18T17:07:34.044+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 7908790578
+2026-12-18T17:07:34.046+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap aktifleştirildi: 7908790578
+2026-12-18T17:07:34.050+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 8292066826 (STANDARD)
+2026-12-18T17:07:34.053+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : İstek reddedildi [422] /api/accounts/8292066826/deposit -> Tek seferlik para yatırma limiti aşıldı: 10000.0 TL
+2026-12-18T17:07:34.055+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 4929379304 (STANDARD)
+2026-12-18T17:07:34.058+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=4929379304, tip=DEPOSIT, tutar=0.01
+2026-12-18T17:07:34.058+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yatırıldı: hesap=4929379304, tutar=0.01
+2026-12-18T17:07:34.061+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 8420273642 (STANDARD)
+2026-12-18T17:07:34.063+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 8420273642
+2026-12-18T17:07:34.066+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : İstek reddedildi [409] /api/accounts/8420273642/deposit -> Hesap aktif değil: 8420273642 (FROZEN)
+2026-12-18T17:07:34.069+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : İstek reddedildi [400] /api/accounts -> İstek gövdesi okunamadı veya geçersiz JSON
+2026-12-18T17:07:34.071+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 4676703032 (STANDARD)
+2026-12-18T17:07:34.074+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : İstek reddedildi [422] /api/accounts/4676703032/withdraw -> Yetersiz bakiye
+2026-12-18T17:07:34.076+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 5176277446 (STANDARD)
+2026-12-18T17:07:34.079+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap kapatıldı: 5176277446
+2026-12-18T17:07:34.083+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 3838592757 (STANDARD)
+2026-12-18T17:07:34.086+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : İstek reddedildi [404] /api/transactions/transfer -> Hesap bulunamadı: 0000000000
+2026-12-18T17:07:34.089+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 1124923769 (STANDARD)
+2026-12-18T17:07:34.091+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : İstek reddedildi [400] /api/accounts/1124923769/withdraw -> Çekilecek tutar sıfırdan büyük olmalıdır
+2026-12-18T17:07:34.095+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : İstek reddedildi [400] /api/transactions/transfer -> amount: Tutar (amount) zorunludur, fromAccount: Gönderen hesap numarası (fromAccount) zorunludur, toAccount: Alıcı hesap numarası (toAccount) zorunludur
+2026-12-18T17:07:34.098+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 2577853567 (STANDARD)
+2026-12-18T17:07:34.101+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : İstek reddedildi [409] /api/accounts/2577853567/unfreeze -> Sadece dondurulmuş hesaplar aktifleştirilebilir
+2026-12-18T17:07:34.104+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 2261410249 (STANDARD)
+2026-12-18T17:07:34.106+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 2261410249
+2026-12-18T17:07:34.109+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : İstek reddedildi [409] /api/accounts/2261410249/interest -> Hesap aktif değil: 2261410249 (FROZEN)
+2026-12-18T17:07:34.113+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 9317234413 (STANDARD)
+2026-12-18T17:07:34.116+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=9317234413, tip=INTEREST, tutar=30.0
+2026-12-18T17:07:34.116+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Faiz uygulandı: hesap=9317234413, faiz=30.0
+2026-12-18T17:07:34.120+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 8143239081 (STANDARD)
+2026-12-18T17:07:34.139+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : İstek reddedildi [406] /api/accounts -> No acceptable representation
+2026-12-18T17:07:34.139+03:00  WARN 19168 --- [bankaccount-api] [           main] .m.m.a.ExceptionHandlerExceptionResolver : Failure in @ExceptionHandler tr.edu.sakarya.bil002.exception.GlobalExceptionHandler#handleOther(Exception, HttpServletRequest)
+
+org.springframework.web.HttpMediaTypeNotAcceptableException: No acceptable representation
+	at org.springframework.web.servlet.mvc.method.annotation.AbstractMessageConverterMethodProcessor.writeWithMessageConverters(AbstractMessageConverterMethodProcessor.java:256) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.mvc.method.annotation.HttpEntityMethodProcessor.handleReturnValue(HttpEntityMethodProcessor.java:245) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.method.support.HandlerMethodReturnValueHandlerComposite.handleReturnValue(HandlerMethodReturnValueHandlerComposite.java:78) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:136) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver.doResolveHandlerMethodException(ExceptionHandlerExceptionResolver.java:432) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.handler.AbstractHandlerMethodExceptionResolver.doResolveException(AbstractHandlerMethodExceptionResolver.java:74) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.handler.AbstractHandlerExceptionResolver.resolveException(AbstractHandlerExceptionResolver.java:175) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.handler.HandlerExceptionResolverComposite.resolveException(HandlerExceptionResolverComposite.java:80) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.DispatcherServlet.processHandlerException(DispatcherServlet.java:1358) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.test.web.servlet.TestDispatcherServlet.processHandlerException(TestDispatcherServlet.java:146) ~[spring-test-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.DispatcherServlet.processDispatchResult(DispatcherServlet.java:1161) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1106) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564) ~[tomcat-embed-core-10.1.30.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.1.13.jar:6.1.13]
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72) ~[spring-test-6.1.13.jar:6.1.13]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.30.jar:6.0]
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:165) ~[spring-test-6.1.13.jar:6.1.13]
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132) ~[spring-test-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151) ~[spring-test-6.1.13.jar:6.1.13]
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132) ~[spring-test-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151) ~[spring-test-6.1.13.jar:6.1.13]
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132) ~[spring-test-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.13.jar:6.1.13]
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151) ~[spring-test-6.1.13.jar:6.1.13]
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132) ~[spring-test-6.1.13.jar:6.1.13]
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:201) ~[spring-test-6.1.13.jar:6.1.13]
+	at tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest.listAndGetAccounts_checkJsonAndUnsupportedFormat(AccountControllerIntegrationTest.java:52) ~[test-classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569) ~[na:na]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728) ~[junit-platform-commons-1.10.3.jar:1.10.3]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69) ~[junit-jupiter-engine-5.10.3.jar:5.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54) ~[junit-platform-engine-1.10.3.jar:1.10.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198) ~[junit-platform-launcher-1.10.3.jar:1.10.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169) ~[junit-platform-launcher-1.10.3.jar:1.10.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93) ~[junit-platform-launcher-1.10.3.jar:1.10.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58) ~[junit-platform-launcher-1.10.3.jar:1.10.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141) ~[junit-platform-launcher-1.10.3.jar:1.10.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57) ~[junit-platform-launcher-1.10.3.jar:1.10.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103) ~[junit-platform-launcher-1.10.3.jar:1.10.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85) ~[junit-platform-launcher-1.10.3.jar:1.10.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47) ~[junit-platform-launcher-1.10.3.jar:1.10.3]
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56) ~[surefire-junit-platform-3.2.5.jar:3.2.5]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184) ~[surefire-junit-platform-3.2.5.jar:3.2.5]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148) ~[surefire-junit-platform-3.2.5.jar:3.2.5]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122) ~[surefire-junit-platform-3.2.5.jar:3.2.5]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385) ~[surefire-booter-3.2.5.jar:3.2.5]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162) ~[surefire-booter-3.2.5.jar:3.2.5]
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507) ~[surefire-booter-3.2.5.jar:3.2.5]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495) ~[surefire-booter-3.2.5.jar:3.2.5]
+
+2026-12-18T17:07:34.144+03:00  WARN 19168 --- [bankaccount-api] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.HttpMediaTypeNotAcceptableException: No acceptable representation]
+[INFO] Tests run: 29, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.982 s -- in tr.edu.sakarya.bil002.integration.AccountControllerIntegrationTest
 [INFO] Running tr.edu.sakarya.bil002.integration.AccountSummaryTddTest
-2026-12-13T11:30:44.441+03:00  INFO 9328 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.integration.AccountSummaryTddTest]: AccountSummaryTddTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-13T11:30:44.444+03:00  INFO 9328 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.integration.AccountSummaryTddTest
-2026-12-13T11:30:44.451+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 4013950577 (STANDARD)
-2026-12-13T11:30:44.470+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 8455317180 (STANDARD)
-2026-12-13T11:30:44.482+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 5338835331 (STANDARD)
-2026-12-13T11:30:44.484+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 4682038940 (STANDARD)
-2026-12-13T11:30:44.488+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=5338835331, tip=DEPOSIT, tutar=125.0
-2026-12-13T11:30:44.488+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yat�r�ld�: hesap=5338835331, tutar=125.0
-2026-12-13T11:30:44.493+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=5338835331, tip=WITHDRAWAL, tutar=20.0
-2026-12-13T11:30:44.493+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para �ekildi: hesap=5338835331, tutar=20.0
-2026-12-13T11:30:44.497+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=5338835331, tip=TRANSFER, tutar=50.0
-2026-12-13T11:30:44.498+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=4682038940, tip=TRANSFER, tutar=50.0
-2026-12-13T11:30:44.498+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Transfer tamamland�: 5338835331 -> 4682038940, tutar=50.0
-2026-12-13T11:30:44.512+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : �stek reddedildi [404] /api/accounts/0000000000/summary -> Hesap bulunamad�: 0000000000
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.075 s -- in tr.edu.sakarya.bil002.integration.AccountSummaryTddTest
+2026-12-18T17:07:34.152+03:00  INFO 19168 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.integration.AccountSummaryTddTest]: AccountSummaryTddTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-18T17:07:34.154+03:00  INFO 19168 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.integration.AccountSummaryTddTest
+2026-12-18T17:07:34.159+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 1196351957 (STANDARD)
+2026-12-18T17:07:34.169+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 9550302472 (STANDARD)
+2026-12-18T17:07:34.178+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 2614140090 (STANDARD)
+2026-12-18T17:07:34.179+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 9333301075 (STANDARD)
+2026-12-18T17:07:34.181+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=2614140090, tip=DEPOSIT, tutar=125.0
+2026-12-18T17:07:34.181+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yatırıldı: hesap=2614140090, tutar=125.0
+2026-12-18T17:07:34.184+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=2614140090, tip=WITHDRAWAL, tutar=20.0
+2026-12-18T17:07:34.184+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para çekildi: hesap=2614140090, tutar=20.0
+2026-12-18T17:07:34.186+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=2614140090, tip=TRANSFER, tutar=50.0
+2026-12-18T17:07:34.187+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=9333301075, tip=TRANSFER, tutar=50.0
+2026-12-18T17:07:34.187+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Transfer tamamlandı: 2614140090 -> 9333301075, tutar=50.0
+2026-12-18T17:07:34.196+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.b.e.GlobalExceptionHandler         : İstek reddedildi [404] /api/accounts/0000000000/summary -> Hesap bulunamadı: 0000000000
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in tr.edu.sakarya.bil002.integration.AccountSummaryTddTest
 [INFO] Running tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest
-2026-12-13T11:30:44.517+03:00  INFO 9328 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest]: AccountServiceWhiteBoxTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-13T11:30:44.526+03:00  INFO 9328 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest
-2026-12-13T11:30:44.532+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 8344500302 (STANDARD)
-2026-12-13T11:30:44.539+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=8344500302, tip=WITHDRAWAL, tutar=5000.0
-2026-12-13T11:30:44.539+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para �ekildi: hesap=8344500302, tutar=5000.0
-2026-12-13T11:30:44.554+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 3689750471 (STANDARD)
-2026-12-13T11:30:44.575+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 1676985391 (STANDARD)
-2026-12-13T11:30:44.578+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 1676985391
-2026-12-13T11:30:44.585+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap kapat�ld�: 1676985391
-2026-12-13T11:30:44.594+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 1388809021 (STANDARD)
-2026-12-13T11:30:44.610+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 1060567879 (PREMIUM)
-2026-12-13T11:30:44.618+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=1060567879, tip=WITHDRAWAL, tutar=19999.0
-2026-12-13T11:30:44.618+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para �ekildi: hesap=1060567879, tutar=19999.0
-2026-12-13T11:30:44.640+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 9510523134 (STANDARD)
-2026-12-13T11:30:44.688+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 9386603552 (STANDARD)
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.190 s -- in tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest
+2026-12-18T17:07:34.199+03:00  INFO 19168 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest]: AccountServiceWhiteBoxTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-18T17:07:34.203+03:00  INFO 19168 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest
+2026-12-18T17:07:34.206+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 8198887626 (STANDARD)
+2026-12-18T17:07:34.211+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=8198887626, tip=WITHDRAWAL, tutar=5000.0
+2026-12-18T17:07:34.211+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para çekildi: hesap=8198887626, tutar=5000.0
+2026-12-18T17:07:34.218+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 1086046500 (STANDARD)
+2026-12-18T17:07:34.225+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 7000044556 (STANDARD)
+2026-12-18T17:07:34.226+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 7000044556
+2026-12-18T17:07:34.230+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap kapatıldı: 7000044556
+2026-12-18T17:07:34.235+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 2594282543 (STANDARD)
+2026-12-18T17:07:34.240+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 5707559056 (PREMIUM)
+2026-12-18T17:07:34.244+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=5707559056, tip=WITHDRAWAL, tutar=19999.0
+2026-12-18T17:07:34.244+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para çekildi: hesap=5707559056, tutar=19999.0
+2026-12-18T17:07:34.252+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 5498389397 (STANDARD)
+2026-12-18T17:07:34.265+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 2827682311 (STANDARD)
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.074 s -- in tr.edu.sakarya.bil002.whitebox.AccountServiceWhiteBoxTest
 [INFO] Running tr.edu.sakarya.bil002.bdd.CucumberRunnerTest
 [INFO] Running io.cucumber.junit.platform.engine.CucumberTestEngine
-2026-12-13T11:30:45.337+03:00  INFO 9328 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-13T11:30:45.349+03:00  INFO 9328 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
+2026-12-18T17:07:34.619+03:00  INFO 19168 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-18T17:07:34.623+03:00  INFO 19168 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
 
 Scenario: Sifir bakiyenin faizi sifirdir # src/test/resources/features/faiz.feature:14
-2026-12-13T11:30:45.458+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 2175756177 (STANDARD)
+2026-12-18T17:07:34.665+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 1320706521 (STANDARD)
   Given a STANDARD account has 0 TL      # tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)
-2026-12-13T11:30:45.469+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=2175756177, tip=INTEREST, tutar=0.0
-2026-12-13T11:30:45.469+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Faiz uyguland�: hesap=2175756177, faiz=0.0
+2026-12-18T17:07:34.670+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=1320706521, tip=INTEREST, tutar=0.0
+2026-12-18T17:07:34.670+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Faiz uygulandı: hesap=1320706521, faiz=0.0
   When monthly interest is applied       # tr.edu.sakarya.bil002.bdd.BankSteps.interest()
   Then the operation succeeds            # tr.edu.sakarya.bil002.bdd.BankSteps.success()
   And the first account balance is 0 TL  # tr.edu.sakarya.bil002.bdd.BankSteps.firstBalance(double)
-2026-12-13T11:30:45.490+03:00  INFO 9328 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-13T11:30:45.491+03:00  INFO 9328 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
+2026-12-18T17:07:34.679+03:00  INFO 19168 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-18T17:07:34.679+03:00  INFO 19168 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
 
 Scenario: Dondurma bakiyeyi korur         # src/test/resources/features/hesap_durumu.feature:3
-2026-12-13T11:30:45.516+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 1160725466 (STANDARD)
+2026-12-18T17:07:34.687+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 8657311571 (STANDARD)
   Given a STANDARD account has 100 TL     # tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)
-2026-12-13T11:30:45.530+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 1160725466
+2026-12-18T17:07:34.688+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 8657311571
   When the customer freezes the account   # tr.edu.sakarya.bil002.bdd.BankSteps.freeze()
   Then the operation succeeds             # tr.edu.sakarya.bil002.bdd.BankSteps.success()
   And the first account state is FROZEN   # tr.edu.sakarya.bil002.bdd.BankSteps.state(java.lang.String)
   And the first account balance is 100 TL # tr.edu.sakarya.bil002.bdd.BankSteps.firstBalance(double)
-2026-12-13T11:30:45.543+03:00  INFO 9328 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-13T11:30:45.545+03:00  INFO 9328 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
+2026-12-18T17:07:34.694+03:00  INFO 19168 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-18T17:07:34.695+03:00  INFO 19168 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
 
 Scenario: Aktif hesapta dondurma kaldirma reddedilir  # src/test/resources/features/hesap_durumu.feature:10
-2026-12-13T11:30:45.555+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 1354960051 (STANDARD)
+2026-12-18T17:07:34.701+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 4122684078 (STANDARD)
   Given a STANDARD account has 0 TL                   # tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)
   When the customer unfreezes the account             # tr.edu.sakarya.bil002.bdd.BankSteps.unfreeze()
   Then the operation is rejected due to account state # tr.edu.sakarya.bil002.bdd.BankSteps.conflict()
-2026-12-13T11:30:45.575+03:00  INFO 9328 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-13T11:30:45.576+03:00  INFO 9328 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
+2026-12-18T17:07:34.706+03:00  INFO 19168 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-18T17:07:34.707+03:00  INFO 19168 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
 
-Scenario: Geçerli miktarda para yatırma            # src/test/resources/features/ornek_senaryo.feature:7
-2026-12-13T11:30:45.612+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 2367795926 (STANDARD)
+Scenario: GeÃ§erli miktarda para yatÄ±rma            # src/test/resources/features/ornek_senaryo.feature:7
+2026-12-18T17:07:34.714+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 9783539442 (STANDARD)
   Given aktif bir hesap mevcut ve bakiyesi 1000 TL # tr.edu.sakarya.bil002.bdd.ParaYatirmaAdimlari.aktifBirHesapMevcut(int)
-2026-12-13T11:30:45.618+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=2367795926, tip=DEPOSIT, tutar=500.0
-2026-12-13T11:30:45.618+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yat�r�ld�: hesap=2367795926, tutar=500.0
-  When hesaba 500 TL yatırılır                     # tr.edu.sakarya.bil002.bdd.ParaYatirmaAdimlari.hesabaParaYatirilir(int)
-  Then bakiye 1500 TL olmalı                       # tr.edu.sakarya.bil002.bdd.ParaYatirmaAdimlari.bakiyeOlmali(int)
-  And işlem geçmişinde DEPOSIT kaydı bulunmalı     # tr.edu.sakarya.bil002.bdd.ParaYatirmaAdimlari.islemGecmisindeKayitBulunmali(java.lang.String)
-2026-12-13T11:30:45.639+03:00  INFO 9328 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-13T11:30:45.640+03:00  INFO 9328 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
+2026-12-18T17:07:34.716+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=9783539442, tip=DEPOSIT, tutar=500.0
+2026-12-18T17:07:34.716+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yatırıldı: hesap=9783539442, tutar=500.0
+  When hesaba 500 TL yatÄ±rÄ±lÄ±r                     # tr.edu.sakarya.bil002.bdd.ParaYatirmaAdimlari.hesabaParaYatirilir(int)
+  Then bakiye 1500 TL olmalÄ±                       # tr.edu.sakarya.bil002.bdd.ParaYatirmaAdimlari.bakiyeOlmali(int)
+  And iÅŸlem geÃ§miÅŸinde DEPOSIT kaydÄ± bulunmalÄ±     # tr.edu.sakarya.bil002.bdd.ParaYatirmaAdimlari.islemGecmisindeKayitBulunmali(java.lang.String)
+2026-12-18T17:07:34.724+03:00  INFO 19168 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-18T17:07:34.724+03:00  INFO 19168 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
 
-Scenario: Dondurulmuş hesaba para yatırma girişimi # src/test/resources/features/ornek_senaryo.feature:13
-2026-12-13T11:30:45.655+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 7015335696 (STANDARD)
-2026-12-13T11:30:45.659+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 7015335696
-  Given dondurulmuş bir hesap mevcut               # tr.edu.sakarya.bil002.bdd.ParaYatirmaAdimlari.dondurulmusBirHesapMevcut()
-  When hesaba 100 TL yatırılmaya çalışılır         # tr.edu.sakarya.bil002.bdd.ParaYatirmaAdimlari.hesabaParaYatirilmayaCalisilir(int)
-  Then işlem reddedilmeli                          # tr.edu.sakarya.bil002.bdd.ParaYatirmaAdimlari.islemReddedilmeli()
-  And bakiye değişmemeli                           # tr.edu.sakarya.bil002.bdd.ParaYatirmaAdimlari.bakiyeDegismemeli()
-2026-12-13T11:30:45.686+03:00  INFO 9328 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-13T11:30:45.687+03:00  INFO 9328 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
+Scenario: DondurulmuÅŸ hesaba para yatÄ±rma giriÅŸimi # src/test/resources/features/ornek_senaryo.feature:13
+2026-12-18T17:07:34.729+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 8186199669 (STANDARD)
+2026-12-18T17:07:34.730+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap donduruldu: 8186199669
+  Given dondurulmuÅŸ bir hesap mevcut               # tr.edu.sakarya.bil002.bdd.ParaYatirmaAdimlari.dondurulmusBirHesapMevcut()
+  When hesaba 100 TL yatÄ±rÄ±lmaya Ã§alÄ±ÅŸÄ±lÄ±r         # tr.edu.sakarya.bil002.bdd.ParaYatirmaAdimlari.hesabaParaYatirilmayaCalisilir(int)
+  Then iÅŸlem reddedilmeli                          # tr.edu.sakarya.bil002.bdd.ParaYatirmaAdimlari.islemReddedilmeli()
+  And bakiye deÄŸiÅŸmemeli                           # tr.edu.sakarya.bil002.bdd.ParaYatirmaAdimlari.bakiyeDegismemeli()
+2026-12-18T17:07:34.738+03:00  INFO 19168 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-18T17:07:34.738+03:00  INFO 19168 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
 
 Scenario Outline: Gecerli cekim bakiyeden dusulur # src/test/resources/features/para_cekme.feature:10
-2026-12-13T11:30:45.697+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 6473503227 (STANDARD)
+2026-12-18T17:07:34.743+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 6577856517 (STANDARD)
   Given a STANDARD account has 100 TL             # tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)
-2026-12-13T11:30:45.704+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=6473503227, tip=WITHDRAWAL, tutar=0.01
-2026-12-13T11:30:45.705+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para �ekildi: hesap=6473503227, tutar=0.01
+2026-12-18T17:07:34.747+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=6577856517, tip=WITHDRAWAL, tutar=0.01
+2026-12-18T17:07:34.747+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para çekildi: hesap=6577856517, tutar=0.01
   When the customer withdraws 0.01 TL             # tr.edu.sakarya.bil002.bdd.BankSteps.withdraw(double)
   Then the operation succeeds                     # tr.edu.sakarya.bil002.bdd.BankSteps.success()
   And the first account balance is 99.99 TL       # tr.edu.sakarya.bil002.bdd.BankSteps.firstBalance(double)
-2026-12-13T11:30:45.722+03:00  INFO 9328 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-13T11:30:45.724+03:00  INFO 9328 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
+2026-12-18T17:07:34.751+03:00  INFO 19168 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-18T17:07:34.751+03:00  INFO 19168 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
 
 Scenario Outline: Gecerli cekim bakiyeden dusulur # src/test/resources/features/para_cekme.feature:11
-2026-12-13T11:30:45.732+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 4706411934 (STANDARD)
+2026-12-18T17:07:34.756+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 9898170708 (STANDARD)
   Given a STANDARD account has 100 TL             # tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)
-2026-12-13T11:30:45.736+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=4706411934, tip=WITHDRAWAL, tutar=99.99
-2026-12-13T11:30:45.737+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para �ekildi: hesap=4706411934, tutar=99.99
+2026-12-18T17:07:34.758+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=9898170708, tip=WITHDRAWAL, tutar=99.99
+2026-12-18T17:07:34.758+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para çekildi: hesap=9898170708, tutar=99.99
   When the customer withdraws 99.99 TL            # tr.edu.sakarya.bil002.bdd.BankSteps.withdraw(double)
   Then the operation succeeds                     # tr.edu.sakarya.bil002.bdd.BankSteps.success()
   And the first account balance is 0.01 TL        # tr.edu.sakarya.bil002.bdd.BankSteps.firstBalance(double)
-2026-12-13T11:30:45.751+03:00  INFO 9328 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-13T11:30:45.752+03:00  INFO 9328 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
+2026-12-18T17:07:34.765+03:00  INFO 19168 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-18T17:07:34.766+03:00  INFO 19168 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
 
 Scenario Outline: Gecerli tutarlar bakiyeye eklenir # src/test/resources/features/para_yatirma.feature:10
-2026-12-13T11:30:45.770+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 4316834467 (STANDARD)
+2026-12-18T17:07:34.772+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 5552522236 (STANDARD)
   Given a STANDARD account has 100 TL               # tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)
-2026-12-13T11:30:45.775+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=4316834467, tip=DEPOSIT, tutar=0.01
-2026-12-13T11:30:45.775+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yat�r�ld�: hesap=4316834467, tutar=0.01
+2026-12-18T17:07:34.774+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=5552522236, tip=DEPOSIT, tutar=0.01
+2026-12-18T17:07:34.775+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yatırıldı: hesap=5552522236, tutar=0.01
   When the customer deposits 0.01 TL                # tr.edu.sakarya.bil002.bdd.BankSteps.deposit(double)
   Then the operation succeeds                       # tr.edu.sakarya.bil002.bdd.BankSteps.success()
   And the first account balance is 100.01 TL        # tr.edu.sakarya.bil002.bdd.BankSteps.firstBalance(double)
-2026-12-13T11:30:45.785+03:00  INFO 9328 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-13T11:30:45.787+03:00  INFO 9328 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
+2026-12-18T17:07:34.778+03:00  INFO 19168 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-18T17:07:34.779+03:00  INFO 19168 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
 
 Scenario Outline: Gecerli tutarlar bakiyeye eklenir # src/test/resources/features/para_yatirma.feature:11
-2026-12-13T11:30:45.810+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 5115740822 (STANDARD)
+2026-12-18T17:07:34.783+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 2311515119 (STANDARD)
   Given a STANDARD account has 100 TL               # tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)
-2026-12-13T11:30:45.815+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=5115740822, tip=DEPOSIT, tutar=10000.0
-2026-12-13T11:30:45.816+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yat�r�ld�: hesap=5115740822, tutar=10000.0
+2026-12-18T17:07:34.785+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=2311515119, tip=DEPOSIT, tutar=10000.0
+2026-12-18T17:07:34.786+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Para yatırıldı: hesap=2311515119, tutar=10000.0
   When the customer deposits 10000 TL               # tr.edu.sakarya.bil002.bdd.BankSteps.deposit(double)
   Then the operation succeeds                       # tr.edu.sakarya.bil002.bdd.BankSteps.success()
   And the first account balance is 10100 TL         # tr.edu.sakarya.bil002.bdd.BankSteps.firstBalance(double)
-2026-12-13T11:30:45.827+03:00  INFO 9328 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-13T11:30:45.830+03:00  INFO 9328 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
+2026-12-18T17:07:34.793+03:00  INFO 19168 --- [bankaccount-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration]: CucumberSpringConfiguration does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-18T17:07:34.794+03:00  INFO 19168 --- [bankaccount-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration tr.edu.sakarya.bil002.BankAccountApplication for test class tr.edu.sakarya.bil002.bdd.CucumberSpringConfiguration
 
 Scenario: Farkli aktif hesaplarda toplam para korunur     # src/test/resources/features/transfer.feature:3
-2026-12-13T11:30:45.840+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 4927581478 (STANDARD)
+2026-12-18T17:07:34.797+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 3572058848 (STANDARD)
   Given a STANDARD account has 100 TL                     # tr.edu.sakarya.bil002.bdd.BankSteps.account(java.lang.String,double)
-2026-12-13T11:30:45.842+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap olu�turuldu: 6667453456 (STANDARD)
+2026-12-18T17:07:34.798+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Hesap oluşturuldu: 6035235782 (STANDARD)
   And another account holds 0 TL                          # tr.edu.sakarya.bil002.bdd.BankSteps.second(double)
-2026-12-13T11:30:45.848+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=4927581478, tip=TRANSFER, tutar=25.0
-2026-12-13T11:30:45.849+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : ��lem kaydedildi: hesap=6667453456, tip=TRANSFER, tutar=25.0
-2026-12-13T11:30:45.849+03:00  INFO 9328 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Transfer tamamland�: 4927581478 -> 6667453456, tutar=25.0
+2026-12-18T17:07:34.801+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=3572058848, tip=TRANSFER, tutar=25.0
+2026-12-18T17:07:34.802+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.TransactionService  : İşlem kaydedildi: hesap=6035235782, tip=TRANSFER, tutar=25.0
+2026-12-18T17:07:34.802+03:00  INFO 19168 --- [bankaccount-api] [           main] t.e.s.bil002.service.AccountService      : Transfer tamamlandı: 3572058848 -> 6035235782, tutar=25.0
   When the customer transfers 25 TL to the second account # tr.edu.sakarya.bil002.bdd.BankSteps.transfer(double)
   Then the operation succeeds                             # tr.edu.sakarya.bil002.bdd.BankSteps.success()
   And the first account balance is 75 TL                  # tr.edu.sakarya.bil002.bdd.BankSteps.firstBalance(double)
   And the second account balance is 25 TL                 # tr.edu.sakarya.bil002.bdd.BankSteps.secondBalance(double)
-[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.659 s -- in io.cucumber.junit.platform.engine.CucumberTestEngine
-[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.169 s -- in tr.edu.sakarya.bil002.bdd.CucumberRunnerTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.259 s -- in io.cucumber.junit.platform.engine.CucumberTestEngine
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.546 s -- in tr.edu.sakarya.bil002.bdd.CucumberRunnerTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -382,11 +483,11 @@ Scenario: Farkli aktif hesaplarda toplam para korunur     # src/test/resources/f
 [INFO] 
 [INFO] 
 [INFO] --- jacoco:0.8.12:report (report) @ bankaccount-api ---
-[INFO] Loading execution data file C:\projeler\bil002\bankaccount\target\jacoco.exec
+[INFO] Loading execution data file C:\projeler\bil002\private\final-check-18\bank-170505\target\jacoco.exec
 [INFO] Analyzed bundle 'bankaccount-api' with 22 classes
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  28.609 s
-[INFO] Finished at: 2026-12-13T11:30:47+03:00
+[INFO] Total time:  12.678 s
+[INFO] Finished at: 2026-12-18T17:07:35+03:00
 [INFO] ------------------------------------------------------------------------

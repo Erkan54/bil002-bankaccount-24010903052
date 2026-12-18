@@ -44,9 +44,13 @@ class AccountControllerIntegrationTest {
         mockMvc.perform(post("/api/accounts").contentType(MediaType.APPLICATION_JSON).content("{broken"))
             .andExpect(status().isBadRequest()).andExpect(jsonPath("$.status").value(400));
     }
-    @Test void listAndGetAccounts200() throws Exception {
+    @Test void listAndGetAccounts_checkJsonAndUnsupportedFormat() throws Exception {
         var a=account(100);
-        mockMvc.perform(get("/api/accounts")).andExpect(status().isOk()).andExpect(jsonPath("$").isArray());
+        mockMvc.perform(get("/api/accounts").accept(MediaType.APPLICATION_JSON))
+            .andExpect(status().isOk()).andExpect(jsonPath("$").isArray());
+        // No query parameters are required. Request a format this JSON API cannot serve.
+        mockMvc.perform(get("/api/accounts").accept(MediaType.APPLICATION_XML))
+            .andExpect(status().isNotAcceptable());
         mockMvc.perform(get("/api/accounts/{no}",a.getAccountNumber())).andExpect(status().isOk())
             .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON)).andExpect(jsonPath("$.balance").value(100d));
     }
